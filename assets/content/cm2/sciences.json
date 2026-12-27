@@ -1,1 +1,410 @@
-{"domains": [], "lessons": []}
+{
+ "domains": [
+  {
+   "id": "eau",
+   "title": "L'eau"
+  },
+  {
+   "id": "terre",
+   "title": "La Terre et l'agriculture"
+  },
+  {
+   "id": "matiere",
+   "title": "La matière"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "sc-eau",
+   "domain": "eau",
+   "title": "L'eau et son cycle",
+   "summary": "L'eau douce représente moins de 3 % de l'eau de la Terre, et le Maroc connaît souvent la sécheresse.\n\nCycle de l'eau : évaporation → nuages → pluie ou neige → rivières et nappes souterraines → mer.\n\nOn protège l'eau en la gaspillant moins (fuites réparées, douches courtes, robinet fermé) et en ne la polluant pas (déchets, produits chimiques).",
+   "exercises": [
+    {
+     "type": "order",
+     "prompt": "Range les étapes du cycle de l'eau dans l'ordre.",
+     "items": [
+      "Évaporation de l'eau de la mer",
+      "Formation des nuages",
+      "Pluie ou neige",
+      "Rivières et nappes souterraines",
+      "Retour à la mer"
+     ],
+     "explain": "Le soleil chauffe l'eau qui s'évapore, forme des nuages, retombe en pluie ou en neige, rejoint les rivières et les nappes, puis la mer."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quelle part de l'eau de la Terre est de l'eau douce ?",
+     "options": [
+      "Moins de 3 %",
+      "La moitié",
+      "Les trois quarts",
+      "Presque toute l'eau"
+     ],
+     "answer": 0,
+     "explain": "L'eau douce est rare : moins de 3 % de l'eau de la Terre."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Le Maroc connaît souvent la sécheresse.",
+     "answer": true,
+     "explain": "Vrai : c'est pour cela qu'il faut économiser l'eau."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel geste économise l'eau ?",
+     "options": [
+      "Fermer le robinet en se brossant les dents",
+      "Laisser couler l'eau",
+      "Prendre un très long bain",
+      "Arroser à midi"
+     ],
+     "answer": 0,
+     "explain": "Fermer le robinet évite de gaspiller l'eau pour rien."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Pourquoi le goutte-à-goutte économise-t-il l'eau ?",
+     "options": [
+      "L'eau arrive au pied de chaque plante",
+      "Il arrose plus fort",
+      "Il utilise de l'eau de mer",
+      "Il arrose toute la journée"
+     ],
+     "answer": 0,
+     "explain": "Rien n'est perdu ni évaporé : l'eau va directement aux racines."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Jeter des produits chimiques dans la rivière pollue l'eau.",
+     "answer": true,
+     "explain": "Vrai : il ne faut pas polluer l'eau avec des déchets ou des produits chimiques."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète.",
+     "text": "Quand le soleil chauffe l'eau, elle se transforme en vapeur : c'est l'___.",
+     "answers": [
+      "évaporation"
+     ],
+     "choices": [
+      "filtration",
+      "décantation"
+     ],
+     "explain": "L'eau chauffée devient de la vapeur : c'est l'évaporation."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Réparer une fuite d'eau, c'est inutile.",
+     "answer": false,
+     "explain": "Faux : une fuite gaspille beaucoup d'eau, il faut la réparer."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Quelle part de l'eau est douce ?",
+     "back": "Moins de 3 %."
+    },
+    {
+     "front": "Les étapes du cycle de l'eau ?",
+     "back": "Évaporation → nuages → pluie ou neige → rivières et nappes → mer."
+    },
+    {
+     "front": "Trois gestes pour économiser l'eau ?",
+     "back": "Fermer le robinet, prendre une douche courte, réparer les fuites."
+    }
+   ]
+  },
+  {
+   "id": "sc-agri",
+   "domain": "terre",
+   "title": "Une agriculture qui respecte la nature",
+   "summary": "Pour protéger l'eau et le sol, l'agriculteur peut :\n• arroser au goutte-à-goutte, tôt le matin ou le soir ;\n• utiliser du compost et du fumier plutôt que trop d'engrais chimiques ;\n• planter des haies d'arbres contre l'érosion ;\n• changer de culture (rotation des cultures) ;\n• pailler le sol pour garder l'humidité.",
+   "exercises": [
+    {
+     "type": "match",
+     "prompt": "Associe chaque pratique à son intérêt.",
+     "pairs": [
+      [
+       "goutte-à-goutte",
+       "économise l'eau"
+      ],
+      [
+       "compost et fumier",
+       "nourrit le sol sans le polluer"
+      ],
+      [
+       "haies d'arbres",
+       "protège le sol contre le vent"
+      ],
+      [
+       "changer de culture",
+       "empêche le sol de s'épuiser"
+      ]
+     ],
+     "explain": ""
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quand vaut-il mieux arroser ?",
+     "options": [
+      "Tôt le matin ou le soir",
+      "À midi",
+      "Quand il fait le plus chaud",
+      "Jamais"
+     ],
+     "answer": 0,
+     "explain": "Le matin et le soir, le soleil chauffe moins : l'eau ne s'évapore pas."
+    },
+    {
+     "type": "qcm",
+     "prompt": "À quoi sert le paillage ?",
+     "options": [
+      "À garder l'humidité du sol",
+      "À chauffer le sol",
+      "À attirer les oiseaux",
+      "À remplacer la pluie"
+     ],
+     "answer": 0,
+     "explain": "La paille couvre le sol et l'empêche de sécher."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Il vaut mieux mettre beaucoup d'engrais chimiques.",
+     "answer": false,
+     "explain": "Faux : le compost et le fumier nourrissent le sol sans le polluer."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Comment s'appelle le fait de changer de culture chaque année ?",
+     "options": [
+      "La rotation des cultures",
+      "Le paillage",
+      "L'érosion",
+      "Le compost"
+     ],
+     "answer": 0,
+     "explain": "En changeant de culture, on empêche le sol de s'épuiser."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Les haies d'arbres protègent le sol contre l'érosion.",
+     "answer": true,
+     "explain": "Vrai : elles arrêtent le vent qui emporte la terre."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Pourquoi arroser au goutte-à-goutte ?",
+     "back": "Pour économiser l'eau : elle arrive au pied de chaque plante."
+    },
+    {
+     "front": "Qu'est-ce que la rotation des cultures ?",
+     "back": "Changer de culture pour que le sol ne s'épuise pas."
+    }
+   ]
+  },
+  {
+   "id": "sc-masse",
+   "domain": "matiere",
+   "title": "La masse",
+   "summary": "La masse se mesure avec une balance. Unités : le kilogramme (kg) et le gramme (g). 1 kg = 1 000 g.\n\nLa masse ne change pas quand on change la forme d'un objet.\n\nLa masse d'un mélange est la somme des masses : 200 g d'eau + 20 g de sucre = 220 g.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Avec quel instrument mesure-t-on une masse ?",
+     "options": [
+      "Une balance",
+      "Un thermomètre",
+      "Une règle",
+      "Un entonnoir"
+     ],
+     "answer": 0,
+     "explain": "La masse se mesure avec une balance."
+    },
+    {
+     "type": "qcm",
+     "prompt": "1 kg = ?",
+     "options": [
+      "1 000 g",
+      "100 g",
+      "10 g",
+      "10 000 g"
+     ],
+     "answer": 0,
+     "explain": "Un kilogramme vaut mille grammes."
+    },
+    {
+     "type": "qcm",
+     "prompt": "200 g d'eau + 20 g de sucre = ?",
+     "options": [
+      "220 g",
+      "200 g",
+      "180 g",
+      "20 g"
+     ],
+     "answer": 0,
+     "explain": "La masse du mélange est la somme des masses : 200 + 20 = 220 g."
+    },
+    {
+     "type": "qcm",
+     "prompt": "100 g + 50 g + 20 g + 5 g = ?",
+     "options": [
+      "175 g",
+      "170 g",
+      "155 g",
+      "205 g"
+     ],
+     "answer": 0,
+     "explain": "100 + 50 + 20 + 5 = 175 g."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Si on change la forme d'une boule de pâte à modeler, sa masse change.",
+     "answer": false,
+     "explain": "Faux : la masse ne change pas quand on change la forme."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Le sucre dissous dans l'eau a disparu.",
+     "answer": false,
+     "explain": "Faux : on ne le voit plus, mais il est toujours là (l'eau a un goût sucré)."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "1 kg de coton est plus léger que 1 kg de fer.",
+     "answer": false,
+     "explain": "Faux : ils ont la même masse, 1 kg."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Avec quoi mesure-t-on une masse ?",
+     "back": "Une balance."
+    },
+    {
+     "front": "1 kg = ?",
+     "back": "1 000 g"
+    },
+    {
+     "front": "La forme change-t-elle la masse ?",
+     "back": "Non."
+    }
+   ]
+  },
+  {
+   "id": "sc-melanges",
+   "domain": "matiere",
+   "title": "Les mélanges",
+   "summary": "Un mélange est homogène si on ne distingue qu'une seule matière (eau salée, eau sucrée), hétérogène si on en distingue plusieurs (eau + sable, eau + huile).\n\nUne matière soluble se dissout dans l'eau (sel, sucre) ; une matière insoluble ne se dissout pas (sable, huile).\n\nPour séparer : tamisage (sable et cailloux), décantation (on laisse reposer, la terre tombe au fond), filtration (le filtre retient les grains), évaporation (on récupère le sel de l'eau salée).",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Eau + sel est un mélange…",
+     "options": [
+      "homogène",
+      "hétérogène"
+     ],
+     "answer": 0,
+     "explain": "On ne voit qu'une seule matière : c'est homogène."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Eau + sable est un mélange…",
+     "options": [
+      "hétérogène",
+      "homogène"
+     ],
+     "answer": 0,
+     "explain": "On voit l'eau et le sable : c'est hétérogène."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Eau + huile est un mélange homogène.",
+     "answer": false,
+     "explain": "Faux : on voit l'huile au-dessus de l'eau, c'est hétérogène."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quelle matière est soluble dans l'eau ?",
+     "options": [
+      "Le sucre",
+      "Le sable",
+      "L'huile",
+      "Les cailloux"
+     ],
+     "answer": 0,
+     "explain": "Le sucre se dissout dans l'eau."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quelle matière est insoluble dans l'eau ?",
+     "options": [
+      "L'huile",
+      "Le sel",
+      "Le sucre"
+     ],
+     "answer": 0,
+     "explain": "L'huile ne se dissout pas dans l'eau."
+    },
+    {
+     "type": "match",
+     "prompt": "Associe chaque méthode à son usage.",
+     "pairs": [
+      [
+       "tamisage",
+       "séparer le sable et les cailloux"
+      ],
+      [
+       "décantation",
+       "laisser reposer : la terre tombe au fond"
+      ],
+      [
+       "filtration",
+       "le filtre retient les grains"
+      ],
+      [
+       "évaporation",
+       "récupérer le sel de l'eau salée"
+      ]
+     ],
+     "explain": ""
+    },
+    {
+     "type": "order",
+     "prompt": "Range le matériel de la filtration, du début à la fin.",
+     "items": [
+      "Eau boueuse",
+      "Entonnoir",
+      "Filtre en papier",
+      "Eau claire"
+     ],
+     "explain": "On verse l'eau boueuse dans l'entonnoir, le filtre retient la terre, l'eau claire coule en bas."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Homogène ou hétérogène ?",
+     "back": "Homogène : une seule matière visible. Hétérogène : plusieurs."
+    },
+    {
+     "front": "Soluble ou insoluble ?",
+     "back": "Soluble : se dissout (sel, sucre). Insoluble : ne se dissout pas (sable, huile)."
+    },
+    {
+     "front": "Quatre façons de séparer ?",
+     "back": "Tamisage, décantation, filtration, évaporation."
+    }
+   ]
+  }
+ ]
+}

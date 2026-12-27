@@ -15,7 +15,8 @@ class ContentRepository {
     levels = (j['levels'] as List).map((l) => LevelInfo.fromJson(l)).toList();
   }
 
-  LevelInfo level(String id) => levels.firstWhere((l) => l.id == id, orElse: () => levels.first);
+  LevelInfo level(String id) =>
+      levels.firstWhere((l) => l.id == id, orElse: () => levels.first);
 
   Future<SubjectContent> subject(SubjectRef ref) async {
     if (_cache.containsKey(ref.id)) return _cache[ref.id]!;

@@ -1,1 +1,986 @@
-{"domains": [], "lessons": []}
+{
+ "domains": [
+  {
+   "id": "vocab",
+   "title": "Vocabulary"
+  },
+  {
+   "id": "grammar",
+   "title": "Grammar"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "en-vocab",
+   "domain": "vocab",
+   "title": "Words from my notebook",
+   "summary": "fictional = not real · main = important · community = a group of people living together · courses = lessons\nvillain = the bad person in a story · challenge = something difficult that you try to do · unlock = open something that is locked · profile = information about you on a website",
+   "exercises": [
+    {
+     "type": "match",
+     "prompt": "Match the words with their meanings.",
+     "pairs": [
+      [
+       "fictional",
+       "not real"
+      ],
+      [
+       "main",
+       "important"
+      ],
+      [
+       "community",
+       "a group of people living together"
+      ],
+      [
+       "courses",
+       "lessons"
+      ]
+     ],
+     "explain": ""
+    },
+    {
+     "type": "match",
+     "prompt": "Match the words with their meanings.",
+     "pairs": [
+      [
+       "villain",
+       "the bad person in a story"
+      ],
+      [
+       "challenge",
+       "something difficult that you try to do"
+      ],
+      [
+       "unlock",
+       "open something that is locked"
+      ],
+      [
+       "profile",
+       "information about you on a website"
+      ]
+     ],
+     "explain": ""
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete the sentence.",
+     "text": "Dr Zeevil is not a real person. He is a ___ character.",
+     "answers": [
+      "fictional"
+     ],
+     "choices": [
+      "main",
+      "community"
+     ],
+     "explain": "Not real = fictional."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete the sentence.",
+     "text": "My sister takes art ___ every Saturday.",
+     "answers": [
+      "courses"
+     ],
+     "choices": [
+      "hobbies",
+      "website"
+     ],
+     "explain": "Courses = lessons."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete the sentence.",
+     "text": "I ___ comics. I have got fifty!",
+     "answers": [
+      "collect"
+     ],
+     "choices": [
+      "born",
+      "main"
+     ],
+     "explain": "To collect = to keep many things of the same kind."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete the sentence.",
+     "text": "Reading and drawing are my favourite ___.",
+     "answers": [
+      "hobbies"
+     ],
+     "choices": [
+      "courses",
+      "website"
+     ],
+     "explain": "Hobbies = things you like doing in your free time."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete the sentence.",
+     "text": "You can find information about our school on its ___.",
+     "answers": [
+      "website"
+     ],
+     "choices": [
+      "community",
+      "hobbies"
+     ],
+     "explain": "A website is on the internet."
+    }
+   ],
+   "cards": [
+    {
+     "front": "fictional",
+     "back": "not real"
+    },
+    {
+     "front": "community",
+     "back": "a group of people living together"
+    },
+    {
+     "front": "villain",
+     "back": "the bad person in a story"
+    },
+    {
+     "front": "unlock",
+     "back": "open something that is locked"
+    }
+   ]
+  },
+  {
+   "id": "en-seasons",
+   "domain": "vocab",
+   "title": "Seasons and activities",
+   "summary": "Seasons: spring · summer · autumn · winter\n\nSummer: play mini golf · go hiking · pick strawberries · have a barbecue · go horse riding · learn to windsurf · do a treasure hunt · have a picnic · swim in the sea\n\nWinter: make a snowman · go skiing · go sledging · make a bird feeder · do crafts · make soup · go ice skating · throw snowballs\n\nHot weather: T-shirt, shorts, dress, sun hat, sandals · Cold weather: coat, jumper, scarf, woolly hat",
+   "exercises": [
+    {
+     "type": "fill",
+     "prompt": "Complete with the right verb.",
+     "text": "___ hiking",
+     "answers": [
+      "go"
+     ],
+     "choices": [
+      "have",
+      "make",
+      "pick"
+     ],
+     "explain": "We say: go hiking."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete with the right verb.",
+     "text": "___ a barbecue",
+     "answers": [
+      "have"
+     ],
+     "choices": [
+      "go",
+      "make",
+      "pick"
+     ],
+     "explain": "We say: have a barbecue."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete with the right verb.",
+     "text": "___ a snowman",
+     "answers": [
+      "make"
+     ],
+     "choices": [
+      "go",
+      "have",
+      "pick"
+     ],
+     "explain": "We say: make a snowman."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete with the right verb.",
+     "text": "___ strawberries",
+     "answers": [
+      "pick"
+     ],
+     "choices": [
+      "go",
+      "have",
+      "make"
+     ],
+     "explain": "We say: pick strawberries."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete with the right verb.",
+     "text": "___ a treasure hunt",
+     "answers": [
+      "do"
+     ],
+     "choices": [
+      "go",
+      "have",
+      "pick"
+     ],
+     "explain": "We say: do a treasure hunt."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Which is a winter activity?",
+     "options": [
+      "throw snowballs",
+      "swim in the sea",
+      "have a picnic",
+      "go to the beach"
+     ],
+     "answer": 0,
+     "explain": "Snow comes in winter."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Which is a summer activity?",
+     "options": [
+      "swim in the sea",
+      "go sledging",
+      "make soup",
+      "go ice skating"
+     ],
+     "answer": 0,
+     "explain": "We swim in the sea when it is hot."
+    },
+    {
+     "type": "qcm",
+     "prompt": "What do you wear in cold weather?",
+     "options": [
+      "a woolly hat",
+      "sandals",
+      "shorts",
+      "a sun hat"
+     ],
+     "answer": 0,
+     "explain": "A woolly hat keeps your head warm."
+    },
+    {
+     "type": "match",
+     "prompt": "Match the verbs and the activities.",
+     "pairs": [
+      [
+       "learn",
+       "to windsurf"
+      ],
+      [
+       "grow",
+       "a sunflower"
+      ],
+      [
+       "throw",
+       "snowballs"
+      ],
+      [
+       "play",
+       "mini golf"
+      ]
+     ],
+     "explain": ""
+    }
+   ],
+   "cards": [
+    {
+     "front": "The four seasons",
+     "back": "spring, summer, autumn, winter"
+    },
+    {
+     "front": "Hot weather clothes",
+     "back": "T-shirt, shorts, dress, sun hat, sandals"
+    },
+    {
+     "front": "Cold weather clothes",
+     "back": "coat, jumper, scarf, woolly hat"
+    }
+   ]
+  },
+  {
+   "id": "en-science",
+   "domain": "vocab",
+   "title": "Science words",
+   "summary": "Water boils at 100 °C and turns into gas. Water freezes at 0 °C and turns into ice. Ice melts at room temperature and turns into liquid.\n\nStates of water: solid (ice) · liquid (water) · gas (steam / vapour)\n\nExperiment verbs: heat · boil · cool · freeze · melt · measure the temperature · turn into · pour",
+   "exercises": [
+    {
+     "type": "fill",
+     "prompt": "Complete.",
+     "text": "Water ___ when it is 100 degrees Celsius.",
+     "answers": [
+      "boils"
+     ],
+     "choices": [
+      "freezes",
+      "melts"
+     ],
+     "explain": "At 100 °C, water boils."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete.",
+     "text": "Water ___ when it is zero degrees Celsius.",
+     "answers": [
+      "freezes"
+     ],
+     "choices": [
+      "boils",
+      "melts"
+     ],
+     "explain": "At 0 °C, water freezes and turns into ice."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete.",
+     "text": "Ice ___ at room temperature.",
+     "answers": [
+      "melts"
+     ],
+     "choices": [
+      "boils",
+      "freezes"
+     ],
+     "explain": "Ice melts and turns into liquid."
+    },
+    {
+     "type": "match",
+     "prompt": "Match.",
+     "pairs": [
+      [
+       "ice",
+       "solid"
+      ],
+      [
+       "water",
+       "liquid"
+      ],
+      [
+       "steam",
+       "gas"
+      ]
+     ],
+     "explain": ""
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete.",
+     "text": "We use a thermometer to ___ the temperature.",
+     "answers": [
+      "measure"
+     ],
+     "choices": [
+      "cool",
+      "pour"
+     ],
+     "explain": "A thermometer measures the temperature."
+    },
+    {
+     "type": "tf",
+     "prompt": "True or false?",
+     "text": "Ice is a liquid.",
+     "answer": false,
+     "explain": "False: ice is a solid."
+    },
+    {
+     "type": "tf",
+     "prompt": "True or false?",
+     "text": "Steam is a gas.",
+     "answer": true,
+     "explain": "True: steam is water in the form of gas."
+    },
+    {
+     "type": "tf",
+     "prompt": "True or false?",
+     "text": "When you cool water, it gets hotter.",
+     "answer": false,
+     "explain": "False: when you cool water, it gets colder."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Countries near the equator are…",
+     "options": [
+      "hot",
+      "cold",
+      "snowy"
+     ],
+     "answer": 0,
+     "explain": "Near the equator, it is hot."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Water boils at…",
+     "back": "100 °C"
+    },
+    {
+     "front": "Water freezes at…",
+     "back": "0 °C"
+    },
+    {
+     "front": "The three states of water",
+     "back": "solid (ice), liquid (water), gas (steam)"
+    }
+   ]
+  },
+  {
+   "id": "en-numbers",
+   "domain": "vocab",
+   "title": "Big numbers (up to a million)",
+   "summary": "1,000 = one thousand · 10,000 = ten thousand · 100,000 = a hundred thousand · 1,000,000 = a million\n\n1,245,678: 1 is the millions, 2 the hundred thousands, 4 the ten thousands, 5 the thousands, 6 the hundreds, 7 the tens, 8 the units.\nWe read: one million, two hundred and forty-five thousand, six hundred and seventy-eight.\n\n> greater than · < less than · = equal to",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "In 3,582,941, what is the 5?",
+     "options": [
+      "the hundred thousands",
+      "the ten thousands",
+      "the thousands",
+      "the millions"
+     ],
+     "answer": 0,
+     "explain": "5 is in the hundred thousands column."
+    },
+    {
+     "type": "qcm",
+     "prompt": "What is the value of the 7 in 2,750,000?",
+     "options": [
+      "700,000",
+      "70,000",
+      "7,000",
+      "7,000,000"
+     ],
+     "answer": 0,
+     "explain": "7 is in the hundred thousands: 700,000."
+    },
+    {
+     "type": "qcm",
+     "prompt": "How do we write 4,500 in words?",
+     "options": [
+      "four thousand, five hundred",
+      "forty-five thousand",
+      "four hundred and fifty",
+      "four thousand, fifty"
+     ],
+     "answer": 0,
+     "explain": "4,500 = four thousand, five hundred."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Write in figures: thirty-one thousand, five hundred",
+     "options": [
+      "31,500",
+      "3,150",
+      "310,500",
+      "30,150"
+     ],
+     "answer": 0,
+     "explain": "thirty-one thousand = 31,000; + five hundred = 31,500."
+    },
+    {
+     "type": "qcm",
+     "prompt": "1,000,000 … 999,999",
+     "options": [
+      "is greater than",
+      "is less than",
+      "is equal to"
+     ],
+     "answer": 0,
+     "explain": "A million is bigger than 999,999."
+    },
+    {
+     "type": "qcm",
+     "prompt": "45,000 … 54,000",
+     "options": [
+      "is less than",
+      "is greater than",
+      "is equal to"
+     ],
+     "answer": 0,
+     "explain": "45,000 is smaller than 54,000."
+    },
+    {
+     "type": "tf",
+     "prompt": "True or false?",
+     "text": "100,000 is equal to a hundred thousand.",
+     "answer": true,
+     "explain": "True: 100,000 = a hundred thousand."
+    }
+   ],
+   "cards": [
+    {
+     "front": "1,000,000",
+     "back": "a million"
+    },
+    {
+     "front": "100,000",
+     "back": "a hundred thousand"
+    },
+    {
+     "front": ">",
+     "back": "greater than"
+    },
+    {
+     "front": "<",
+     "back": "less than"
+    }
+   ]
+  },
+  {
+   "id": "en-present-cont",
+   "domain": "grammar",
+   "title": "Present continuous",
+   "summary": "We use the present continuous for things that are happening now. Key words: now, right now, at the moment, today, Look!, Listen!\n\nForm: subject + am / is / are + verb-ing\nI'm playing · she's playing · they're playing\nNegative: I'm not playing · she isn't playing · they aren't playing\nQuestion: Is she playing? – Yes, she is. / No, she isn't.\n\nSpelling: make → making · run → running · swim → swimming · sit → sitting",
+   "exercises": [
+    {
+     "type": "fill",
+     "prompt": "Complete with am, is or are.",
+     "text": "I ___ writing an email.",
+     "answers": [
+      "am"
+     ],
+     "choices": [
+      "is",
+      "are"
+     ],
+     "explain": "With I, we use am."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete with am, is or are.",
+     "text": "My mum ___ cooking dinner.",
+     "answers": [
+      "is"
+     ],
+     "choices": [
+      "am",
+      "are"
+     ],
+     "explain": "With he / she / it, we use is."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete with am, is or are.",
+     "text": "The children ___ playing football.",
+     "answers": [
+      "are"
+     ],
+     "choices": [
+      "am",
+      "is"
+     ],
+     "explain": "With they (plural), we use are."
+    },
+    {
+     "type": "qcm",
+     "prompt": "What is the -ing form of swim?",
+     "options": [
+      "swimming",
+      "swiming",
+      "swimmeing",
+      "swims"
+     ],
+     "answer": 0,
+     "explain": "Short verb ending consonant-vowel-consonant: double the m."
+    },
+    {
+     "type": "qcm",
+     "prompt": "What is the -ing form of make?",
+     "options": [
+      "making",
+      "makeing",
+      "makking",
+      "maked"
+     ],
+     "answer": 0,
+     "explain": "Verb ending in -e: remove the e and add -ing."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Look! The boys … in the sea.",
+     "options": [
+      "are swimming",
+      "is swimming",
+      "swimming",
+      "swims"
+     ],
+     "answer": 0,
+     "explain": "They + are + swimming."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Make it negative: It is snowing.",
+     "options": [
+      "It isn't snowing.",
+      "It not snowing.",
+      "It doesn't snowing.",
+      "It aren't snowing."
+     ],
+     "answer": 0,
+     "explain": "Negative: isn't + verb-ing."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Choose the question.",
+     "options": [
+      "Are they going hiking?",
+      "They are going hiking?",
+      "Do they going hiking?",
+      "Is they going hiking?"
+     ],
+     "answer": 0,
+     "explain": "Question: Are + they + verb-ing?"
+    }
+   ],
+   "cards": [
+    {
+     "front": "When do we use the present continuous?",
+     "back": "For things happening now."
+    },
+    {
+     "front": "Form",
+     "back": "am / is / are + verb-ing"
+    },
+    {
+     "front": "run → ?",
+     "back": "running"
+    }
+   ]
+  },
+  {
+   "id": "en-past",
+   "domain": "grammar",
+   "title": "Past simple",
+   "summary": "We use the past simple for actions that finished in the past: yesterday, last week, two days ago, in 2024.\n\nRegular verbs: + ed (play → played). like → liked · try → tried · stop → stopped · enjoy → enjoyed\n\nIrregular verbs: go → went · see → saw · have → had · do → did · buy → bought · eat → ate · make → made · swim → swam\n\nNegative: I didn't go. · Question: Did you go? – Yes, I did. / No, I didn't.",
+   "exercises": [
+    {
+     "type": "match",
+     "prompt": "Match the verbs with their past form.",
+     "pairs": [
+      [
+       "go",
+       "went"
+      ],
+      [
+       "see",
+       "saw"
+      ],
+      [
+       "buy",
+       "bought"
+      ],
+      [
+       "eat",
+       "ate"
+      ],
+      [
+       "have",
+       "had"
+      ]
+     ],
+     "explain": ""
+    },
+    {
+     "type": "qcm",
+     "prompt": "Past form of try?",
+     "options": [
+      "tried",
+      "tryed",
+      "trieded",
+      "tryied"
+     ],
+     "answer": 0,
+     "explain": "Consonant + y → -ied: tried."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Past form of stop?",
+     "options": [
+      "stopped",
+      "stoped",
+      "stopt",
+      "stopeed"
+     ],
+     "answer": 0,
+     "explain": "Short verb: double the p and add -ed."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Past form of play?",
+     "options": [
+      "played",
+      "plaied",
+      "playd",
+      "plaid"
+     ],
+     "answer": 0,
+     "explain": "Vowel + y: just add -ed."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Make it negative: She saw a deer.",
+     "options": [
+      "She didn't see a deer.",
+      "She didn't saw a deer.",
+      "She not saw a deer.",
+      "She doesn't see a deer."
+     ],
+     "answer": 0,
+     "explain": "didn't + infinitive (see, not saw)."
+    },
+    {
+     "type": "qcm",
+     "prompt": "We pick strawberries. (last summer)",
+     "options": [
+      "We picked strawberries last summer.",
+      "We pick strawberries last summer.",
+      "We picks strawberries last summer.",
+      "We picking strawberries last summer."
+     ],
+     "answer": 0,
+     "explain": "pick → picked."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Ask the question: – I went with my family.",
+     "options": [
+      "Who did you go with?",
+      "Where did you go?",
+      "What did you see?",
+      "When did you go?"
+     ],
+     "answer": 0,
+     "explain": "The answer is a person: Who."
+    }
+   ],
+   "cards": [
+    {
+     "front": "go / see / have",
+     "back": "went / saw / had"
+    },
+    {
+     "front": "Negative in the past",
+     "back": "didn't + verb: I didn't go."
+    },
+    {
+     "front": "study → ?",
+     "back": "studied"
+    }
+   ]
+  },
+  {
+   "id": "en-future",
+   "domain": "grammar",
+   "title": "Future with will",
+   "summary": "We use will and won't + verb to talk about the future. We often use I think and I don't think.\n\nI will go = I'll go · she will not go = she won't go · Will you go? – Yes, I will. / No, I won't.\nI think I'll go skiing. I don't think we'll win.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "I think it … tomorrow.",
+     "options": [
+      "will rain",
+      "rains",
+      "will rains",
+      "raining"
+     ],
+     "answer": 0,
+     "explain": "will + verb: will rain."
+    },
+    {
+     "type": "qcm",
+     "prompt": "She (not / go) to the cinema.",
+     "options": [
+      "won't go",
+      "will not goes",
+      "doesn't will go",
+      "won't goes"
+     ],
+     "answer": 0,
+     "explain": "won't + verb: won't go."
+    },
+    {
+     "type": "qcm",
+     "prompt": "(I don't think) we / win",
+     "options": [
+      "I don't think we'll win.",
+      "I think we won't win.",
+      "I don't think we win.",
+      "I think we'll not win."
+     ],
+     "answer": 0,
+     "explain": "We say: I don't think we'll win (not I think we won't win)."
+    },
+    {
+     "type": "qcm",
+     "prompt": "(I think) he / eat soup",
+     "options": [
+      "I think he'll eat soup.",
+      "I think he eats soup.",
+      "I think he'll eats soup.",
+      "I don't think he'll eat soup."
+     ],
+     "answer": 0,
+     "explain": "I think + he'll + verb."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete with will or won't.",
+     "text": "We ___ make a snowman this winter. It's going to snow!",
+     "answers": [
+      "will"
+     ],
+     "choices": [
+      "won't"
+     ],
+     "explain": "It will snow, so we will make a snowman."
+    },
+    {
+     "type": "tf",
+     "prompt": "True or false?",
+     "text": "\"I'll go\" means \"I will go\".",
+     "answer": true,
+     "explain": "True: I'll is the short form of I will."
+    }
+   ],
+   "cards": [
+    {
+     "front": "I will = ?",
+     "back": "I'll"
+    },
+    {
+     "front": "will not = ?",
+     "back": "won't"
+    }
+   ]
+  },
+  {
+   "id": "en-wh",
+   "domain": "grammar",
+   "title": "WH- question words",
+   "summary": "What → a thing or an action · Where → a place · Why → a reason (because…) · When → a time · Which → a choice · Whose → who it belongs to · Who → a person",
+   "exercises": [
+    {
+     "type": "fill",
+     "prompt": "Complete with the right WH- word.",
+     "text": "___ did you go last summer? – To the beach.",
+     "answers": [
+      "Where"
+     ],
+     "choices": [
+      "What",
+      "When",
+      "Why"
+     ],
+     "explain": "The answer is a place: Where."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete with the right WH- word.",
+     "text": "___ do you like winter? – Because I love snow.",
+     "answers": [
+      "Why"
+     ],
+     "choices": [
+      "What",
+      "Where",
+      "Whose"
+     ],
+     "explain": "The answer starts with because: Why."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete with the right WH- word.",
+     "text": "___ is your birthday? – In July.",
+     "answers": [
+      "When"
+     ],
+     "choices": [
+      "Where",
+      "Which",
+      "Who"
+     ],
+     "explain": "The answer is a time: When."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete with the right WH- word.",
+     "text": "___ bag is this? – It's Ali's bag.",
+     "answers": [
+      "Whose"
+     ],
+     "choices": [
+      "Who",
+      "Which",
+      "What"
+     ],
+     "explain": "The answer says who it belongs to: Whose."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete with the right WH- word.",
+     "text": "___ colour do you want, red or blue? – Blue, please.",
+     "answers": [
+      "Which"
+     ],
+     "choices": [
+      "What",
+      "Whose",
+      "When"
+     ],
+     "explain": "It's a choice: Which."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complete with the right WH- word.",
+     "text": "___ did you see at the farm? – I saw some horses.",
+     "answers": [
+      "What"
+     ],
+     "choices": [
+      "Where",
+      "Who",
+      "Why"
+     ],
+     "explain": "The answer is a thing: What."
+    },
+    {
+     "type": "match",
+     "prompt": "Match the word and its use.",
+     "pairs": [
+      [
+       "Where",
+       "a place"
+      ],
+      [
+       "When",
+       "a time"
+      ],
+      [
+       "Why",
+       "a reason"
+      ],
+      [
+       "Who",
+       "a person"
+      ]
+     ],
+     "explain": ""
+    }
+   ],
+   "cards": [
+    {
+     "front": "Where",
+     "back": "a place"
+    },
+    {
+     "front": "Whose",
+     "back": "who it belongs to"
+    },
+    {
+     "front": "Which",
+     "back": "a choice"
+    }
+   ]
+  }
+ ]
+}

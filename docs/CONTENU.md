@@ -1,0 +1,52 @@
+# Ajouter des leçons dans Fanous
+
+Tout le contenu est dans `assets/content/`, en fichiers JSON. On n'a pas besoin de toucher au code pour ajouter une leçon.
+
+## Organisation
+
+- `assets/content/index.json` : les niveaux (CP, CE1…, CM2) et leurs matières. Chaque matière pointe vers un fichier, par exemple `cm2/francais.json`, et indique la langue de son contenu (`ar`, `fr` ou `en`).
+- Un fichier par matière et par niveau : `cp/arabe.json`, `cm2/maths.json`, etc. Un fichier sans leçon affiche « Bientôt » dans l'app.
+- Pour ouvrir un niveau encore fermé (CE1, CE2, CM1), passer `"available": true` et lui ajouter des matières.
+
+## Format d'un fichier de matière
+
+```json
+{
+  "domains": [{"id": "grammaire", "title": "Grammaire"}],
+  "lessons": [
+    {
+      "id": "fr-sujet",
+      "domain": "grammaire",
+      "title": "Le sujet du verbe",
+      "summary": "Le rappel de cours, affiché avant la série.",
+      "sample": false,
+      "exercises": [ ... ],
+      "cards": [{"front": "Question", "back": "Réponse"}]
+    }
+  ]
+}
+```
+
+- `id` : unique dans toute l'app (il sert à garder la progression).
+- `summary` : le rappel de leçon (les retours à la ligne s'écrivent `\n`).
+- `cards` : les cartes de révision (onglet Réviser).
+- `sample: true` affiche l'étiquette « Exemple » (contenu provisoire).
+- Une série prend au plus 10 exercices de la leçon.
+
+## Les 5 types d'exercices
+
+Chaque exercice a `type`, `prompt` (la consigne lue par Fenno) et `explain` (l'explication montrée après une erreur).
+
+| type | champs | exemple |
+|---|---|---|
+| `qcm` | `options`, `answer` (numéro de la bonne réponse, à partir de 0), `text` facultatif | `{"type":"qcm","prompt":"1 kg = ?","options":["1 000 g","100 g"],"answer":0}` |
+| `tf` | `text` (la phrase), `answer` : `true` ou `false` | `{"type":"tf","text":"Steam is a gas.","answer":true}` |
+| `fill` | `text` avec `___` pour chaque trou, `answers` (une par trou), `choices` (étiquettes en plus) | `{"type":"fill","text":"Regarde ___ nuages !","answers":["ces"],"choices":["ses"]}` |
+| `order` | `items` dans le bon ordre (l'app les mélange) | `{"type":"order","items":["Évaporation","Nuages","Pluie"]}` |
+| `match` | `pairs` : liste de paires à associer (pas deux fois le même texte à droite) | `{"type":"match","pairs":[["chanter","chanté"],["finir","fini"]]}` |
+
+Les options d'un QCM sont mélangées à l'affichage : on peut toujours mettre la bonne réponse en premier.
+
+## Vérifier
+
+`flutter test` charge tous les fichiers et signale une leçon mal formée (trou sans réponse, bonne réponse hors liste, domaine inconnu…).

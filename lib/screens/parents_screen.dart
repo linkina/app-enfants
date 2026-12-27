@@ -43,127 +43,213 @@ class _ParentsScreenState extends State<ParentsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('parentsSpace'), style: const TextStyle(fontWeight: FontWeight.w800))),
+      appBar: AppBar(
+        title: Text(
+          context.tr('parentsSpace'),
+          style: const TextStyle(fontWeight: FontWeight.w800),
+        ),
+      ),
       body: unlocked ? _dashboard(context) : _gate(context),
     );
   }
 
   Widget _gate(BuildContext context) => Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const SizedBox(height: 30),
-          const Icon(Icons.lock_rounded, size: 56, color: AppColors.primary),
-          const SizedBox(height: 10),
-          Text(context.tr('gateTitle'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 6),
-          Text(context.tr('gateQuestion', {'a': a, 'b': b}),
-              textAlign: TextAlign.center, style: const TextStyle(fontSize: 20)),
-          const SizedBox(height: 24),
-          for (final o in options)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: SecondaryButton(
-                label: '$o',
-                onPressed: () {
-                  if (o == a * b) {
-                    setState(() {
-                      unlocked = true;
-                      subjects = context.repo.allSubjects(context.app.level);
-                    });
-                  } else {
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.tr('gateWrong'))));
-                    setState(_newQuestion);
-                  }
-                },
-              ),
+    padding: const EdgeInsets.all(24),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 30),
+        const Icon(Icons.lock_rounded, size: 56, color: AppColors.primary),
+        const SizedBox(height: 10),
+        Text(
+          context.tr('gateTitle'),
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          context.tr('gateQuestion', {'a': a, 'b': b}),
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 20),
+        ),
+        const SizedBox(height: 24),
+        for (final o in options)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: SecondaryButton(
+              label: '$o',
+              onPressed: () {
+                if (o == a * b) {
+                  setState(() {
+                    unlocked = true;
+                    subjects = context.repo.allSubjects(context.app.level);
+                  });
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(context.tr('gateWrong'))),
+                  );
+                  setState(_newQuestion);
+                }
+              },
             ),
-        ]),
-      );
+          ),
+      ],
+    ),
+  );
 
   Widget _dashboard(BuildContext context) {
     final app = context.app;
     final lang = app.uiLang;
     final now = DateTime.now();
     final monday = now.subtract(Duration(days: now.weekday - 1));
-    final days = [for (var i = 0; i < 7; i++) AppState.dayKey(monday.add(Duration(days: i)))];
+    final days = [
+      for (var i = 0; i < 7; i++)
+        AppState.dayKey(monday.add(Duration(days: i))),
+    ];
     final secs = [for (final d in days) app.secondsByDay[d] ?? 0];
     final maxSecs = secs.fold<int>(60, max);
-    final activeDays = days.where((d) => (app.activitiesByDay[d] ?? 0) > 0).length;
-    final activities = days.fold<int>(0, (s, d) => s + (app.activitiesByDay[d] ?? 0));
+    final activeDays = days
+        .where((d) => (app.activitiesByDay[d] ?? 0) > 0)
+        .length;
+    final activities = days.fold<int>(
+      0,
+      (s, d) => s + (app.activitiesByDay[d] ?? 0),
+    );
     final minutes = (secs.fold<int>(0, (s, v) => s + v) / 60).round();
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 8, 18, 28),
       children: [
-        Text(context.tr('followChild'), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
-        Text('${app.name} · ${context.repo.level(app.level).name[lang]}',
-            style: const TextStyle(color: AppColors.muted, fontWeight: FontWeight.w600)),
+        Text(
+          context.tr('followChild'),
+          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+        ),
+        Text(
+          '${app.name} · ${context.repo.level(app.level).name[lang]}',
+          style: const TextStyle(
+            color: AppColors.muted,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.all(16),
           decoration: cardDecoration(),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text(context.tr('thisWeek'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
-            const SizedBox(height: 12),
-            SizedBox(
-              height: 120,
-              child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                for (var i = 0; i < 7; i++)
-                  Expanded(
-                    child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
-                      Text('${(secs[i] / 60).round()}', style: const TextStyle(fontSize: 12, color: AppColors.muted)),
-                      Container(
-                        height: max(4, 80 * secs[i] / maxSecs),
-                        margin: const EdgeInsets.symmetric(horizontal: 6),
-                        decoration: BoxDecoration(
-                          color: days[i] == AppState.today ? AppColors.saffron : AppColors.primary,
-                          borderRadius: BorderRadius.circular(6),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                context.tr('thisWeek'),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 17,
+                ),
+              ),
+              const SizedBox(height: 12),
+              SizedBox(
+                height: 120,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    for (var i = 0; i < 7; i++)
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Text(
+                              '${(secs[i] / 60).round()}',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: AppColors.muted,
+                              ),
+                            ),
+                            Container(
+                              height: max(4, 80 * secs[i] / maxSecs),
+                              margin: const EdgeInsets.symmetric(horizontal: 6),
+                              decoration: BoxDecoration(
+                                color: days[i] == AppState.today
+                                    ? AppColors.saffron
+                                    : AppColors.primary,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              Tr.weekdays[lang]![i],
+                              maxLines: 1,
+                              overflow: TextOverflow.clip,
+                              style: TextStyle(
+                                fontSize: lang == 'ar' ? 10 : 12,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 4),
-                      Text(Tr.weekdays[lang]![i],
-                          maxLines: 1,
-                          overflow: TextOverflow.clip,
-                          style: TextStyle(fontSize: lang == 'ar' ? 10 : 12, fontWeight: FontWeight.w700)),
-                    ]),
-                  ),
-              ]),
-            ),
-            const Divider(height: 24),
-            Row(children: [
-              _mini(context, '$activeDays', 'activeDays'),
-              _mini(context, '$activities', 'activities'),
-              _mini(context, '$minutes', 'minutes'),
-            ]),
-          ]),
+                  ],
+                ),
+              ),
+              const Divider(height: 24),
+              Row(
+                children: [
+                  _mini(context, '$activeDays', 'activeDays'),
+                  _mini(context, '$activities', 'activities'),
+                  _mini(context, '$minutes', 'minutes'),
+                ],
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 18),
-        Text(context.tr('bySubject'), style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+        Text(
+          context.tr('bySubject'),
+          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+        ),
         const SizedBox(height: 8),
         FutureBuilder<Map<SubjectRef, SubjectContent>>(
           future: subjects,
           builder: (context, snap) {
-            if (!snap.hasData) return const Padding(padding: EdgeInsets.all(20), child: Center(child: CircularProgressIndicator()));
-            return Column(children: [
-              for (final e in snap.data!.entries) _subjectRow(context, e.key, e.value),
-            ]);
+            if (!snap.hasData) {
+              return const Padding(
+                padding: EdgeInsets.all(20),
+                child: Center(child: CircularProgressIndicator()),
+              );
+            }
+            return Column(
+              children: [
+                for (final e in snap.data!.entries)
+                  _subjectRow(context, e.key, e.value),
+              ],
+            );
           },
         ),
         const SizedBox(height: 18),
-        Text(context.tr('settings'), style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+        Text(
+          context.tr('settings'),
+          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+        ),
         const SizedBox(height: 8),
-        Container(
-          decoration: cardDecoration(),
-          child: Column(children: [
+        TileCard(
+          children: [
             ListTile(
-              leading: const Icon(Icons.school_rounded, color: AppColors.primary),
-              title: Text(context.tr('changeLevel'), style: const TextStyle(fontWeight: FontWeight.w700)),
+              leading: const Icon(
+                Icons.school_rounded,
+                color: AppColors.primary,
+              ),
+              title: Text(
+                context.tr('changeLevel'),
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
               trailing: DropdownButton<String>(
                 value: app.level,
                 underline: const SizedBox(),
                 items: [
                   for (final l in context.repo.levels)
-                    DropdownMenuItem(value: l.id, enabled: l.available, child: Text(l.name[lang] ?? l.id)),
+                    DropdownMenuItem(
+                      value: l.id,
+                      enabled: l.available,
+                      child: Text(l.name[lang] ?? l.id),
+                    ),
                 ],
                 onChanged: (v) => setState(() {
                   app.update(() => app.level = v ?? app.level);
@@ -173,72 +259,142 @@ class _ParentsScreenState extends State<ParentsScreen> {
             ),
             const Divider(height: 1),
             ListTile(
-              leading: const Icon(Icons.delete_outline_rounded, color: AppColors.bad),
-              title: Text(context.tr('resetProgress'), style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.bad)),
+              leading: const Icon(
+                Icons.delete_outline_rounded,
+                color: AppColors.bad,
+              ),
+              title: Text(
+                context.tr('resetProgress'),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.bad,
+                ),
+              ),
               onTap: () async {
                 final ok = await showDialog<bool>(
                   context: context,
                   builder: (ctx) => AlertDialog(
                     content: Text(context.tr('resetConfirm')),
                     actions: [
-                      TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(context.tr('cancel'))),
-                      TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(context.tr('confirm'))),
+                      TextButton(
+                        onPressed: () => Navigator.pop(ctx, false),
+                        child: Text(context.tr('cancel')),
+                      ),
+                      TextButton(
+                        onPressed: () => Navigator.pop(ctx, true),
+                        child: Text(context.tr('confirm')),
+                      ),
                     ],
                   ),
                 );
                 if (ok == true) await app.reset();
               },
             ),
-          ]),
+          ],
         ),
       ],
     );
   }
 
   Widget _mini(BuildContext context, String value, String key) => Expanded(
-        child: Column(children: [
-          Text(value, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: AppColors.primary)),
-          Text(context.tr(key), textAlign: TextAlign.center, style: const TextStyle(color: AppColors.muted, fontWeight: FontWeight.w600)),
-        ]),
-      );
+    child: Column(
+      children: [
+        Text(
+          value,
+          style: const TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w800,
+            color: AppColors.primary,
+          ),
+        ),
+        Text(
+          context.tr(key),
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            color: AppColors.muted,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
+    ),
+  );
 
   Widget _subjectRow(BuildContext context, SubjectRef s, SubjectContent c) {
     final app = context.app;
     final lang = app.uiLang;
-    final played = c.lessons.where((l) => (app.lessons[l.id]?.plays ?? 0) > 0).toList();
+    final played = c.lessons
+        .where((l) => (app.lessons[l.id]?.plays ?? 0) > 0)
+        .toList();
     final avg = played.isEmpty
         ? 0
-        : (played.map((l) => app.lessons[l.id]!.total / app.lessons[l.id]!.plays).reduce((a, b) => a + b) / played.length * 100)
-            .round();
+        : (played
+                      .map(
+                        (l) =>
+                            app.lessons[l.id]!.total / app.lessons[l.id]!.plays,
+                      )
+                      .reduce((a, b) => a + b) /
+                  played.length *
+                  100)
+              .round();
     final color = AppColors.fromHex(s.color);
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
       decoration: cardDecoration(),
-      child: Row(children: [
-        Container(
-          width: 46,
-          height: 46,
-          decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(14)),
-          alignment: Alignment.center,
-          child: Text(s.icon, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(s.title[lang] ?? s.title['fr']!, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-            const SizedBox(height: 4),
-            ProgressBar(value: c.lessons.isEmpty ? 0 : played.length / c.lessons.length, color: color, height: 8),
-            const SizedBox(height: 2),
-            Text(
-              played.isEmpty
-                  ? context.tr('notStarted')
-                  : '${context.tr('lessonsOf', {'a': played.length, 'b': c.lessons.length})} · ${context.tr('avgScore', {'n': avg})}',
-              style: const TextStyle(color: AppColors.muted, fontSize: 13, fontWeight: FontWeight.w600),
+      child: Row(
+        children: [
+          Container(
+            width: 46,
+            height: 46,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(14),
             ),
-          ]),
-        ),
-      ]),
+            alignment: Alignment.center,
+            child: Text(
+              s.icon,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  s.title[lang] ?? s.title['fr']!,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 16,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                ProgressBar(
+                  value: c.lessons.isEmpty
+                      ? 0
+                      : played.length / c.lessons.length,
+                  color: color,
+                  height: 8,
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  played.isEmpty
+                      ? context.tr('notStarted')
+                      : '${context.tr('lessonsOf', {'a': played.length, 'b': c.lessons.length})} · ${context.tr('avgScore', {'n': avg})}',
+                  style: const TextStyle(
+                    color: AppColors.muted,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

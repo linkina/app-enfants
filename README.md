@@ -1,17 +1,32 @@
-# fanous
+# Fanous
 
-A new Flutter project.
+Application Android et iOS (Flutter) d'apprentissage pour les enfants du CP au CM2. Première version : CP (structure prête, leçons à venir) et CM2 (leçons du contrôle continu n°2).
 
-## Getting Started
+Fenno, un petit fennec à la lanterne, accompagne l'enfant : sa lanterne brille plus fort chaque jour où il apprend.
 
-This project is a starting point for a Flutter application.
+## Ce que fait l'app
 
-A few resources to get you started if this is your first Flutter project:
+- Premier lancement : langue de l'app (arabe, français, anglais), histoire de Fenno, prénom, garçon ou fille, niveau, personnage, puis compte adulte (à brancher plus tard).
+- Visite guidée de l'accueil.
+- Accueil : prénom et niveau, série de jours (lanterne), pièces et XP, défi du jour, grille des matières.
+- Matière : onglets Jouer / Réviser, filtres par domaine, leçons avec étoiles et cadenas, rappel de cours avant la série.
+- Séries de 10 exercices au plus : QCM, vrai/faux, texte à trous, ranger dans l'ordre, associer. Lecture à voix haute, correction et explication.
+- Révision par cartes à retourner.
+- Fin de série (score, XP, temps, étoiles), célébration de la lanterne, badges par catégories, défis du jour.
+- Profil (avatar, statistiques, langue) et espace parents protégé (suivi de la semaine, par matière, changement de niveau).
+- Tout est enregistré sur l'appareil (pas de serveur pour l'instant).
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Contenu
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Voir [docs/CONTENU.md](docs/CONTENU.md) pour ajouter des leçons.
+
+## Lancer
+
+```bash
+flutter pub get
+flutter run            # sur un téléphone ou un émulateur
+flutter test           # vérifie le contenu et les écrans
+flutter build web --no-web-resources-cdn   # version web d'essai
+```
+
+Police : Baloo Bhaijaan 2 (licence SIL OFL, `assets/fonts/OFL.txt`).

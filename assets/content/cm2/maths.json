@@ -1,1 +1,120 @@
-{"domains": [], "lessons": []}
+{
+ "domains": [
+  {
+   "id": "nombres",
+   "title": "Nombres et calculs"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "ma-grands-nombres",
+   "domain": "nombres",
+   "title": "Les grands nombres",
+   "summary": "Un grand nombre se lit par classes de trois chiffres, en partant de la droite : unités simples, mille, millions.\n\nDans 1 245 678 : 1 est le chiffre des millions, 2 des centaines de mille, 4 des dizaines de mille, 5 des unités de mille, 6 des centaines, 7 des dizaines, 8 des unités.\n\nOn l'écrit avec un espace entre les classes : 725 003.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Dans 3 582 941, que représente le chiffre 5 ?",
+     "options": [
+      "500 000",
+      "50 000",
+      "5 000",
+      "5 000 000"
+     ],
+     "answer": 0,
+     "explain": "5 est le chiffre des centaines de mille : il vaut 500 000."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Dans 7 382 156, quelle est la valeur du chiffre 3 ?",
+     "options": [
+      "300 000",
+      "30 000",
+      "3 000 000",
+      "3 000"
+     ],
+     "answer": 0,
+     "explain": "3 est le chiffre des centaines de mille : 300 000."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quelle écriture sépare bien les classes de 725003 ?",
+     "options": [
+      "725 003",
+      "72 5003",
+      "7 25 003",
+      "72 50 03"
+     ],
+     "answer": 0,
+     "explain": "On compte trois chiffres depuis la droite : 725 003."
+    },
+    {
+     "type": "order",
+     "prompt": "Range ces nombres du plus petit au plus grand.",
+     "items": [
+      "98 000",
+      "309 500",
+      "1 250 000",
+      "2 001 000"
+     ],
+     "explain": "On compare d'abord le nombre de chiffres, puis les chiffres de gauche à droite."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète la lecture du nombre 4 080 215.",
+     "text": "quatre ___ quatre-vingt ___ deux cent quinze",
+     "answers": [
+      "millions",
+      "mille"
+     ],
+     "choices": [
+      "milliards",
+      "cents"
+     ],
+     "explain": "4 080 215 : 4 millions, 080 mille, 215 unités."
+    },
+    {
+     "type": "match",
+     "prompt": "Associe chaque nombre écrit en lettres à son écriture en chiffres.",
+     "pairs": [
+      [
+       "trois mille deux",
+       "3 002"
+      ],
+      [
+       "trente mille vingt",
+       "30 020"
+      ],
+      [
+       "trois cent mille",
+       "300 000"
+      ],
+      [
+       "trois millions",
+       "3 000 000"
+      ]
+     ],
+     "explain": ""
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "1 000 000 est plus petit que 999 999.",
+     "answer": false,
+     "explain": "Faux : 1 000 000 a sept chiffres, il est plus grand."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Comment sépare-t-on un grand nombre ?",
+     "back": "Par classes de trois chiffres en partant de la droite."
+    },
+    {
+     "front": "Les classes, de droite à gauche ?",
+     "back": "Unités simples, mille, millions, milliards."
+    }
+   ],
+   "sample": true
+  }
+ ]
+}

@@ -10,15 +10,25 @@ class LessonProgress {
   int stars; // meilleur nombre d'étoiles (0 à 3)
   double best; // meilleur score (0 à 1)
   double total; // somme des scores, pour la moyenne
-  LessonProgress({this.plays = 0, this.stars = 0, this.best = 0, this.total = 0});
+  LessonProgress({
+    this.plays = 0,
+    this.stars = 0,
+    this.best = 0,
+    this.total = 0,
+  });
 
-  Map<String, dynamic> toJson() => {'p': plays, 's': stars, 'b': best, 't': total};
+  Map<String, dynamic> toJson() => {
+    'p': plays,
+    's': stars,
+    'b': best,
+    't': total,
+  };
   factory LessonProgress.fromJson(Map<String, dynamic> j) => LessonProgress(
-        plays: j['p'] ?? 0,
-        stars: j['s'] ?? 0,
-        best: (j['b'] ?? 0).toDouble(),
-        total: (j['t'] ?? 0).toDouble(),
-      );
+    plays: j['p'] ?? 0,
+    stars: j['s'] ?? 0,
+    best: (j['b'] ?? 0).toDouble(),
+    total: (j['t'] ?? 0).toDouble(),
+  );
 }
 
 class SessionResult {
@@ -109,8 +119,9 @@ class AppState extends ChangeNotifier {
       lastActive = j['lastActive'];
       reviewsDone = j['reviewsDone'] ?? 0;
       perfectSessions = j['perfectSessions'] ?? 0;
-      lessons = ((j['lessons'] ?? {}) as Map<String, dynamic>)
-          .map((k, v) => MapEntry(k, LessonProgress.fromJson(v)));
+      lessons = ((j['lessons'] ?? {}) as Map<String, dynamic>).map(
+        (k, v) => MapEntry(k, LessonProgress.fromJson(v)),
+      );
       secondsByDay = Map<String, int>.from(j['secondsByDay'] ?? {});
       activitiesByDay = Map<String, int>.from(j['activitiesByDay'] ?? {});
       goodSessionsByDay = Map<String, int>.from(j['goodSessionsByDay'] ?? {});
@@ -181,7 +192,13 @@ class AppState extends ChangeNotifier {
     required int seconds,
   }) {
     final ratio = total == 0 ? 0.0 : correct / total;
-    final stars = ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : ratio >= 0.4 ? 1 : 0;
+    final stars = ratio >= 0.9
+        ? 3
+        : ratio >= 0.7
+        ? 2
+        : ratio >= 0.4
+        ? 1
+        : 0;
     final gainedXp = correct * 10 + 10;
     final gainedCoins = stars * 5;
     final lp = lessons.putIfAbsent(lessonId, () => LessonProgress());
@@ -213,7 +230,10 @@ class AppState extends ChangeNotifier {
     );
   }
 
-  ({bool streakUp, List<BadgeDef> badges}) recordReview({required String subjectId, required int seconds}) {
+  ({bool streakUp, List<BadgeDef> badges}) recordReview({
+    required String subjectId,
+    required int seconds,
+  }) {
     reviewsDone++;
     xp += 5;
     final t = today;

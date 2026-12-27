@@ -1,11 +1,11 @@
 {
-    "name": "fanous",
-    "short_name": "fanous",
+    "name": "Fanous",
+    "short_name": "Fanous",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFF8EE",
+    "theme_color": "#0F6E74",
+    "description": "Application d'apprentissage pour enfants, du CP au CM2.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

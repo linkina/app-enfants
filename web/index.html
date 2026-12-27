@@ -1,58 +1,29 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="$FLUTTER_BASE_HREF">
-
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
-
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
-
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="fanous">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>fanous</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fanous</title>
+  <meta name="description" content="Fanous : application d'apprentissage pour enfants, du CP au CM2.">
+  <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0B3B3E; }
+    body { display: flex; justify-content: center; align-items: center; font-family: system-ui, sans-serif; }
+    #app { position: relative; width: min(100vw, 430px); height: 100dvh; background: #FFF8EE; overflow: hidden; }
+    @media (min-width: 600px) and (min-height: 700px) {
+      #app { height: min(92dvh, 900px); border-radius: 32px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+    }
+    #loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #0B5357; font-size: 18px; }
+    #loading .dot { width: 64px; height: 64px; border-radius: 50%; background: #F2A93B; box-shadow: 0 0 40px #F2A93B; }
+    @media (prefers-reduced-motion: no-preference) {
+      #loading .dot { animation: glow 1.4s ease-in-out infinite alternate; }
+      @keyframes glow { from { opacity: .55; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <div id="app"><div id="loading"><div class="dot"></div><div>Fanous · فانوس</div></div></div>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

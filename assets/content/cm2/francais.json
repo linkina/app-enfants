@@ -1,1 +1,1470 @@
-{"domains": [], "lessons": []}
+{
+ "domains": [
+  {
+   "id": "lecture",
+   "title": "Lecture"
+  },
+  {
+   "id": "grammaire",
+   "title": "Grammaire"
+  },
+  {
+   "id": "conjugaison",
+   "title": "Conjugaison"
+  },
+  {
+   "id": "orthographe",
+   "title": "Orthographe"
+  },
+  {
+   "id": "lexique",
+   "title": "Lexique"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "fr-conte-puits",
+   "domain": "lecture",
+   "title": "Conte : Les deux voisins et le puits",
+   "summary": "Les deux voisins et le puits\n\nIl y a très longtemps, dans un village au pied de l'Atlas, deux voisins, Saïd et Hamid, partageaient le même puits. Une année, la pluie ne vint pas et l'eau baissa chaque jour. Hamid, inquiet, remplissait ses jarres en cachette chaque nuit et arrosait ses champs sans compter. Saïd, lui, arrosait ses légumes tôt le matin, au pied de chaque plante, et il portait l'eau qu'il économisait à la vieille Lalla Fatma, qui ne pouvait plus marcher.\n\nUn matin, le seau de Hamid remonta vide. Furieux, il accusa son voisin de voler l'eau. Le vieux sage du village vint régler la dispute. Il regarda les champs : ceux de Hamid étaient pleins de boue et les plantes pourrissaient, ceux de Saïd étaient verts comme une émeraude. « L'eau du puits n'appartient pas à un seul homme, dit le sage, elle est à tout le village. » Hamid eut honte et demanda pardon à Saïd. Depuis ce jour, les deux voisins partagent l'eau à parts égales.\n\nMorale : Celui qui garde tout pour lui finit par tout perdre.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Quel est le type de ce texte ?",
+     "options": [
+      "Un conte de sagesse",
+      "Une recette",
+      "Un poème",
+      "Une lettre"
+     ],
+     "answer": 0,
+     "explain": "C'est un récit imaginaire qui donne une leçon de vie (une morale) : c'est un conte de sagesse."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Où se passe l'histoire ?",
+     "options": [
+      "Dans un village au pied de l'Atlas",
+      "Dans le désert",
+      "Dans une grande ville",
+      "Au bord de la mer"
+     ],
+     "answer": 0,
+     "explain": "Le texte dit : « dans un village au pied de l'Atlas »."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Pourquoi l'eau du puits baissait-elle ?",
+     "options": [
+      "La pluie ne venait pas et Hamid gaspillait l'eau",
+      "Saïd volait l'eau",
+      "Le puits était cassé",
+      "Lalla Fatma buvait toute l'eau"
+     ],
+     "answer": 0,
+     "explain": "Il y avait une sécheresse (« la pluie ne vint pas ») et Hamid arrosait ses champs sans compter."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Que faisait Hamid chaque nuit ?",
+     "options": [
+      "Il remplissait ses jarres en cachette",
+      "Il aidait Lalla Fatma",
+      "Il réparait le puits",
+      "Il dormait"
+     ],
+     "answer": 0,
+     "explain": "« Hamid, inquiet, remplissait ses jarres en cachette chaque nuit. »"
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Saïd arrosait ses légumes à midi.",
+     "answer": false,
+     "explain": "Faux : Saïd arrosait ses légumes tôt le matin."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Le sage a regardé les champs pour découvrir la vérité.",
+     "answer": true,
+     "explain": "Vrai : il a vu que les champs de Hamid étaient pleins de boue."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Pourquoi Saïd arrose-t-il tôt le matin ?",
+     "options": [
+      "Le soleil chauffe moins, l'eau ne s'évapore pas",
+      "Il veut se cacher",
+      "Le puits est fermé le soir",
+      "Il n'aime pas le soleil"
+     ],
+     "answer": 0,
+     "explain": "Le matin, il fait moins chaud : l'eau ne s'évapore pas et va aux racines."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quelle phrase contient une comparaison ?",
+     "options": [
+      "Ceux de Saïd étaient verts comme une émeraude.",
+      "Hamid eut honte.",
+      "Le seau remonta vide.",
+      "La pluie ne vint pas."
+     ],
+     "answer": 0,
+     "explain": "Le mot « comme » rapproche la couleur des champs et celle d'une émeraude."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Que ressent Hamid à la fin de l'histoire ?",
+     "options": [
+      "De la honte",
+      "De la joie",
+      "De la peur",
+      "De la fierté"
+     ],
+     "answer": 0,
+     "explain": "Le texte dit : « Hamid eut honte et demanda pardon à Saïd »."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quelle est la morale de ce conte ?",
+     "options": [
+      "Celui qui garde tout pour lui finit par tout perdre.",
+      "Qui veut aller trop vite arrive souvent le dernier.",
+      "Il faut toujours se dépêcher.",
+      "L'eau appartient au plus fort."
+     ],
+     "answer": 0,
+     "explain": "L'égoïste perd tout ; celui qui partage ne manque de rien."
+    },
+    {
+     "type": "order",
+     "prompt": "Range les étapes du conte dans l'ordre.",
+     "items": [
+      "Situation initiale",
+      "Élément perturbateur",
+      "Péripéties",
+      "Dénouement",
+      "Situation finale"
+     ],
+     "explain": "Un conte suit cinq étapes : situation initiale, élément perturbateur, péripéties, dénouement, situation finale."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Qu'est-ce qu'un conte de sagesse ?",
+     "back": "Un récit imaginaire qui transmet une leçon de vie : la morale."
+    },
+    {
+     "front": "Comment commence souvent un conte ?",
+     "back": "« Il était une fois », « Autrefois », « Il y a très longtemps »."
+    },
+    {
+     "front": "Quelles sont les cinq étapes du conte ?",
+     "back": "Situation initiale, élément perturbateur, péripéties, dénouement, situation finale (puis la morale)."
+    },
+    {
+     "front": "Qu'est-ce qu'une comparaison ?",
+     "back": "Elle rapproche deux choses avec un mot comme « comme » : verts comme une émeraude."
+    }
+   ]
+  },
+  {
+   "id": "fr-conte-marchand",
+   "domain": "lecture",
+   "title": "Conte : Le marchand pressé",
+   "summary": "Le marchand pressé\n\nAutrefois, un riche marchand nommé Youssef devait traverser le désert pour vendre ses tapis à la ville. Il partit avec un vieux chamelier, Ba Lahcen, qui connaissait chaque dune comme la paume de sa main. Youssef était toujours pressé : « Plus vite ! criait-il. Chaque jour perdu, c'est de l'argent perdu ! » Le troisième jour, ils arrivèrent à une oasis. Ba Lahcen conseilla de s'y reposer jusqu'au lendemain, car les chameaux étaient épuisés. Mais le marchand refusa et obligea la caravane à repartir.\n\nLe soir même, un vent de sable se leva. Les chameaux, assoiffés, se couchèrent et refusèrent d'avancer. Youssef eut peur pour la première fois. Le vieux chamelier le rassura et guida la caravane, pas à pas, jusqu'à l'oasis. Ils durent y rester deux jours pour soigner les bêtes et arrivèrent en ville avec quatre jours de retard. Youssef remercia Ba Lahcen et, depuis ce jour, il ne partit plus jamais sans demander conseil.\n\nMorale : Qui veut aller trop vite arrive souvent le dernier.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Qui est le personnage principal ?",
+     "options": [
+      "Youssef, un marchand de tapis",
+      "Ba Lahcen, le chamelier",
+      "Le vieux sage",
+      "Un chameau"
+     ],
+     "answer": 0,
+     "explain": "L'histoire raconte ce qui arrive à Youssef, un riche marchand de tapis."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Pourquoi Youssef traverse-t-il le désert ?",
+     "options": [
+      "Pour vendre ses tapis à la ville",
+      "Pour trouver une oasis",
+      "Pour acheter des chameaux",
+      "Pour rendre visite à sa famille"
+     ],
+     "answer": 0,
+     "explain": "« Il devait traverser le désert pour vendre ses tapis à la ville. »"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quelle phrase montre que Youssef est pressé ?",
+     "options": [
+      "« Plus vite ! Chaque jour perdu, c'est de l'argent perdu ! »",
+      "Ils arrivèrent à une oasis.",
+      "Le vieux chamelier le rassura.",
+      "Youssef remercia Ba Lahcen."
+     ],
+     "answer": 0,
+     "explain": "Youssef crie « Plus vite ! » : il veut aller toujours plus vite."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel conseil Ba Lahcen donne-t-il à l'oasis ?",
+     "options": [
+      "Se reposer jusqu'au lendemain",
+      "Repartir tout de suite",
+      "Vendre les tapis",
+      "Changer de chemin"
+     ],
+     "answer": 0,
+     "explain": "Il conseille de se reposer, car les chameaux étaient épuisés."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Youssef a accepté de se reposer à l'oasis.",
+     "answer": false,
+     "explain": "Faux : le marchand refusa et obligea la caravane à repartir."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "La caravane est arrivée en ville avec quatre jours de retard.",
+     "answer": true,
+     "explain": "Vrai : ils ont dû rester deux jours à l'oasis pour soigner les bêtes."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Que se passe-t-il le soir même ?",
+     "options": [
+      "Un vent de sable se lève",
+      "Il pleut très fort",
+      "Ils arrivent en ville",
+      "Ils trouvent un trésor"
+     ],
+     "answer": 0,
+     "explain": "Un vent de sable se lève et les chameaux assoiffés refusent d'avancer."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Que veut dire « il connaissait chaque dune comme la paume de sa main » ?",
+     "options": [
+      "Il connaissait parfaitement le désert",
+      "Il avait mal à la main",
+      "Il comptait les dunes",
+      "Il avait peur du désert"
+     ],
+     "answer": 0,
+     "explain": "C'est une comparaison : il connaît le désert aussi bien que sa propre main."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Que veut dire le mot « épuisés » ?",
+     "options": [
+      "Très fatigués",
+      "Très contents",
+      "Très affamés",
+      "Très rapides"
+     ],
+     "answer": 0,
+     "explain": "Les chameaux étaient épuisés : ils n'avaient plus de forces."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quelle est la morale de ce conte ?",
+     "options": [
+      "Qui veut aller trop vite arrive souvent le dernier.",
+      "Celui qui garde tout pour lui finit par tout perdre.",
+      "Le plus riche a toujours raison.",
+      "Il ne faut jamais voyager."
+     ],
+     "answer": 0,
+     "explain": "Il faut écouter les conseils et ne pas être trop pressé."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Qu'est-ce qu'un conte de sagesse ?",
+     "back": "Un récit imaginaire qui transmet une leçon de vie : la morale."
+    },
+    {
+     "front": "Comment commence souvent un conte ?",
+     "back": "« Il était une fois », « Autrefois », « Il y a très longtemps »."
+    },
+    {
+     "front": "Quelles sont les cinq étapes du conte ?",
+     "back": "Situation initiale, élément perturbateur, péripéties, dénouement, situation finale (puis la morale)."
+    },
+    {
+     "front": "Qu'est-ce qu'une comparaison ?",
+     "back": "Elle rapproche deux choses avec un mot comme « comme » : verts comme une émeraude."
+    }
+   ]
+  },
+  {
+   "id": "fr-sujet",
+   "domain": "grammaire",
+   "title": "Le sujet du verbe",
+   "summary": "Le sujet indique qui fait l'action. On le trouve avec la question « Qui est-ce qui … ? » (personne) ou « Qu'est-ce qui … ? » (chose), posée avant le verbe.\n\nIl peut être un nom propre (Saïd), un groupe nominal (les chameaux de la caravane), un pronom (ils, chacun) ou un verbe à l'infinitif (Mentir est un défaut).\n\nIl peut être placé après le verbe : Dans l'oasis poussent des palmiers.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Quel est le sujet du verbe en gras ?",
+     "options": [
+      "Hamid",
+      "Chaque nuit",
+      "ses jarres",
+      "remplissait"
+     ],
+     "answer": 0,
+     "explain": "Qui est-ce qui remplissait ? C'est Hamid.",
+     "text": "Chaque nuit, Hamid REMPLISSAIT ses jarres."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le sujet du verbe en gras ?",
+     "options": [
+      "de grands palmiers",
+      "l'oasis",
+      "Dans l'oasis",
+      "poussent"
+     ],
+     "answer": 0,
+     "explain": "Qu'est-ce qui pousse ? De grands palmiers. Le sujet est placé après le verbe.",
+     "text": "Dans l'oasis POUSSENT de grands palmiers."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le sujet du verbe en gras ?",
+     "options": [
+      "Les chameaux de la caravane",
+      "la caravane",
+      "fatigués",
+      "Les chameaux étaient"
+     ],
+     "answer": 0,
+     "explain": "Qui est-ce qui était fatigué ? Les chameaux de la caravane (tout le groupe nominal).",
+     "text": "Les chameaux de la caravane ÉTAIENT fatigués."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le sujet du verbe en gras ?",
+     "options": [
+      "Arroser le soir",
+      "le soir",
+      "l'eau",
+      "gaspiller"
+     ],
+     "answer": 0,
+     "explain": "Qu'est-ce qui évite de gaspiller l'eau ? Arroser le soir : le sujet est un verbe à l'infinitif.",
+     "text": "Arroser le soir ÉVITE de gaspiller l'eau."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le sujet du verbe en gras ?",
+     "options": [
+      "le marchand",
+      "Plus vite",
+      "criait",
+      "« Plus vite ! »"
+     ],
+     "answer": 0,
+     "explain": "Qui est-ce qui criait ? Le marchand. Le sujet est après le verbe.",
+     "text": "« Plus vite ! » CRIAIT le marchand."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le sujet du verbe en gras ?",
+     "options": [
+      "Le chant des oiseaux",
+      "des oiseaux",
+      "Karim",
+      "les oiseaux"
+     ],
+     "answer": 0,
+     "explain": "Qu'est-ce qui réveille Karim ? Le chant des oiseaux.",
+     "text": "Le chant des oiseaux RÉVEILLE Karim."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quelle question faut-il poser pour trouver le sujet ?",
+     "options": [
+      "Qu'est-ce qui a surpris la caravane ?",
+      "Qui est-ce qui a surpris la caravane ?",
+      "Où a surpris la caravane ?",
+      "Quand a surpris la caravane ?"
+     ],
+     "answer": 0,
+     "explain": "Le vent de sable est une chose, on demande « Qu'est-ce qui … ? ».",
+     "text": "Le vent de sable a surpris la caravane."
+    },
+    {
+     "type": "match",
+     "prompt": "Associe chaque phrase à la nature de son sujet.",
+     "pairs": [
+      [
+       "Saïd partage son eau.",
+       "nom propre"
+      ],
+      [
+       "Les villageois appellent le sage.",
+       "groupe nominal"
+      ],
+      [
+       "Ils écoutent en silence.",
+       "pronom personnel"
+      ],
+      [
+       "Mentir est un grand défaut.",
+       "verbe à l'infinitif"
+      ]
+     ],
+     "explain": "Saïd = nom propre ; Les villageois = groupe nominal ; Ils = pronom personnel ; Mentir = verbe à l'infinitif."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Qu'indique le sujet ?",
+     "back": "Qui fait l'action."
+    },
+    {
+     "front": "Quelle question pose-t-on pour trouver le sujet ?",
+     "back": "« Qui est-ce qui … ? » pour une personne, « Qu'est-ce qui … ? » pour une chose."
+    },
+    {
+     "front": "Quelles peuvent être les natures du sujet ?",
+     "back": "Nom propre, groupe nominal, pronom, verbe à l'infinitif."
+    },
+    {
+     "front": "Le sujet est-il toujours avant le verbe ?",
+     "back": "Non : « Dans l'oasis poussent des palmiers. »"
+    }
+   ]
+  },
+  {
+   "id": "fr-pronoms",
+   "domain": "grammaire",
+   "title": "Les pronoms personnels et indéfinis",
+   "summary": "Pronoms personnels : ils remplacent une personne ou une chose. Sujets : je, tu, il, elle, nous, vous, ils, elles. Compléments : me, te, le, la, l', les, lui, leur, eux.\nJe donne de l'eau aux chameaux → je leur donne de l'eau.\n\nPronoms indéfinis : ils désignent des personnes ou des choses de façon vague : quelqu'un, personne, quelque chose, rien, chacun, tout, tous, aucun, plusieurs, certains.\nContraires : quelqu'un ≠ personne ; quelque chose ≠ rien ; tout ≠ rien. Avec personne, rien et aucun, on met « ne » : Personne n'est venu.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Lequel est un pronom indéfini ?",
+     "options": [
+      "quelqu'un",
+      "nous",
+      "eux",
+      "je"
+     ],
+     "answer": 0,
+     "explain": "Quelqu'un désigne une personne de façon vague : c'est un pronom indéfini."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Lequel est un pronom personnel ?",
+     "options": [
+      "vous",
+      "chacun",
+      "personne",
+      "rien"
+     ],
+     "answer": 0,
+     "explain": "Vous remplace des personnes précises : c'est un pronom personnel."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec le pronom indéfini qui convient.",
+     "text": "___ frappe à la porte : va ouvrir !",
+     "answers": [
+      "Quelqu'un"
+     ],
+     "choices": [
+      "Personne",
+      "Rien",
+      "Chacun"
+     ],
+     "explain": "Une personne qu'on ne connaît pas frappe : quelqu'un."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec le pronom indéfini qui convient.",
+     "text": "Je n'ai ___ entendu, tout était calme.",
+     "answers": [
+      "rien"
+     ],
+     "choices": [
+      "personne",
+      "chacun",
+      "quelqu'un"
+     ],
+     "explain": "Aucun bruit : je n'ai rien entendu."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec le pronom indéfini qui convient.",
+     "text": "___ doit ranger son cahier.",
+     "answers": [
+      "Chacun"
+     ],
+     "choices": [
+      "Rien",
+      "Personne",
+      "Quelqu'un"
+     ],
+     "explain": "Chaque élève doit ranger son cahier : chacun."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec le pronom indéfini qui convient.",
+     "text": "___ n'est venu : la classe était vide.",
+     "answers": [
+      "Personne"
+     ],
+     "choices": [
+      "Chacun",
+      "Quelqu'un",
+      "Tout"
+     ],
+     "explain": "La classe était vide : personne n'est venu (avec « ne »)."
+    },
+    {
+     "type": "match",
+     "prompt": "Remplace le sujet par le bon pronom personnel.",
+     "pairs": [
+      [
+       "Les deux voisins se disputent.",
+       "Ils"
+      ],
+      [
+       "Ma sœur et moi lisons un conte.",
+       "Nous"
+      ],
+      [
+       "La vieille femme remercie Saïd.",
+       "Elle"
+      ],
+      [
+       "Ton ami et toi êtes en retard.",
+       "Vous"
+      ]
+     ],
+     "explain": "Les deux voisins → Ils ; Ma sœur et moi → Nous ; La vieille femme → Elle ; Ton ami et toi → Vous."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le contraire de « Quelqu'un est venu » ?",
+     "options": [
+      "Personne n'est venu.",
+      "Personne est venu.",
+      "Quelqu'un n'est pas venu.",
+      "Tout est venu."
+     ],
+     "answer": 0,
+     "explain": "Le contraire de quelqu'un est personne, avec « ne » : Personne n'est venu."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le contraire de « J'ai vu quelque chose » ?",
+     "options": [
+      "Je n'ai rien vu.",
+      "J'ai vu rien.",
+      "Je n'ai personne vu.",
+      "J'ai tout vu."
+     ],
+     "answer": 0,
+     "explain": "Le contraire de quelque chose est rien, avec « ne » : Je n'ai rien vu."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Remplace « aux deux voisins » : « Le sage parle aux deux voisins. »",
+     "options": [
+      "Le sage leur parle.",
+      "Le sage les parle.",
+      "Le sage lui parle.",
+      "Le sage eux parle."
+     ],
+     "answer": 0,
+     "explain": "On parle À quelqu'un : aux deux voisins → leur."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Remplace « la vieille femme » : « Saïd aide la vieille femme. »",
+     "options": [
+      "Saïd l'aide.",
+      "Saïd lui aide.",
+      "Saïd leur aide.",
+      "Saïd elle aide."
+     ],
+     "answer": 0,
+     "explain": "On aide quelqu'un (sans « à ») : la vieille femme → la, qui devient l' devant une voyelle."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Remplace « à ta grand-mère » : « Tu écris à ta grand-mère. »",
+     "options": [
+      "Tu lui écris.",
+      "Tu la écris.",
+      "Tu leur écris.",
+      "Tu l'écris."
+     ],
+     "answer": 0,
+     "explain": "On écrit À quelqu'un : à ta grand-mère → lui."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Cite les pronoms personnels sujets.",
+     "back": "je, tu, il, elle, nous, vous, ils, elles"
+    },
+    {
+     "front": "Cite cinq pronoms indéfinis.",
+     "back": "quelqu'un, personne, quelque chose, rien, chacun (aussi : tout, aucun, plusieurs, certains)"
+    },
+    {
+     "front": "Quel est le contraire de « quelqu'un » ?",
+     "back": "personne"
+    },
+    {
+     "front": "Que faut-il ajouter avec personne, rien, aucun ?",
+     "back": "« ne » : Personne n'est venu."
+    }
+   ]
+  },
+  {
+   "id": "fr-pc-avoir",
+   "domain": "conjugaison",
+   "title": "Le passé composé avec avoir",
+   "summary": "Passé composé = auxiliaire avoir ou être au présent + participe passé.\n\nAvec avoir (la plupart des verbes) : j'ai mangé, tu as fini, il a pris, nous avons vu, vous avez fait, ils ont dit.\nLe participe passé ne s'accorde pas avec le sujet : elles ont mangé.\n\nParticipes passés : 1er groupe en -é (chanté, payé, appelé, jeté, acheté) ; 2e groupe en -i (fini) ; à retenir : pris, mis, dit, fait, écrit, vu, venu, lu, bu, pu, ouvert, couru, né, mort, été, eu.\nAstuce : mets le participe au féminin pour entendre la lettre finale (prise → pris, dite → dit, faite → fait).",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Hier, nous (visiter) le musée.",
+     "options": [
+      "avons visité",
+      "sommes visités",
+      "avez visité",
+      "avons visiter"
+     ],
+     "answer": 0,
+     "explain": "Visiter se conjugue avec avoir : nous avons visité."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Tu (prendre) le bus ce matin ?",
+     "options": [
+      "as pris",
+      "es pris",
+      "as prit",
+      "a pris"
+     ],
+     "answer": 0,
+     "explain": "Avec tu : as. Le participe de prendre est pris (prise → pris)."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Vous (finir) vos devoirs.",
+     "options": [
+      "avez fini",
+      "êtes finis",
+      "avez finit",
+      "avez finir"
+     ],
+     "answer": 0,
+     "explain": "Finir est du 2e groupe : participe en -i, fini."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Les enfants (faire) leurs devoirs.",
+     "options": [
+      "ont fait",
+      "sont faits",
+      "ont faits",
+      "ont fais"
+     ],
+     "answer": 0,
+     "explain": "Avec avoir, pas d'accord : ils ont fait."
+    },
+    {
+     "type": "qcm",
+     "prompt": "J' (voir) un beau film.",
+     "options": [
+      "ai vu",
+      "ai vus",
+      "suis vu",
+      "ai voir"
+     ],
+     "answer": 0,
+     "explain": "Le participe passé de voir est vu : j'ai vu."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec le bon auxiliaire.",
+     "text": "Nous ___ mangé du couscous.",
+     "answers": [
+      "avons"
+     ],
+     "choices": [
+      "sommes"
+     ],
+     "explain": "Manger se conjugue avec avoir : nous avons mangé."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec le bon auxiliaire.",
+     "text": "Tu ___ bu toute l'eau de la gourde !",
+     "answers": [
+      "as"
+     ],
+     "choices": [
+      "es"
+     ],
+     "explain": "Boire se conjugue avec avoir : tu as bu."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Choisis la bonne forme : « J'ai (pris / prit) mon cartable. »",
+     "options": [
+      "pris",
+      "prit"
+     ],
+     "answer": 0,
+     "explain": "Au féminin on dit « prise » : on entend le s, donc pris."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Avec avoir, on écrit : « elles ont mangées ».",
+     "answer": false,
+     "explain": "Faux : avec avoir, le participe passé ne s'accorde pas avec le sujet : elles ont mangé."
+    },
+    {
+     "type": "match",
+     "prompt": "Associe chaque verbe à son participe passé.",
+     "pairs": [
+      [
+       "chanter",
+       "chanté"
+      ],
+      [
+       "finir",
+       "fini"
+      ],
+      [
+       "prendre",
+       "pris"
+      ],
+      [
+       "faire",
+       "fait"
+      ],
+      [
+       "écrire",
+       "écrit"
+      ]
+     ],
+     "explain": "1er groupe en -é, 2e groupe en -i, et des participes à retenir : pris, fait, écrit."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Corrige l'erreur : « Mon père a payer le boucher. »",
+     "options": [
+      "Mon père a payé le boucher.",
+      "Mon père a payez le boucher.",
+      "Mon père est payé le boucher.",
+      "Mon père a payait le boucher."
+     ],
+     "answer": 0,
+     "explain": "Après l'auxiliaire, on met le participe passé : payé."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Comment forme-t-on le passé composé ?",
+     "back": "Auxiliaire avoir ou être au présent + participe passé."
+    },
+    {
+     "front": "Le participe s'accorde-t-il avec avoir ?",
+     "back": "Non : elles ont mangé."
+    },
+    {
+     "front": "Participe passé de prendre, dire, faire ?",
+     "back": "pris, dit, fait"
+    },
+    {
+     "front": "Quelle astuce pour trouver la lettre finale ?",
+     "back": "Mettre le participe au féminin : prise → pris."
+    }
+   ]
+  },
+  {
+   "id": "fr-pc-etre",
+   "domain": "conjugaison",
+   "title": "Le passé composé avec être",
+   "summary": "Avec être, on conjugue surtout les verbes de mouvement ou de changement d'état : aller, venir, partir, arriver, entrer, sortir, rester, tomber, naître, mourir, revenir, rentrer, devenir, monter, descendre.\n\nje suis allé, elle est venue, nous sommes partis, elles sont arrivées.\n\nLe participe passé s'accorde avec le sujet : +e au féminin, +s au pluriel.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Ma grand-mère (venir) nous voir.",
+     "options": [
+      "est venue",
+      "a venu",
+      "est venu",
+      "a venue"
+     ],
+     "answer": 0,
+     "explain": "Venir se conjugue avec être ; le sujet est féminin : venue."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Les feuilles (tomber) de l'arbre.",
+     "options": [
+      "sont tombées",
+      "ont tombé",
+      "sont tombés",
+      "sont tombé"
+     ],
+     "answer": 0,
+     "explain": "Tomber prend être ; les feuilles = féminin pluriel : tombées."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Le marchand (partir) sans attendre.",
+     "options": [
+      "est parti",
+      "a parti",
+      "est partie",
+      "a partit"
+     ],
+     "answer": 0,
+     "explain": "Partir prend être ; le marchand = masculin singulier : parti."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Mes deux sœurs (naître) au mois de mai.",
+     "options": [
+      "sont nées",
+      "ont né",
+      "sont nés",
+      "sont née"
+     ],
+     "answer": 0,
+     "explain": "Naître prend être ; féminin pluriel : nées."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec le bon auxiliaire.",
+     "text": "Il ___ tombé dans l'escalier.",
+     "answers": [
+      "est"
+     ],
+     "choices": [
+      "a"
+     ],
+     "explain": "Tomber se conjugue avec être : il est tombé."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec le bon auxiliaire.",
+     "text": "Ma sœur ___ partie à l'école.",
+     "answers": [
+      "est"
+     ],
+     "choices": [
+      "a"
+     ],
+     "explain": "Partir se conjugue avec être : elle est partie."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Choisis la bonne forme : « Elles sont (parti / parties) en voyage. »",
+     "options": [
+      "parties",
+      "parti"
+     ],
+     "answer": 0,
+     "explain": "Avec être, accord avec elles (féminin pluriel) : parties."
+    },
+    {
+     "type": "fill",
+     "prompt": "Accorde le participe passé.",
+     "text": "Ma mère est ___.",
+     "answers": [
+      "sortie"
+     ],
+     "choices": [
+      "sorti",
+      "sortis",
+      "sorties"
+     ],
+     "explain": "Avec être, accord avec le sujet féminin singulier : sortie."
+    },
+    {
+     "type": "fill",
+     "prompt": "Accorde le participe passé.",
+     "text": "Les filles sont ___.",
+     "answers": [
+      "allées"
+     ],
+     "choices": [
+      "allé",
+      "allés",
+      "allée"
+     ],
+     "explain": "Féminin pluriel : allées."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Lequel se conjugue avec être au passé composé ?",
+     "options": [
+      "aller",
+      "manger",
+      "finir",
+      "voir"
+     ],
+     "answer": 0,
+     "explain": "Aller est un verbe de mouvement : je suis allé."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Corrige l'erreur : « Ils ont venu hier soir. »",
+     "options": [
+      "Ils sont venus hier soir.",
+      "Ils sont venu hier soir.",
+      "Ils ont venus hier soir.",
+      "Ils est venus hier soir."
+     ],
+     "answer": 0,
+     "explain": "Venir prend être, et on accorde : ils sont venus."
+    },
+    {
+     "type": "match",
+     "prompt": "Relie chaque pronom à la bonne fin de phrase.",
+     "pairs": [
+      [
+       "Nous",
+       "sommes allés au souk."
+      ],
+      [
+       "Elles",
+       "sont parties très tôt."
+      ],
+      [
+       "Tu",
+       "as fini ton dessin."
+      ],
+      [
+       "Vous",
+       "êtes arrivés en retard."
+      ]
+     ],
+     "explain": "L'auxiliaire change avec la personne : nous sommes, elles sont, tu as, vous êtes."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Quels verbes prennent être ?",
+     "back": "Les verbes de mouvement ou de changement d'état : aller, venir, partir, arriver, tomber, naître…"
+    },
+    {
+     "front": "Le participe s'accorde-t-il avec être ?",
+     "back": "Oui, avec le sujet : elle est venue, ils sont partis."
+    },
+    {
+     "front": "Conjugue « arriver » avec elles.",
+     "back": "elles sont arrivées"
+    }
+   ]
+  },
+  {
+   "id": "fr-ses-ces",
+   "domain": "orthographe",
+   "title": "ses / ces et mais / mes",
+   "summary": "ses = les siens, à lui ou à elle ; au singulier : son, sa (ses champs → son champ).\nces = ceux-là, qu'on montre ; au singulier : ce, cet, cette (ces nuages → ce nuage).\n\nmes = les miens ; au singulier : mon, ma (mes livres → mon livre).\nmais marque une opposition ; on peut le remplacer par « pourtant » (Il fait froid, mais le soleil brille).",
+   "exercises": [
+    {
+     "type": "fill",
+     "prompt": "Complète par « ses » ou « ces ».",
+     "text": "Hamid arrose ___ champs tous les soirs.",
+     "answers": [
+      "ses"
+     ],
+     "choices": [
+      "ces"
+     ],
+     "explain": "Ce sont les champs de Hamid (son champ) : ses."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète par « ses » ou « ces ».",
+     "text": "Regarde ___ nuages noirs dans le ciel !",
+     "answers": [
+      "ces"
+     ],
+     "choices": [
+      "ses"
+     ],
+     "explain": "On montre les nuages (ce nuage) : ces."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète par « ses » ou « ces ».",
+     "text": "Le marchand charge ___ tapis sur son chameau.",
+     "answers": [
+      "ses"
+     ],
+     "choices": [
+      "ces"
+     ],
+     "explain": "Les tapis du marchand (son tapis) : ses."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète par « ses » ou « ces ».",
+     "text": "Goûte ___ dattes, elles sont délicieuses.",
+     "answers": [
+      "ces"
+     ],
+     "choices": [
+      "ses"
+     ],
+     "explain": "On montre les dattes (cette datte) : ces."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète par « mais » ou « mes ».",
+     "text": "J'ai fini ___ devoirs, ___ je n'ai pas rangé ___ affaires.",
+     "answers": [
+      "mes",
+      "mais",
+      "mes"
+     ],
+     "choices": [
+      "mais",
+      "mes"
+     ],
+     "explain": "mes devoirs (mon devoir) ; mais = pourtant ; mes affaires."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète par « mais » ou « mes ».",
+     "text": "Il fait froid, ___ le soleil brille.",
+     "answers": [
+      "mais"
+     ],
+     "choices": [
+      "mes"
+     ],
+     "explain": "On peut dire « pourtant » : mais."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Le mot « ces » est mal écrit. Lequel faut-il mettre ? « Karim rentre vite : ces parents l'attendent. »",
+     "options": [
+      "ses",
+      "c'est",
+      "ces",
+      "mes"
+     ],
+     "answer": 0,
+     "explain": "Ce sont les parents de Karim (son père) : ses."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Le mot « mais » est mal écrit. Lequel faut-il mettre ? « J'ai oublié mais lunettes. »",
+     "options": [
+      "mes",
+      "mais",
+      "ses",
+      "ces"
+     ],
+     "answer": 0,
+     "explain": "Les lunettes à moi (ma lunette) : mes."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "« mais » peut se remplacer par « pourtant ».",
+     "answer": true,
+     "explain": "Vrai : Il fait froid, pourtant le soleil brille."
+    }
+   ],
+   "cards": [
+    {
+     "front": "ses ou ces ?",
+     "back": "ses = à lui / à elle (son, sa) ; ces = qu'on montre (ce, cet, cette)."
+    },
+    {
+     "front": "mes ou mais ?",
+     "back": "mes = à moi (mon, ma) ; mais = pourtant."
+    }
+   ]
+  },
+  {
+   "id": "fr-accord",
+   "domain": "orthographe",
+   "title": "L'accord du verbe avec le sujet",
+   "summary": "Le verbe s'accorde avec le nom principal du sujet, pas avec le mot qui est juste devant : Le chant des oiseaux réveille Karim (le chant → réveille).\n\nDeux sujets au singulier donnent un verbe au pluriel : Le sage et son fils marchent.\nToi et moi = nous ; toi et lui = vous.\nAttention au sujet placé après le verbe : Près du puits jouent les enfants.\nChacun, tout le monde, personne : verbe au singulier.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Les enfants du village (joue / jouent) près du puits.",
+     "options": [
+      "jouent",
+      "joue"
+     ],
+     "answer": 0,
+     "explain": "Le sujet est « les enfants » (pluriel) : jouent."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Le chant des oiseaux (réveille / réveillent) Karim.",
+     "options": [
+      "réveille",
+      "réveillent"
+     ],
+     "answer": 0,
+     "explain": "Le nom principal est « le chant » (singulier) : réveille."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Toi et moi (partons / partez) demain.",
+     "options": [
+      "partons",
+      "partez"
+     ],
+     "answer": 0,
+     "explain": "Toi et moi = nous : partons."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Le vieux sage et son fils (marche / marchent) lentement.",
+     "options": [
+      "marchent",
+      "marche"
+     ],
+     "answer": 0,
+     "explain": "Deux sujets au singulier = verbe au pluriel : marchent."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Dans le ciel (brille / brillent) les étoiles.",
+     "options": [
+      "brillent",
+      "brille"
+     ],
+     "answer": 0,
+     "explain": "Le sujet « les étoiles » est après le verbe : brillent."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Le troupeau de moutons (descendre) de la montagne.",
+     "options": [
+      "descend",
+      "descendent",
+      "descends"
+     ],
+     "answer": 0,
+     "explain": "Le nom principal est « le troupeau » (singulier) : descend."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Chacun (devoir) ranger sa place.",
+     "options": [
+      "doit",
+      "doivent",
+      "dois"
+     ],
+     "answer": 0,
+     "explain": "Chacun : verbe au singulier."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Toi et ton frère (avoir) gagné le match.",
+     "options": [
+      "avez",
+      "ont",
+      "as"
+     ],
+     "answer": 0,
+     "explain": "Toi et lui = vous : avez."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Tout le monde (aimer) les contes.",
+     "options": [
+      "aime",
+      "aiment",
+      "aimes"
+     ],
+     "answer": 0,
+     "explain": "Tout le monde : verbe au singulier."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec le verbe aller au présent.",
+     "text": "Mon frère et moi ___ au souk.",
+     "answers": [
+      "allons"
+     ],
+     "choices": [
+      "vont",
+      "va",
+      "allez"
+     ],
+     "explain": "Mon frère et moi = nous : allons."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Avec quoi s'accorde le verbe ?",
+     "back": "Avec le nom principal du sujet : Le chant des oiseaux réveille…"
+    },
+    {
+     "front": "Toi et moi = ?",
+     "back": "nous"
+    },
+    {
+     "front": "Chacun, tout le monde : singulier ou pluriel ?",
+     "back": "Singulier : Tout le monde aime les contes."
+    }
+   ]
+  },
+  {
+   "id": "fr-familles",
+   "domain": "lexique",
+   "title": "Les familles de mots",
+   "summary": "Une famille de mots réunit des mots formés à partir du même radical et qui ont un sens proche : terre, terrain, enterrer, terrestre.\n\nOn les forme en ajoutant un préfixe devant (en-terrer) ou un suffixe derrière (jardin-ier).\n\nAttention aux faux amis qui se ressemblent sans avoir le même sens : terrible, champ, mère.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Quel mot n'est PAS de la famille de « terre » ?",
+     "options": [
+      "terrible",
+      "terrain",
+      "enterrer",
+      "terrestre"
+     ],
+     "answer": 0,
+     "explain": "Terrible ressemble à terre, mais n'a pas le même sens : c'est un faux ami."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le radical de « jardinier » ?",
+     "options": [
+      "jardin",
+      "-ier",
+      "jard",
+      "nier"
+     ],
+     "answer": 0,
+     "explain": "Jardin-ier : le radical est jardin, le suffixe est -ier."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Dans « enterrer », « en- » est…",
+     "options": [
+      "un préfixe",
+      "un suffixe",
+      "le radical"
+     ],
+     "answer": 0,
+     "explain": "Il est placé devant le radical : c'est un préfixe."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel mot est de la famille de « dent » ?",
+     "options": [
+      "dentifrice",
+      "danse",
+      "dindon",
+      "dense"
+     ],
+     "answer": 0,
+     "explain": "Le dentifrice sert à laver les dents."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel mot est de la famille de « lait » ?",
+     "options": [
+      "allaiter",
+      "laid",
+      "laisser",
+      "laine"
+     ],
+     "answer": 0,
+     "explain": "Allaiter = nourrir avec du lait."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel mot est de la famille de « sage » ?",
+     "options": [
+      "sagesse",
+      "sac",
+      "saison",
+      "sauce"
+     ],
+     "answer": 0,
+     "explain": "La sagesse est la qualité d'une personne sage."
+    },
+    {
+     "type": "match",
+     "prompt": "Associe chaque mot à un mot de sa famille.",
+     "pairs": [
+      [
+       "fleur",
+       "fleuri"
+      ],
+      [
+       "dos",
+       "dossard"
+      ],
+      [
+       "dent",
+       "édenté"
+      ],
+      [
+       "partager",
+       "partage"
+      ]
+     ],
+     "explain": "Même radical et sens proche : fleur/fleuri, dos/dossard, dent/édenté, partager/partage."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Qu'est-ce qu'une famille de mots ?",
+     "back": "Des mots formés sur le même radical, avec un sens proche."
+    },
+    {
+     "front": "Préfixe ou suffixe ?",
+     "back": "Préfixe devant le radical (en-terrer), suffixe derrière (jardin-ier)."
+    },
+    {
+     "front": "Cite un faux ami de « terre ».",
+     "back": "terrible"
+    }
+   ]
+  },
+  {
+   "id": "fr-relations",
+   "domain": "lexique",
+   "title": "Les verbes de relation entre personnages",
+   "summary": "Ils montrent comment les personnages se comportent les uns avec les autres.\n\nAmitié : aider, conseiller, consoler, encourager, protéger, remercier, pardonner, rassurer, se réconcilier, respecter, obéir.\n\nConflit : se disputer, accuser, menacer, trahir, mentir, se moquer, désobéir, jalouser, tromper.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Lequel est un verbe d'amitié ?",
+     "options": [
+      "consoler",
+      "trahir",
+      "menacer",
+      "accuser"
+     ],
+     "answer": 0,
+     "explain": "Consoler, c'est réconforter quelqu'un : c'est un verbe d'amitié."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Lequel est un verbe de conflit ?",
+     "options": [
+      "se disputer",
+      "remercier",
+      "aider",
+      "protéger"
+     ],
+     "answer": 0,
+     "explain": "Se disputer montre un conflit."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le contraire de « se disputer » ?",
+     "options": [
+      "se réconcilier",
+      "accuser",
+      "menacer",
+      "jalouser"
+     ],
+     "answer": 0,
+     "explain": "Après une dispute, on peut se réconcilier."
+    },
+    {
+     "type": "match",
+     "prompt": "Associe chaque verbe à son sens.",
+     "pairs": [
+      [
+       "conseiller",
+       "donner un avis pour aider à bien agir"
+      ],
+      [
+       "consoler",
+       "réconforter quelqu'un qui a du chagrin"
+      ],
+      [
+       "accuser",
+       "dire que quelqu'un a commis une faute"
+      ],
+      [
+       "pardonner",
+       "ne plus en vouloir à quelqu'un"
+      ]
+     ],
+     "explain": ""
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec le verbe qui convient.",
+     "text": "Furieux, Hamid ___ son voisin de voler l'eau.",
+     "answers": [
+      "accuse"
+     ],
+     "choices": [
+      "remercie",
+      "console"
+     ],
+     "explain": "Il dit que Saïd a commis une faute : il l'accuse."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec le verbe qui convient.",
+     "text": "Youssef ___ Ba Lahcen de l'avoir guidé.",
+     "answers": [
+      "remercie"
+     ],
+     "choices": [
+      "accuse",
+      "menace"
+     ],
+     "explain": "Il est reconnaissant : il le remercie."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec le verbe qui convient.",
+     "text": "Le vieux chamelier ___ le marchand qui a peur.",
+     "answers": [
+      "rassure"
+     ],
+     "choices": [
+      "trahit",
+      "accuse"
+     ],
+     "explain": "Quand quelqu'un a peur, on le rassure."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Cite trois verbes d'amitié.",
+     "back": "aider, consoler, remercier (aussi : encourager, protéger, pardonner…)"
+    },
+    {
+     "front": "Cite trois verbes de conflit.",
+     "back": "se disputer, accuser, menacer (aussi : trahir, mentir…)"
+    }
+   ]
+  }
+ ]
+}

@@ -6,14 +6,21 @@ class LevelInfo {
   final bool available;
   final List<SubjectRef> subjects;
 
-  LevelInfo({required this.id, required this.name, required this.available, required this.subjects});
+  LevelInfo({
+    required this.id,
+    required this.name,
+    required this.available,
+    required this.subjects,
+  });
 
   factory LevelInfo.fromJson(Map<String, dynamic> j) => LevelInfo(
-        id: j['id'],
-        name: Map<String, String>.from(j['name']),
-        available: j['available'] ?? true,
-        subjects: (j['subjects'] as List).map((s) => SubjectRef.fromJson(s)).toList(),
-      );
+    id: j['id'],
+    name: Map<String, String>.from(j['name']),
+    available: j['available'] ?? true,
+    subjects: (j['subjects'] as List)
+        .map((s) => SubjectRef.fromJson(s))
+        .toList(),
+  );
 }
 
 class SubjectRef {
@@ -34,13 +41,13 @@ class SubjectRef {
   });
 
   factory SubjectRef.fromJson(Map<String, dynamic> j) => SubjectRef(
-        id: j['id'],
-        title: Map<String, String>.from(j['title']),
-        lang: j['lang'],
-        color: j['color'],
-        icon: j['icon'],
-        file: j['file'],
-      );
+    id: j['id'],
+    title: Map<String, String>.from(j['title']),
+    lang: j['lang'],
+    color: j['color'],
+    icon: j['icon'],
+    file: j['file'],
+  );
 
   bool get isRtl => lang == 'ar';
 }
@@ -51,9 +58,13 @@ class SubjectContent {
   SubjectContent({required this.domains, required this.lessons});
 
   factory SubjectContent.fromJson(Map<String, dynamic> j) => SubjectContent(
-        domains: ((j['domains'] ?? []) as List).map((d) => Domain.fromJson(d)).toList(),
-        lessons: ((j['lessons'] ?? []) as List).map((l) => Lesson.fromJson(l)).toList(),
-      );
+    domains: ((j['domains'] ?? []) as List)
+        .map((d) => Domain.fromJson(d))
+        .toList(),
+    lessons: ((j['lessons'] ?? []) as List)
+        .map((l) => Lesson.fromJson(l))
+        .toList(),
+  );
 
   static SubjectContent empty() => SubjectContent(domains: [], lessons: []);
 }
@@ -62,7 +73,8 @@ class Domain {
   final String id;
   final String title;
   Domain({required this.id, required this.title});
-  factory Domain.fromJson(Map<String, dynamic> j) => Domain(id: j['id'], title: j['title']);
+  factory Domain.fromJson(Map<String, dynamic> j) =>
+      Domain(id: j['id'], title: j['title']);
 }
 
 class Lesson {
@@ -85,21 +97,26 @@ class Lesson {
   });
 
   factory Lesson.fromJson(Map<String, dynamic> j) => Lesson(
-        id: j['id'],
-        domain: j['domain'],
-        title: j['title'],
-        summary: j['summary'] ?? '',
-        sample: j['sample'] ?? false,
-        exercises: ((j['exercises'] ?? []) as List).map((e) => Exercise.fromJson(e)).toList(),
-        cards: ((j['cards'] ?? []) as List).map((c) => Flashcard.fromJson(c)).toList(),
-      );
+    id: j['id'],
+    domain: j['domain'],
+    title: j['title'],
+    summary: j['summary'] ?? '',
+    sample: j['sample'] ?? false,
+    exercises: ((j['exercises'] ?? []) as List)
+        .map((e) => Exercise.fromJson(e))
+        .toList(),
+    cards: ((j['cards'] ?? []) as List)
+        .map((c) => Flashcard.fromJson(c))
+        .toList(),
+  );
 }
 
 class Flashcard {
   final String front;
   final String back;
   Flashcard({required this.front, required this.back});
-  factory Flashcard.fromJson(Map<String, dynamic> j) => Flashcard(front: j['front'], back: j['back']);
+  factory Flashcard.fromJson(Map<String, dynamic> j) =>
+      Flashcard(front: j['front'], back: j['back']);
 }
 
 enum ExerciseType { qcm, tf, fill, order, match }
@@ -143,7 +160,9 @@ class Exercise {
       answers: List<String>.from(j['answers'] ?? const []),
       choices: List<String>.from(j['choices'] ?? const []),
       items: List<String>.from(j['items'] ?? const []),
-      pairs: ((j['pairs'] ?? const []) as List).map((p) => List<String>.from(p)).toList(),
+      pairs: ((j['pairs'] ?? const []) as List)
+          .map((p) => List<String>.from(p))
+          .toList(),
       explain: j['explain'] ?? '',
     );
   }
@@ -164,6 +183,8 @@ class Exercise {
     }
   }
 
-  static String trueWord(String lang) => {'ar': 'صحيح', 'fr': 'Vrai', 'en': 'True'}[lang]!;
-  static String falseWord(String lang) => {'ar': 'خطأ', 'fr': 'Faux', 'en': 'False'}[lang]!;
+  static String trueWord(String lang) =>
+      {'ar': 'صحيح', 'fr': 'Vrai', 'en': 'True'}[lang]!;
+  static String falseWord(String lang) =>
+      {'ar': 'خطأ', 'fr': 'Faux', 'en': 'False'}[lang]!;
 }

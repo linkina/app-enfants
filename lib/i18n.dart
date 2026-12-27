@@ -31,7 +31,8 @@ class Tr {
     },
     'story2': {
       'ar': 'كلما تعلّمتَ شيئًا جديدًا، ازداد نور الفانوس.',
-      'fr': 'Chaque fois que tu apprends quelque chose, elle brille un peu plus.',
+      'fr':
+          'Chaque fois que tu apprends quelque chose, elle brille un peu plus.',
       'en': 'Every time you learn something new, it shines a little brighter.',
     },
     'story3Title': {
@@ -84,7 +85,8 @@ class Tr {
     },
     'parentWhy': {
       'ar': 'الحساب يحفظ التقدّم ويسمح للأولياء بمتابعته.',
-      'fr': 'Le compte garde la progression et permet aux parents de la suivre.',
+      'fr':
+          'Le compte garde la progression et permet aux parents de la suivre.',
       'en': 'The account saves progress so parents can follow it.',
     },
     'withGoogle': {
@@ -108,8 +110,16 @@ class Tr {
       'en': 'Account creation is coming in a next version.',
     },
     // Accueil
-    'hello': {'ar': 'مرحبًا يا {name}', 'fr': 'Bonjour {name}', 'en': 'Hi {name}'},
-    'dailyChallenge': {'ar': 'تحدّي اليوم', 'fr': 'Défi du jour', 'en': 'Daily challenge'},
+    'hello': {
+      'ar': 'مرحبًا يا {name}',
+      'fr': 'Bonjour {name}',
+      'en': 'Hi {name}',
+    },
+    'dailyChallenge': {
+      'ar': 'تحدّي اليوم',
+      'fr': 'Défi du jour',
+      'en': 'Daily challenge',
+    },
     'dailyChallengeText': {
       'ar': 'احصل على أكثر من 80% في 3 سلاسل!',
       'fr': 'Obtiens plus de 80 % dans 3 séries !',
@@ -117,7 +127,11 @@ class Tr {
     },
     'reward': {'ar': 'المكافأة', 'fr': 'Récompense', 'en': 'Reward'},
     'xpPoints': {'ar': 'نقطة خبرة', 'fr': 'points d\'XP', 'en': 'XP'},
-    'pickSubject': {'ar': 'اختر مادتك', 'fr': 'Choisis ta matière', 'en': 'Pick a subject'},
+    'pickSubject': {
+      'ar': 'اختر مادتك',
+      'fr': 'Choisis ta matière',
+      'en': 'Pick a subject',
+    },
     'navHome': {'ar': 'الرئيسية', 'fr': 'Accueil', 'en': 'Home'},
     'navRewards': {'ar': 'المكافآت', 'fr': 'Récompenses', 'en': 'Rewards'},
     'navChallenges': {'ar': 'التحديات', 'fr': 'Défis', 'en': 'Challenges'},
@@ -147,7 +161,11 @@ class Tr {
       'fr': 'En bas : l\'accueil, tes récompenses, tes défis et ton profil.',
       'en': 'At the bottom: home, rewards, challenges and your profile.',
     },
-    'skipTour': {'ar': 'تخطَّ الجولة', 'fr': 'Passer la visite', 'en': 'Skip tour'},
+    'skipTour': {
+      'ar': 'تخطَّ الجولة',
+      'fr': 'Passer la visite',
+      'en': 'Skip tour',
+    },
     'otherSubjects': {
       'ar': 'مواد أخرى حسب المستوى',
       'fr': 'D\'autres matières selon le niveau',
@@ -174,15 +192,35 @@ class Tr {
       'fr': 'Pas encore de cartes pour cette leçon.',
       'en': 'No cards for this lesson yet.',
     },
-    'startSeries': {'ar': 'ابدأ السلسلة', 'fr': 'Commencer la série', 'en': 'Start the series'},
+    'startSeries': {
+      'ar': 'ابدأ السلسلة',
+      'fr': 'Commencer la série',
+      'en': 'Start the series',
+    },
     // Exercices
     'check': {'ar': 'تحقّق', 'fr': 'Vérifier', 'en': 'Check'},
-    'goodJob': {'ar': 'أحسنت! فِنُّو فخور بك', 'fr': 'Bravo ! Fenno est fier de toi', 'en': 'Well done! Fenno is proud of you'},
-    'notQuite': {'ar': 'ليس تمامًا… لنرَ لماذا', 'fr': 'Pas tout à fait… voyons pourquoi', 'en': 'Not quite… let\'s see why'},
+    'goodJob': {
+      'ar': 'أحسنت! فِنُّو فخور بك',
+      'fr': 'Bravo ! Fenno est fier de toi',
+      'en': 'Well done! Fenno is proud of you',
+    },
+    'notQuite': {
+      'ar': 'ليس تمامًا… لنرَ لماذا',
+      'fr': 'Pas tout à fait… voyons pourquoi',
+      'en': 'Not quite… let\'s see why',
+    },
     'explanation': {'ar': 'الشرح', 'fr': 'Explication', 'en': 'Explanation'},
-    'rightAnswer': {'ar': 'الجواب الصحيح', 'fr': 'La bonne réponse', 'en': 'Right answer'},
+    'rightAnswer': {
+      'ar': 'الجواب الصحيح',
+      'fr': 'La bonne réponse',
+      'en': 'Right answer',
+    },
     'gotIt': {'ar': 'فهمت!', 'fr': 'J\'ai compris !', 'en': 'Got it!'},
-    'quitTitle': {'ar': 'هل تريد التوقف؟', 'fr': 'Tu veux arrêter ?', 'en': 'Do you want to stop?'},
+    'quitTitle': {
+      'ar': 'هل تريد التوقف؟',
+      'fr': 'Tu veux arrêter ?',
+      'en': 'Do you want to stop?',
+    },
     'quitText': {
       'ar': 'لن تُحفظ هذه السلسلة.',
       'fr': 'Cette série ne sera pas enregistrée.',
@@ -206,64 +244,184 @@ class Tr {
       'en': 'Tap an item, then its match',
     },
     // Fin de série
-    'seriesDone': {'ar': 'أحسنت! أنهيت السلسلة', 'fr': 'Bravo ! Série terminée', 'en': 'Well done! Series complete'},
+    'seriesDone': {
+      'ar': 'أحسنت! أنهيت السلسلة',
+      'fr': 'Bravo ! Série terminée',
+      'en': 'Well done! Series complete',
+    },
     'score': {'ar': 'النتيجة', 'fr': 'Score', 'en': 'Score'},
     'time': {'ar': 'الوقت', 'fr': 'Temps', 'en': 'Time'},
     'xpWon': {'ar': 'الخبرة', 'fr': 'XP', 'en': 'XP'},
     'coinsWon': {'ar': 'القطع', 'fr': 'Pièces', 'en': 'Coins'},
-    'newBadge': {'ar': 'شارة جديدة!', 'fr': 'Nouveau badge !', 'en': 'New badge!'},
+    'newBadge': {
+      'ar': 'شارة جديدة!',
+      'fr': 'Nouveau badge !',
+      'en': 'New badge!',
+    },
     'again': {'ar': 'أعد السلسلة', 'fr': 'Rejouer', 'en': 'Play again'},
     'backHome': {'ar': 'العودة', 'fr': 'Retour', 'en': 'Back'},
-    'streakTitle': {'ar': 'فانوسك يضيء!', 'fr': 'Ta lanterne brille !', 'en': 'Your lantern shines!'},
-    'streakDays': {'ar': '{n} يوم متتالٍ', 'fr': '{n} jour(s) d\'affilée', 'en': '{n} day(s) in a row'},
+    'streakTitle': {
+      'ar': 'فانوسك يضيء!',
+      'fr': 'Ta lanterne brille !',
+      'en': 'Your lantern shines!',
+    },
+    'streakDays': {
+      'ar': '{n} يوم متتالٍ',
+      'fr': '{n} jour(s) d\'affilée',
+      'en': '{n} day(s) in a row',
+    },
     'streakText': {
       'ar': 'رائع! عد غدًا ليبقى فانوسك مضيئًا.',
       'fr': 'Super ! Reviens demain pour garder ta lanterne allumée.',
       'en': 'Great! Come back tomorrow to keep your lantern lit.',
     },
     // Révision
-    'flip': {'ar': 'اقلب البطاقة', 'fr': 'Retourner la carte', 'en': 'Flip the card'},
-    'reviewDone': {'ar': 'أحسنت! أنهيت المراجعة', 'fr': 'Bravo ! Révision terminée', 'en': 'Well done! Review complete'},
-    'reviewDoneText': {'ar': 'لقد راجعت كل البطاقات', 'fr': 'Tu as révisé toutes les cartes', 'en': 'You reviewed all the cards'},
+    'flip': {
+      'ar': 'اقلب البطاقة',
+      'fr': 'Retourner la carte',
+      'en': 'Flip the card',
+    },
+    'reviewDone': {
+      'ar': 'أحسنت! أنهيت المراجعة',
+      'fr': 'Bravo ! Révision terminée',
+      'en': 'Well done! Review complete',
+    },
+    'reviewDoneText': {
+      'ar': 'لقد راجعت كل البطاقات',
+      'fr': 'Tu as révisé toutes les cartes',
+      'en': 'You reviewed all the cards',
+    },
     // Récompenses
     'badges': {'ar': 'الشارات', 'fr': 'Badges', 'en': 'Badges'},
     'catDiscovery': {'ar': 'الاكتشاف', 'fr': 'Découverte', 'en': 'Discovery'},
     'catProgress': {'ar': 'التقدّم', 'fr': 'Progrès', 'en': 'Progress'},
-    'catPerformance': {'ar': 'الأداء', 'fr': 'Performance', 'en': 'Performance'},
+    'catPerformance': {
+      'ar': 'الأداء',
+      'fr': 'Performance',
+      'en': 'Performance',
+    },
     'catSteady': {'ar': 'المواظبة', 'fr': 'Assiduité', 'en': 'Consistency'},
     // Défis
-    'challengesToday': {'ar': 'تحديات اليوم', 'fr': 'Défis du jour', 'en': 'Today\'s challenges'},
-    'ch1': {'ar': 'أنجز سلسلة واحدة', 'fr': 'Termine une série', 'en': 'Finish one series'},
-    'ch2': {'ar': 'احصل على أكثر من 80% في 3 سلاسل', 'fr': 'Plus de 80 % dans 3 séries', 'en': 'Over 80% in 3 series'},
-    'ch3': {'ar': 'راجع بطاقات درس واحد', 'fr': 'Révise les cartes d\'une leçon', 'en': 'Review one lesson\'s cards'},
+    'challengesToday': {
+      'ar': 'تحديات اليوم',
+      'fr': 'Défis du jour',
+      'en': 'Today\'s challenges',
+    },
+    'ch1': {
+      'ar': 'أنجز سلسلة واحدة',
+      'fr': 'Termine une série',
+      'en': 'Finish one series',
+    },
+    'ch2': {
+      'ar': 'احصل على أكثر من 80% في 3 سلاسل',
+      'fr': 'Plus de 80 % dans 3 séries',
+      'en': 'Over 80% in 3 series',
+    },
+    'ch3': {
+      'ar': 'راجع بطاقات درس واحد',
+      'fr': 'Révise les cartes d\'une leçon',
+      'en': 'Review one lesson\'s cards',
+    },
     'done': {'ar': 'تمّ', 'fr': 'Fait', 'en': 'Done'},
     // Profil
-    'changeAvatar': {'ar': 'غيّر صورتي', 'fr': 'Changer mon avatar', 'en': 'Change avatar'},
-    'statStreak': {'ar': 'أيام متتالية', 'fr': 'Jours d\'affilée', 'en': 'Day streak'},
-    'statLessons': {'ar': 'دروس مكتملة', 'fr': 'Leçons faites', 'en': 'Lessons done'},
+    'changeAvatar': {
+      'ar': 'غيّر صورتي',
+      'fr': 'Changer mon avatar',
+      'en': 'Change avatar',
+    },
+    'statStreak': {
+      'ar': 'أيام متتالية',
+      'fr': 'Jours d\'affilée',
+      'en': 'Day streak',
+    },
+    'statLessons': {
+      'ar': 'دروس مكتملة',
+      'fr': 'Leçons faites',
+      'en': 'Lessons done',
+    },
     'statXp': {'ar': 'نقاط الخبرة', 'fr': 'Points d\'XP', 'en': 'XP points'},
     'statCoins': {'ar': 'قطع نقدية', 'fr': 'Pièces', 'en': 'Coins'},
     'statStars': {'ar': 'نجوم', 'fr': 'Étoiles', 'en': 'Stars'},
     'statBadges': {'ar': 'شارات', 'fr': 'Badges', 'en': 'Badges'},
-    'parentsSpace': {'ar': 'فضاء الأولياء', 'fr': 'Espace parents', 'en': 'Parents\' area'},
-    'replayTour': {'ar': 'أعد الجولة التعريفية', 'fr': 'Revoir la visite guidée', 'en': 'Replay the tour'},
-    'appLanguage': {'ar': 'لغة التطبيق', 'fr': 'Langue de l\'application', 'en': 'App language'},
+    'parentsSpace': {
+      'ar': 'فضاء الأولياء',
+      'fr': 'Espace parents',
+      'en': 'Parents\' area',
+    },
+    'replayTour': {
+      'ar': 'أعد الجولة التعريفية',
+      'fr': 'Revoir la visite guidée',
+      'en': 'Replay the tour',
+    },
+    'appLanguage': {
+      'ar': 'لغة التطبيق',
+      'fr': 'Langue de l\'application',
+      'en': 'App language',
+    },
     // Parents
-    'gateTitle': {'ar': 'للأولياء فقط', 'fr': 'Réservé aux parents', 'en': 'Parents only'},
-    'gateQuestion': {'ar': 'كم يساوي {a} × {b}؟', 'fr': 'Combien font {a} × {b} ?', 'en': 'What is {a} × {b}?'},
-    'gateWrong': {'ar': 'جواب خاطئ، حاول مرة أخرى.', 'fr': 'Mauvaise réponse, réessaie.', 'en': 'Wrong answer, try again.'},
-    'followChild': {'ar': 'متابعة طفلك', 'fr': 'Suivi de votre enfant', 'en': 'Your child\'s progress'},
+    'gateTitle': {
+      'ar': 'للأولياء فقط',
+      'fr': 'Réservé aux parents',
+      'en': 'Parents only',
+    },
+    'gateQuestion': {
+      'ar': 'كم يساوي {a} × {b}؟',
+      'fr': 'Combien font {a} × {b} ?',
+      'en': 'What is {a} × {b}?',
+    },
+    'gateWrong': {
+      'ar': 'جواب خاطئ، حاول مرة أخرى.',
+      'fr': 'Mauvaise réponse, réessaie.',
+      'en': 'Wrong answer, try again.',
+    },
+    'followChild': {
+      'ar': 'متابعة طفلك',
+      'fr': 'Suivi de votre enfant',
+      'en': 'Your child\'s progress',
+    },
     'thisWeek': {'ar': 'هذا الأسبوع', 'fr': 'Cette semaine', 'en': 'This week'},
-    'activeDays': {'ar': 'أيام نشاط', 'fr': 'Jours actifs', 'en': 'Active days'},
-    'activities': {'ar': 'أنشطة منجزة', 'fr': 'Activités faites', 'en': 'Activities'},
+    'activeDays': {
+      'ar': 'أيام نشاط',
+      'fr': 'Jours actifs',
+      'en': 'Active days',
+    },
+    'activities': {
+      'ar': 'أنشطة منجزة',
+      'fr': 'Activités faites',
+      'en': 'Activities',
+    },
     'minutes': {'ar': 'دقائق', 'fr': 'Minutes', 'en': 'Minutes'},
-    'bySubject': {'ar': 'المتابعة حسب المادة', 'fr': 'Suivi par matière', 'en': 'By subject'},
-    'notStarted': {'ar': 'لم يبدأ بعد', 'fr': 'Pas encore commencé', 'en': 'Not started yet'},
-    'lessonsOf': {'ar': '{a} من {b} دروس', 'fr': '{a} leçon(s) sur {b}', 'en': '{a} of {b} lessons'},
-    'avgScore': {'ar': 'المعدل {n}%', 'fr': 'Moyenne {n} %', 'en': 'Average {n}%'},
+    'bySubject': {
+      'ar': 'المتابعة حسب المادة',
+      'fr': 'Suivi par matière',
+      'en': 'By subject',
+    },
+    'notStarted': {
+      'ar': 'لم يبدأ بعد',
+      'fr': 'Pas encore commencé',
+      'en': 'Not started yet',
+    },
+    'lessonsOf': {
+      'ar': '{a} من {b} دروس',
+      'fr': '{a} leçon(s) sur {b}',
+      'en': '{a} of {b} lessons',
+    },
+    'avgScore': {
+      'ar': 'المعدل {n}%',
+      'fr': 'Moyenne {n} %',
+      'en': 'Average {n}%',
+    },
     'settings': {'ar': 'الإعدادات', 'fr': 'Réglages', 'en': 'Settings'},
-    'changeLevel': {'ar': 'تغيير المستوى', 'fr': 'Changer de niveau', 'en': 'Change level'},
-    'resetProgress': {'ar': 'مسح التقدّم', 'fr': 'Effacer la progression', 'en': 'Reset progress'},
+    'changeLevel': {
+      'ar': 'تغيير المستوى',
+      'fr': 'Changer de niveau',
+      'en': 'Change level',
+    },
+    'resetProgress': {
+      'ar': 'مسح التقدّم',
+      'fr': 'Effacer la progression',
+      'en': 'Reset progress',
+    },
     'resetConfirm': {
       'ar': 'سيتم حذف كل التقدّم والنقاط على هذا الجهاز. هل أنت متأكد؟',
       'fr': 'Toute la progression et les points de cet appareil seront effacés. Vous confirmez ?',
@@ -280,7 +438,15 @@ class Tr {
   }
 
   static const weekdays = {
-    'ar': ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'],
+    'ar': [
+      'الإثنين',
+      'الثلاثاء',
+      'الأربعاء',
+      'الخميس',
+      'الجمعة',
+      'السبت',
+      'الأحد',
+    ],
     'fr': ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
     'en': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
   };

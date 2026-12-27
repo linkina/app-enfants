@@ -13,7 +13,12 @@ class SessionEndScreen extends StatefulWidget {
   final SessionResult result;
   final SubjectRef subject;
   final Lesson lesson;
-  const SessionEndScreen({super.key, required this.result, required this.subject, required this.lesson});
+  const SessionEndScreen({
+    super.key,
+    required this.result,
+    required this.subject,
+    required this.lesson,
+  });
   @override
   State<SessionEndScreen> createState() => _SessionEndScreenState();
 }
@@ -29,55 +34,120 @@ class _SessionEndScreenState extends State<SessionEndScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (showStreak) return StreakScreen(onContinue: () => setState(() => showStreak = false));
+    if (showStreak) {
+      return StreakScreen(onContinue: () => setState(() => showStreak = false));
+    }
     final r = widget.result;
     final lang = context.app.uiLang;
     return Scaffold(
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 20),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            const Spacer(),
-            const Center(child: Fenno(size: 170, happy: true)),
-            const SizedBox(height: 10),
-            Text(context.tr('seriesDone'),
-                textAlign: TextAlign.center, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
-            const SizedBox(height: 6),
-            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              for (var s = 1; s <= 3; s++)
-                Icon(Icons.star_rounded, size: 44, color: r.stars >= s ? AppColors.saffron : const Color(0xFFE2DCD0)),
-            ]),
-            const SizedBox(height: 16),
-            Row(children: [
-              _Stat(label: context.tr('score'), value: '${r.correct}/${r.total}', color: AppColors.primary),
-              const SizedBox(width: 10),
-              _Stat(label: context.tr('xpWon'), value: '+${r.xp}', color: const Color(0xFF4C6FD8)),
-              const SizedBox(width: 10),
-              _Stat(label: context.tr('time'), value: formatDuration(r.seconds), color: AppColors.saffronDark),
-            ]),
-            if (r.newBadges.isNotEmpty) ...[
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Spacer(),
+              const Center(child: Fenno(size: 170, happy: true)),
+              const SizedBox(height: 10),
+              Text(
+                context.tr('seriesDone'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (var s = 1; s <= 3; s++)
+                    Icon(
+                      Icons.star_rounded,
+                      size: 44,
+                      color: r.stars >= s
+                          ? AppColors.saffron
+                          : const Color(0xFFE2DCD0),
+                    ),
+                ],
+              ),
               const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: cardDecoration(color: AppColors.saffronLight, border: const Color(0xFFF3D9A6)),
-                child: Column(children: [
-                  Text(context.tr('newBadge'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
-                  const SizedBox(height: 6),
-                  Wrap(spacing: 12, runSpacing: 8, alignment: WrapAlignment.center, children: [
-                    for (final b in r.newBadges) BadgeBubble(badge: b, earned: true, size: 58, label: b.name[lang]),
-                  ]),
-                ]),
+              Row(
+                children: [
+                  _Stat(
+                    label: context.tr('score'),
+                    value: '${r.correct}/${r.total}',
+                    color: AppColors.primary,
+                  ),
+                  const SizedBox(width: 10),
+                  _Stat(
+                    label: context.tr('xpWon'),
+                    value: '+${r.xp}',
+                    color: const Color(0xFF4C6FD8),
+                  ),
+                  const SizedBox(width: 10),
+                  _Stat(
+                    label: context.tr('time'),
+                    value: formatDuration(r.seconds),
+                    color: AppColors.saffronDark,
+                  ),
+                ],
+              ),
+              if (r.newBadges.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: cardDecoration(
+                    color: AppColors.saffronLight,
+                    border: const Color(0xFFF3D9A6),
+                  ),
+                  child: Column(
+                    children: [
+                      Text(
+                        context.tr('newBadge'),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 17,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Wrap(
+                        spacing: 12,
+                        runSpacing: 8,
+                        alignment: WrapAlignment.center,
+                        children: [
+                          for (final b in r.newBadges)
+                            BadgeBubble(
+                              badge: b,
+                              earned: true,
+                              size: 58,
+                              label: b.name[lang],
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              const Spacer(),
+              PrimaryButton(
+                label: context.tr('again'),
+                onPressed: () => Navigator.of(context).pushReplacement(
+                  MaterialPageRoute(
+                    builder: (_) => ExerciseScreen(
+                      subject: widget.subject,
+                      lesson: widget.lesson,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              SecondaryButton(
+                label: context.tr('backHome'),
+                onPressed: () => Navigator.of(context).pop(),
               ),
             ],
-            const Spacer(),
-            PrimaryButton(
-              label: context.tr('again'),
-              onPressed: () => Navigator.of(context).pushReplacement(MaterialPageRoute(
-                  builder: (_) => ExerciseScreen(subject: widget.subject, lesson: widget.lesson))),
-            ),
-            const SizedBox(height: 12),
-            SecondaryButton(label: context.tr('backHome'), onPressed: () => Navigator.of(context).pop()),
-          ]),
+          ),
         ),
       ),
     );
@@ -91,15 +161,30 @@ class _Stat extends StatelessWidget {
   const _Stat({required this.label, required this.value, required this.color});
   @override
   Widget build(BuildContext context) => Expanded(
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          decoration: cardDecoration(),
-          child: Column(children: [
-            Text(label, style: const TextStyle(color: AppColors.muted, fontWeight: FontWeight.w700)),
-            Text(value, style: TextStyle(color: color, fontSize: 22, fontWeight: FontWeight.w800)),
-          ]),
-        ),
-      );
+    child: Container(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      decoration: cardDecoration(),
+      child: Column(
+        children: [
+          Text(
+            label,
+            style: const TextStyle(
+              color: AppColors.muted,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          Text(
+            value,
+            style: TextStyle(
+              color: color,
+              fontSize: 22,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 /// Célébration de la lanterne quand l'enfant apprend un nouveau jour.
@@ -118,58 +203,94 @@ class StreakScreen extends StatelessWidget {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 20),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            const Spacer(),
-            const Center(child: LanternIcon(size: 130)),
-            const SizedBox(height: 20),
-            Text(context.tr('streakTitle'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Spacer(),
+              const Center(child: LanternIcon(size: 130)),
+              const SizedBox(height: 20),
+              Text(
+                context.tr('streakTitle'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.saffron, fontSize: 30, fontWeight: FontWeight.w800)),
-            Text(context.tr('streakDays', {'n': app.currentStreak}),
+                style: const TextStyle(
+                  color: AppColors.saffron,
+                  fontSize: 30,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              Text(
+                context.tr('streakDays', {'n': app.currentStreak}),
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700)),
-            const SizedBox(height: 24),
-            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              for (var i = 0; i < 7; i++)
-                Builder(builder: (_) {
-                  final day = monday.add(Duration(days: i));
-                  final key = AppState.dayKey(day);
-                  final active = (app.activitiesByDay[key] ?? 0) > 0;
-                  final isToday = key == AppState.today;
-                  return Column(children: [
-                    Text(Tr.weekdays[lang]![i],
-                        style: TextStyle(
-                            color: isToday ? AppColors.saffron : const Color(0xFFB8D6D4),
-                            fontSize: lang == 'ar' ? 11 : 13,
-                            fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 6),
-                    Container(
-                      width: 36,
-                      height: 36,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: active ? AppColors.saffron : const Color(0x33FFFFFF),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Text('${day.day}',
-                          style: TextStyle(
-                              color: active ? AppColors.ink : Colors.white, fontWeight: FontWeight.w800)),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  for (var i = 0; i < 7; i++)
+                    Builder(
+                      builder: (_) {
+                        final day = monday.add(Duration(days: i));
+                        final key = AppState.dayKey(day);
+                        final active = (app.activitiesByDay[key] ?? 0) > 0;
+                        final isToday = key == AppState.today;
+                        return Column(
+                          children: [
+                            Text(
+                              Tr.weekdays[lang]![i],
+                              style: TextStyle(
+                                color: isToday
+                                    ? AppColors.saffron
+                                    : const Color(0xFFB8D6D4),
+                                fontSize: lang == 'ar' ? 11 : 13,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Container(
+                              width: 36,
+                              height: 36,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: active
+                                    ? AppColors.saffron
+                                    : const Color(0x33FFFFFF),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Text(
+                                '${day.day}',
+                                style: TextStyle(
+                                  color: active ? AppColors.ink : Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
                     ),
-                  ]);
-                }),
-            ]),
-            const SizedBox(height: 24),
-            Text(context.tr('streakText'),
-                textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 17)),
-            const Spacer(),
-            PrimaryButton(
-              label: context.tr('continue'),
-              color: AppColors.saffron,
-              shadow: AppColors.saffronDark,
-              textColor: AppColors.ink,
-              onPressed: onContinue,
-            ),
-          ]),
+                ],
+              ),
+              const SizedBox(height: 24),
+              Text(
+                context.tr('streakText'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white, fontSize: 17),
+              ),
+              const Spacer(),
+              PrimaryButton(
+                label: context.tr('continue'),
+                color: AppColors.saffron,
+                shadow: AppColors.saffronDark,
+                textColor: AppColors.ink,
+                onPressed: onContinue,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -181,7 +302,13 @@ class BadgeBubble extends StatelessWidget {
   final bool earned;
   final double size;
   final String? label;
-  const BadgeBubble({super.key, required this.badge, required this.earned, this.size = 64, this.label});
+  const BadgeBubble({
+    super.key,
+    required this.badge,
+    required this.earned,
+    this.size = 64,
+    this.label,
+  });
 
   static const _catColors = {
     BadgeCat.discovery: Color(0xFF2FA36B),
@@ -195,27 +322,45 @@ class BadgeBubble extends StatelessWidget {
     final c = _catColors[badge.cat]!;
     return SizedBox(
       width: size + 18,
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: earned ? c : const Color(0xFFEDE7DC),
-            border: Border.all(color: earned ? Colors.white : const Color(0xFFE0D8CB), width: 3),
-            boxShadow: earned ? [BoxShadow(color: c.withValues(alpha: 0.4), blurRadius: 10)] : null,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: size,
+            height: size,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: earned ? c : const Color(0xFFEDE7DC),
+              border: Border.all(
+                color: earned ? Colors.white : const Color(0xFFE0D8CB),
+                width: 3,
+              ),
+              boxShadow: earned
+                  ? [BoxShadow(color: c.withValues(alpha: 0.4), blurRadius: 10)]
+                  : null,
+            ),
+            child: Icon(
+              badge.icon,
+              color: earned ? Colors.white : const Color(0xFFB9B1A3),
+              size: size * 0.5,
+            ),
           ),
-          child: Icon(badge.icon, color: earned ? Colors.white : const Color(0xFFB9B1A3), size: size * 0.5),
-        ),
-        if (label != null) ...[
-          const SizedBox(height: 4),
-          Text(label!,
+          if (label != null) ...[
+            const SizedBox(height: 4),
+            Text(
+              label!,
               textAlign: TextAlign.center,
               maxLines: 2,
               style: TextStyle(
-                  fontSize: 13, fontWeight: FontWeight.w700, color: earned ? AppColors.ink : AppColors.muted, height: 1.1)),
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: earned ? AppColors.ink : AppColors.muted,
+                height: 1.1,
+              ),
+            ),
+          ],
         ],
-      ]),
+      ),
     );
   }
 }

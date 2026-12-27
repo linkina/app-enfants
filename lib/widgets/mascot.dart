@@ -7,14 +7,21 @@ class Fenno extends StatelessWidget {
   final double size;
   final bool happy;
   final bool lantern;
-  const Fenno({super.key, this.size = 120, this.happy = false, this.lantern = true});
+  const Fenno({
+    super.key,
+    this.size = 120,
+    this.happy = false,
+    this.lantern = true,
+  });
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        width: size,
-        height: size,
-        child: CustomPaint(painter: _FennoPainter(happy: happy, lantern: lantern)),
-      );
+    width: size,
+    height: size,
+    child: CustomPaint(
+      painter: _FennoPainter(happy: happy, lantern: lantern),
+    ),
+  );
 }
 
 class _FennoPainter extends CustomPainter {
@@ -36,12 +43,28 @@ class _FennoPainter extends CustomPainter {
     canvas.drawOval(const Rect.fromLTWH(58, 128, 84, 62), fur);
     canvas.drawOval(const Rect.fromLTWH(76, 140, 48, 46), face);
     // Grandes oreilles
-    final earL = Path()..moveTo(44, 92)..lineTo(24, 12)..quadraticBezierTo(66, 30, 90, 66)..close();
-    final earR = Path()..moveTo(156, 92)..lineTo(176, 12)..quadraticBezierTo(134, 30, 110, 66)..close();
+    final earL = Path()
+      ..moveTo(44, 92)
+      ..lineTo(24, 12)
+      ..quadraticBezierTo(66, 30, 90, 66)
+      ..close();
+    final earR = Path()
+      ..moveTo(156, 92)
+      ..lineTo(176, 12)
+      ..quadraticBezierTo(134, 30, 110, 66)
+      ..close();
     canvas.drawPath(earL, furDark);
     canvas.drawPath(earR, furDark);
-    final earLi = Path()..moveTo(50, 82)..lineTo(36, 30)..quadraticBezierTo(64, 44, 80, 68)..close();
-    final earRi = Path()..moveTo(150, 82)..lineTo(164, 30)..quadraticBezierTo(136, 44, 120, 68)..close();
+    final earLi = Path()
+      ..moveTo(50, 82)
+      ..lineTo(36, 30)
+      ..quadraticBezierTo(64, 44, 80, 68)
+      ..close();
+    final earRi = Path()
+      ..moveTo(150, 82)
+      ..lineTo(164, 30)
+      ..quadraticBezierTo(136, 44, 120, 68)
+      ..close();
     canvas.drawPath(earLi, inner);
     canvas.drawPath(earRi, inner);
     // Tête
@@ -60,8 +83,20 @@ class _FennoPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 5
         ..strokeCap = StrokeCap.round;
-      canvas.drawArc(const Rect.fromLTWH(64, 92, 24, 18), math.pi, math.pi, false, eye);
-      canvas.drawArc(const Rect.fromLTWH(112, 92, 24, 18), math.pi, math.pi, false, eye);
+      canvas.drawArc(
+        const Rect.fromLTWH(64, 92, 24, 18),
+        math.pi,
+        math.pi,
+        false,
+        eye,
+      );
+      canvas.drawArc(
+        const Rect.fromLTWH(112, 92, 24, 18),
+        math.pi,
+        math.pi,
+        false,
+        eye,
+      );
     } else {
       canvas.drawCircle(const Offset(77, 102), 10, ink);
       canvas.drawCircle(const Offset(123, 102), 10, ink);
@@ -94,22 +129,38 @@ class _FennoPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _FennoPainter old) => old.happy != happy || old.lantern != lantern;
+  bool shouldRepaint(covariant _FennoPainter old) =>
+      old.happy != happy || old.lantern != lantern;
 }
 
 /// Dessine une lanterne marocaine dont le coin haut-gauche est (0,0), largeur [w].
-void paintLantern(Canvas canvas, double w, {bool glow = true, double light = 1}) {
+void paintLantern(
+  Canvas canvas,
+  double w, {
+  bool glow = true,
+  double light = 1,
+}) {
   final h = w * 1.45;
   if (glow && light > 0) {
     final g = Paint()
-      ..shader = RadialGradient(colors: [
-        const Color(0xFFFFD36B).withValues(alpha: 0.75 * light),
-        const Color(0x00FFD36B),
-      ]).createShader(Rect.fromCircle(center: Offset(w / 2, h * 0.58), radius: w * 1.1));
+      ..shader =
+          RadialGradient(
+            colors: [
+              const Color(0xFFFFD36B).withValues(alpha: 0.75 * light),
+              const Color(0x00FFD36B),
+            ],
+          ).createShader(
+            Rect.fromCircle(center: Offset(w / 2, h * 0.58), radius: w * 1.1),
+          );
     canvas.drawCircle(Offset(w / 2, h * 0.58), w * 1.1, g);
   }
   final metal = Paint()..color = const Color(0xFF0B5357);
-  final glass = Paint()..color = Color.lerp(const Color(0xFF7A6A55), const Color(0xFFFFC94A), light)!;
+  final glass = Paint()
+    ..color = Color.lerp(
+      const Color(0xFF7A6A55),
+      const Color(0xFFFFC94A),
+      light,
+    )!;
   // Anneau
   final ring = Paint()
     ..color = metal.color
@@ -125,7 +176,9 @@ void paintLantern(Canvas canvas, double w, {bool glow = true, double light = 1})
   canvas.drawPath(roof, metal);
   // Verre
   final body = RRect.fromRectAndRadius(
-      Rect.fromLTWH(w * 0.18, h * 0.3, w * 0.64, h * 0.52), Radius.circular(w * 0.12));
+    Rect.fromLTWH(w * 0.18, h * 0.3, w * 0.64, h * 0.52),
+    Radius.circular(w * 0.12),
+  );
   canvas.drawRRect(body, glass);
   // Barreaux
   final bar = Paint()
@@ -144,8 +197,12 @@ void paintLantern(Canvas canvas, double w, {bool glow = true, double light = 1})
   }
   // Base
   canvas.drawRRect(
-      RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.1, h * 0.82, w * 0.8, h * 0.1), Radius.circular(w * 0.05)),
-      metal);
+    RRect.fromRectAndRadius(
+      Rect.fromLTWH(w * 0.1, h * 0.82, w * 0.8, h * 0.1),
+      Radius.circular(w * 0.05),
+    ),
+    metal,
+  );
 }
 
 class LanternIcon extends StatelessWidget {
@@ -154,17 +211,18 @@ class LanternIcon extends StatelessWidget {
   const LanternIcon({super.key, this.size = 28, this.light = 1});
   @override
   Widget build(BuildContext context) => SizedBox(
-        width: size,
-        height: size * 1.45,
-        child: CustomPaint(painter: _LanternPainter(light)),
-      );
+    width: size,
+    height: size * 1.45,
+    child: CustomPaint(painter: _LanternPainter(light)),
+  );
 }
 
 class _LanternPainter extends CustomPainter {
   final double light;
   _LanternPainter(this.light);
   @override
-  void paint(Canvas canvas, Size size) => paintLantern(canvas, size.width, glow: light > 0, light: light);
+  void paint(Canvas canvas, Size size) =>
+      paintLantern(canvas, size.width, glow: light > 0, light: light);
   @override
   bool shouldRepaint(covariant _LanternPainter old) => old.light != light;
 }

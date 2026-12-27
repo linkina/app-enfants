@@ -60,6 +60,10 @@ BoxDecoration cardDecoration({Color color = Colors.white, Color? border}) =>
       borderRadius: BorderRadius.circular(kRadius),
       border: Border.all(color: border ?? AppColors.line, width: 1.5),
       boxShadow: const [
-        BoxShadow(color: Color(0x14000000), blurRadius: 10, offset: Offset(0, 4)),
+        BoxShadow(
+          color: Color(0x14000000),
+          blurRadius: 10,
+          offset: Offset(0, 4),
+        ),
       ],
     );
