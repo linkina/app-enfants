@@ -133,6 +133,45 @@ class Tr {
       'en': 'Pick a subject',
     },
     'navHome': {'ar': 'الرئيسية', 'fr': 'Accueil', 'en': 'Home'},
+    'navLibrary': {'ar': 'المكتبة', 'fr': 'Bibliothèque', 'en': 'Library'},
+    'library': {'ar': 'المكتبة', 'fr': 'Bibliothèque', 'en': 'Library'},
+    'libraryHint': {
+      'ar': 'ملخّصات الدروس ووثائق للطباعة، حسب المادة.',
+      'fr': 'Les fiches de leçons et les documents à imprimer, par matière.',
+      'en': 'Lesson sheets and printable documents, by subject.',
+    },
+    'lessonSheets': {
+      'ar': 'ملخّصات الدروس',
+      'fr': 'Fiches de leçons',
+      'en': 'Lesson sheets',
+    },
+    'printables': {'ar': 'للطباعة', 'fr': 'À imprimer', 'en': 'To print'},
+    'printablesSoon': {
+      'ar': 'الوثائق القابلة للطباعة قادمة قريبًا.',
+      'fr': 'Les documents à imprimer arrivent bientôt.',
+      'en': 'Printable documents are coming soon.',
+    },
+    'kind_lessons': {
+      'ar': 'ملخّصات',
+      'fr': 'Rappels de cours',
+      'en': 'Lesson notes',
+    },
+    'kind_exercises': {'ar': 'تمارين', 'fr': 'Exercices', 'en': 'Exercises'},
+    'kind_exam': {
+      'ar': 'نماذج امتحانات',
+      'fr': 'Exemples d\'examens',
+      'en': 'Sample exams',
+    },
+    'kind_corrections': {
+      'ar': 'التصحيح',
+      'fr': 'Corrigés',
+      'en': 'Answer keys',
+    },
+    'openFailed': {
+      'ar': 'تعذّر فتح الوثيقة.',
+      'fr': 'Impossible d\'ouvrir le document.',
+      'en': 'Could not open the document.',
+    },
     'navRewards': {'ar': 'المكافآت', 'fr': 'Récompenses', 'en': 'Rewards'},
     'navChallenges': {'ar': 'التحديات', 'fr': 'Défis', 'en': 'Challenges'},
     'navProfile': {'ar': 'ملفي', 'fr': 'Profil', 'en': 'Profile'},
@@ -157,9 +196,10 @@ class Tr {
       'en': 'Choose the subject you want to learn.',
     },
     'tour5': {
-      'ar': 'في الأسفل: الرئيسية، مكافآتك، التحديات وملفك.',
-      'fr': 'En bas : l\'accueil, tes récompenses, tes défis et ton profil.',
-      'en': 'At the bottom: home, rewards, challenges and your profile.',
+      'ar': 'في الأسفل: الرئيسية، المكتبة، مكافآتك، التحديات وملفك.',
+      'fr': 'En bas : l\'accueil, la bibliothèque, tes récompenses, tes défis et ton profil.',
+      'en':
+          'At the bottom: home, library, rewards, challenges and your profile.',
     },
     'skipTour': {
       'ar': 'تخطَّ الجولة',
@@ -426,6 +466,26 @@ class Tr {
       'ar': 'سيتم حذف كل التقدّم والنقاط على هذا الجهاز. هل أنت متأكد؟',
       'fr': 'Toute la progression et les points de cet appareil seront effacés. Vous confirmez ?',
       'en': 'All progress and points on this device will be erased. Are you sure?',
+    },
+    'reminders': {
+      'ar': 'تذكيرات يومية',
+      'fr': 'Rappels quotidiens',
+      'en': 'Daily reminders',
+    },
+    'remindersHint': {
+      'ar': 'إشعار لطيف يذكّر طفلك بالتعلّم.',
+      'fr': 'Une notification douce pour penser à apprendre.',
+      'en': 'A gentle notification to remember to learn.',
+    },
+    'remindersOff': {
+      'ar': 'الإشعارات غير متوفّرة بعد في هذه النسخة.',
+      'fr': 'Les notifications ne sont pas encore disponibles dans cette version.',
+      'en': 'Notifications are not available in this version yet.',
+    },
+    'remindersDenied': {
+      'ar': 'لم يُسمح بالإشعارات. يمكنك تفعيلها من إعدادات الهاتف.',
+      'fr': 'Les notifications ont été refusées. Vous pouvez les autoriser dans les réglages du téléphone.',
+      'en': 'Notifications were denied. You can allow them in the phone settings.',
     },
     'cancel': {'ar': 'إلغاء', 'fr': 'Annuler', 'en': 'Cancel'},
     'confirm': {'ar': 'تأكيد', 'fr': 'Confirmer', 'en': 'Confirm'},

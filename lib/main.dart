@@ -4,6 +4,7 @@ import 'data/content_repository.dart';
 import 'models/app_state.dart';
 import 'screens/home_shell.dart';
 import 'screens/onboarding.dart';
+import 'services/notifications.dart';
 import 'theme.dart';
 import 'widgets/common.dart';
 
@@ -11,7 +12,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final state = AppState();
   final repo = ContentRepository();
-  await Future.wait([state.load(), repo.load()]);
+  await Future.wait([state.load(), repo.load(), Notifications.init()]);
   runApp(FanousApp(state: state, repo: repo));
 }
 

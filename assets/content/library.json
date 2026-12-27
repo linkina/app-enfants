@@ -1,0 +1,4 @@
+{
+  "_aide": "Documents à imprimer (PDF), téléchargés à la demande. subject = id de la matière dans index.json ; kind = lessons, exercises, exam ou corrections ; url = adresse publique du PDF ; size = taille affichée.",
+  "docs": []
+}

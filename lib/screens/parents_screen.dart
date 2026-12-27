@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../i18n.dart';
 import '../models/app_state.dart';
 import '../models/content.dart';
+import '../services/notifications.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 
@@ -253,9 +254,49 @@ class _ParentsScreenState extends State<ParentsScreen> {
                 ],
                 onChanged: (v) => setState(() {
                   app.update(() => app.level = v ?? app.level);
+                  if (app.remindersOn) {
+                    Notifications.refresh(level: app.level, lang: app.uiLang);
+                  }
                   subjects = context.repo.allSubjects(app.level);
                 }),
               ),
+            ),
+            const Divider(height: 1),
+            SwitchListTile(
+              secondary: const Icon(
+                Icons.notifications_active_rounded,
+                color: AppColors.primary,
+              ),
+              title: Text(
+                context.tr('reminders'),
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: Text(context.tr('remindersHint')),
+              value: app.remindersOn,
+              onChanged: (on) async {
+                final messenger = ScaffoldMessenger.of(context);
+                if (!Notifications.available) {
+                  messenger.showSnackBar(
+                    SnackBar(content: Text(context.tr('remindersOff'))),
+                  );
+                  return;
+                }
+                if (on) {
+                  final ok = await Notifications.enable(
+                    level: app.level,
+                    lang: app.uiLang,
+                  );
+                  if (!ok && context.mounted) {
+                    messenger.showSnackBar(
+                      SnackBar(content: Text(context.tr('remindersDenied'))),
+                    );
+                    return;
+                  }
+                } else {
+                  await Notifications.disable();
+                }
+                app.update(() => app.remindersOn = on);
+              },
             ),
             const Divider(height: 1),
             ListTile(

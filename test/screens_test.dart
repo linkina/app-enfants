@@ -5,6 +5,7 @@ import 'package:fanous/main.dart';
 import 'package:fanous/models/app_state.dart';
 import 'package:fanous/models/content.dart';
 import 'package:fanous/screens/exercise_screen.dart';
+import 'package:fanous/screens/library_screen.dart';
 import 'package:fanous/screens/parents_screen.dart';
 import 'package:fanous/screens/review_screen.dart';
 import 'package:fanous/screens/subject_screen.dart';
@@ -206,5 +207,17 @@ void main() {
     final s = await makeState();
     await tester.pumpWidget(wrap(s, const ParentsScreen()));
     await shot(tester, '07_parents_porte');
+  });
+
+  testWidgets('bibliothèque', (tester) async {
+    phone(tester);
+    final s = await makeState();
+    await tester.pumpWidget(wrap(s, const Scaffold(body: LibraryScreen())));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('الفرنسية'));
+    await shot(tester, '08_bibliotheque');
+    final ref = repo.level('cm2').subjects.firstWhere((x) => x.id == 'cm2-arabe');
+    await tester.pumpWidget(wrap(s, LessonSheetsScreen(subject: ref)));
+    await shot(tester, '09_fiches');
   });
 }

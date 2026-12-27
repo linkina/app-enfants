@@ -5,6 +5,7 @@ import '../widgets/common.dart';
 import '../widgets/mascot.dart';
 import 'challenges_screen.dart';
 import 'home_screen.dart';
+import 'library_screen.dart';
 import 'profile_screen.dart';
 import 'rewards_screen.dart';
 
@@ -49,6 +50,7 @@ class _HomeShellState extends State<HomeShell> {
         challengeKey: challengeKey,
         subjectsKey: subjectsKey,
       ),
+      const LibraryScreen(),
       const RewardsScreen(),
       const ChallengesScreen(),
       ProfileScreen(onReplayTour: startTour),
@@ -69,6 +71,10 @@ class _HomeShellState extends State<HomeShell> {
               NavigationDestination(
                 icon: const Icon(Icons.home_rounded),
                 label: context.tr('navHome'),
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.local_library_rounded),
+                label: context.tr('navLibrary'),
               ),
               NavigationDestination(
                 icon: const Icon(Icons.emoji_events_rounded),

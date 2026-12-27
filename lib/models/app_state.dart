@@ -64,6 +64,7 @@ class AppState extends ChangeNotifier {
   String gender = 'boy';
   String level = 'cm2';
   int avatar = 0;
+  bool remindersOn = false;
 
   int xp = 0;
   int coins = 0;
@@ -112,6 +113,7 @@ class AppState extends ChangeNotifier {
       gender = j['gender'] ?? 'boy';
       level = j['level'] ?? 'cm2';
       avatar = j['avatar'] ?? 0;
+      remindersOn = j['remindersOn'] ?? false;
       xp = j['xp'] ?? 0;
       coins = j['coins'] ?? 0;
       streak = j['streak'] ?? 0;
@@ -144,6 +146,7 @@ class AppState extends ChangeNotifier {
       'gender': gender,
       'level': level,
       'avatar': avatar,
+      'remindersOn': remindersOn,
       'xp': xp,
       'coins': coins,
       'streak': streak,

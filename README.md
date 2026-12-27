@@ -14,7 +14,9 @@ Layth, un petit lion à la lanterne, accompagne l'enfant : sa lanterne brille pl
 - Révision par cartes à retourner.
 - Fin de série (score, XP, temps, étoiles), célébration de la lanterne, badges par catégories, défis du jour.
 - Profil (avatar, statistiques, langue) et espace parents protégé (suivi de la semaine, par matière, changement de niveau).
-- Tout est enregistré sur l'appareil (pas de serveur pour l'instant).
+- Bibliothèque : fiches de leçons par matière et documents à imprimer (PDF téléchargés à la demande).
+- Rappels par notifications Firebase, activés par un parent (voir [docs/FIREBASE.md](docs/FIREBASE.md)).
+- La progression est enregistrée sur l'appareil.
 
 ## Contenu
 

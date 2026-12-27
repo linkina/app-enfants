@@ -50,3 +50,15 @@ Les options d'un QCM sont mélangées à l'affichage : on peut toujours mettre l
 ## Vérifier
 
 `flutter test` charge tous les fichiers et signale une leçon mal formée (trou sans réponse, bonne réponse hors liste, domaine inconnu…).
+
+## Bibliothèque (documents à imprimer)
+
+La bibliothèque montre les fiches de leçons (le `summary` de chaque leçon) et une liste de PDF à imprimer décrite dans `assets/content/library.json` :
+
+```json
+{"docs": [
+  {"subject": "cm2-francais", "kind": "exam", "title": "Contrôle 2 : entraînement", "url": "https://…/controle2.pdf", "size": "8 Mo"}
+]}
+```
+
+`kind` : `lessons` (rappels de cours), `exercises`, `exam` (exemples d'examens) ou `corrections`. Les PDF ne sont pas dans l'app : ils s'ouvrent depuis leur adresse (téléchargés à la demande), pour garder l'app légère.
