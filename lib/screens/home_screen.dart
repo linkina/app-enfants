@@ -85,7 +85,7 @@ class HomeScreen extends StatelessWidget {
           ),
           child: Row(
             children: [
-              const Fenno(size: 84),
+              const Mascot(size: 84),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

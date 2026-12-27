@@ -182,7 +182,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Spacer(),
-            const Center(child: Fenno(size: 170, happy: true)),
+            const Center(child: Mascot(size: 170, happy: true)),
             const SizedBox(height: 12),
             Text(
               context.tr('reviewDone'),

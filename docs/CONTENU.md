@@ -35,7 +35,7 @@ Tout le contenu est dans `assets/content/`, en fichiers JSON. On n'a pas besoin 
 
 ## Les 5 types d'exercices
 
-Chaque exercice a `type`, `prompt` (la consigne lue par Fenno) et `explain` (l'explication montrée après une erreur).
+Chaque exercice a `type`, `prompt` (la consigne lue par la mascotte) et `explain` (l'explication montrée après une erreur).
 
 | type | champs | exemple |
 |---|---|---|

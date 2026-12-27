@@ -15,14 +15,14 @@ class Tr {
     'skip': {'ar': 'تخطَّ', 'fr': 'Passer', 'en': 'Skip'},
     'letsGo': {'ar': 'هيا بنا!', 'fr': 'C\'est parti !', 'en': 'Let\'s go!'},
     'story1Title': {
-      'ar': 'مرحبًا، أنا فِنُّو!',
-      'fr': 'Bonjour, je suis Fenno !',
-      'en': 'Hi, I\'m Fenno!',
+      'ar': 'مرحبًا، أنا لَيْث!',
+      'fr': 'Bonjour, je suis Layth !',
+      'en': 'Hi, I\'m Layth!',
     },
     'story1': {
-      'ar': 'أنا ثعلب صحراوي صغير، وأحمل معي فانوسًا سحريًا.',
-      'fr': 'Je suis un petit fennec du désert, et je porte une lanterne magique.',
-      'en': 'I\'m a little desert fox, and I carry a magic lantern.',
+      'ar': 'أنا شبل صغير، وأحمل معي فانوسًا سحريًا.',
+      'fr': 'Je suis un petit lion, et je porte une lanterne magique.',
+      'en': 'I\'m a little lion, and I carry a magic lantern.',
     },
     'story2Title': {
       'ar': 'فانوسي يحبّ التعلّم',
@@ -200,9 +200,9 @@ class Tr {
     // Exercices
     'check': {'ar': 'تحقّق', 'fr': 'Vérifier', 'en': 'Check'},
     'goodJob': {
-      'ar': 'أحسنت! فِنُّو فخور بك',
-      'fr': 'Bravo ! Fenno est fier de toi',
-      'en': 'Well done! Fenno is proud of you',
+      'ar': 'أحسنت! لَيْث فخور بك',
+      'fr': 'Bravo ! Layth est fier de toi',
+      'en': 'Well done! Layth is proud of you',
     },
     'notQuite': {
       'ar': 'ليس تمامًا… لنرَ لماذا',

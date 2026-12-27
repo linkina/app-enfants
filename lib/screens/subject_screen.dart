@@ -57,7 +57,7 @@ class _SubjectScreenState extends State<SubjectScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Fenno(size: 140),
+                    const Mascot(size: 140),
                     const SizedBox(height: 12),
                     Text(
                       context.tr('levelSoon'),

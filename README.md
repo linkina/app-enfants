@@ -2,11 +2,11 @@
 
 Application Android et iOS (Flutter) d'apprentissage pour les enfants du CP au CM2. Première version : CP (structure prête, leçons à venir) et CM2 (leçons du contrôle continu n°2).
 
-Fenno, un petit fennec à la lanterne, accompagne l'enfant : sa lanterne brille plus fort chaque jour où il apprend.
+Layth, un petit lion à la lanterne, accompagne l'enfant : sa lanterne brille plus fort chaque jour où il apprend.
 
 ## Ce que fait l'app
 
-- Premier lancement : langue de l'app (arabe, français, anglais), histoire de Fenno, prénom, garçon ou fille, niveau, personnage, puis compte adulte (à brancher plus tard).
+- Premier lancement : langue de l'app (arabe, français, anglais), histoire de Layth, prénom, garçon ou fille, niveau, personnage, puis compte adulte (à brancher plus tard).
 - Visite guidée de l'accueil.
 - Accueil : prénom et niveau, série de jours (lanterne), pièces et XP, défi du jour, grille des matières.
 - Matière : onglets Jouer / Réviser, filtres par domaine, leçons avec étoiles et cadenas, rappel de cours avant la série.

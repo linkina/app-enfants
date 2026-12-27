@@ -2,12 +2,12 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-/// Fenno, le petit fennec à la lanterne. Dessiné en code (pas d'image).
-class Fenno extends StatelessWidget {
+/// Layth (ليث), le petit lion à la lanterne. Dessiné en code (pas d'image).
+class Mascot extends StatelessWidget {
   final double size;
   final bool happy;
   final bool lantern;
-  const Fenno({
+  const Mascot({
     super.key,
     this.size = 120,
     this.happy = false,
@@ -19,63 +19,65 @@ class Fenno extends StatelessWidget {
     width: size,
     height: size,
     child: CustomPaint(
-      painter: _FennoPainter(happy: happy, lantern: lantern),
+      painter: _LionPainter(happy: happy, lantern: lantern),
     ),
   );
 }
 
-class _FennoPainter extends CustomPainter {
+class _LionPainter extends CustomPainter {
   final bool happy;
   final bool lantern;
-  _FennoPainter({required this.happy, required this.lantern});
+  _LionPainter({required this.happy, required this.lantern});
 
   @override
   void paint(Canvas canvas, Size size) {
     final s = size.width / 200;
     canvas.scale(s);
-    final fur = Paint()..color = const Color(0xFFEFAE62);
-    final furDark = Paint()..color = const Color(0xFFD98F3F);
-    final inner = Paint()..color = const Color(0xFFF9D3A8);
-    final face = Paint()..color = const Color(0xFFFFF2DE);
+    final fur = Paint()..color = const Color(0xFFF6C46B);
+    final mane = Paint()..color = const Color(0xFFD9822B);
+    final maneDark = Paint()..color = const Color(0xFFB9641C);
+    final cream = Paint()..color = const Color(0xFFFFF2DE);
+    final inner = Paint()..color = const Color(0xFFF9DDB0);
     final ink = Paint()..color = const Color(0xFF1F2A37);
 
-    // Corps
-    canvas.drawOval(const Rect.fromLTWH(58, 128, 84, 62), fur);
-    canvas.drawOval(const Rect.fromLTWH(76, 140, 48, 46), face);
-    // Grandes oreilles
-    final earL = Path()
-      ..moveTo(44, 92)
-      ..lineTo(24, 12)
-      ..quadraticBezierTo(66, 30, 90, 66)
-      ..close();
-    final earR = Path()
-      ..moveTo(156, 92)
-      ..lineTo(176, 12)
-      ..quadraticBezierTo(134, 30, 110, 66)
-      ..close();
-    canvas.drawPath(earL, furDark);
-    canvas.drawPath(earR, furDark);
-    final earLi = Path()
-      ..moveTo(50, 82)
-      ..lineTo(36, 30)
-      ..quadraticBezierTo(64, 44, 80, 68)
-      ..close();
-    final earRi = Path()
-      ..moveTo(150, 82)
-      ..lineTo(164, 30)
-      ..quadraticBezierTo(136, 44, 120, 68)
-      ..close();
-    canvas.drawPath(earLi, inner);
-    canvas.drawPath(earRi, inner);
+    // Corps et ventre
+    canvas.drawOval(const Rect.fromLTWH(56, 132, 88, 62), fur);
+    canvas.drawOval(const Rect.fromLTWH(78, 148, 44, 42), cream);
+    // Crinière : une couronne de boucles
+    const c = Offset(100, 98);
+    for (var i = 0; i < 14; i++) {
+      final a = i * 2 * math.pi / 14;
+      canvas.drawCircle(
+        c + Offset(math.cos(a) * 62, math.sin(a) * 58),
+        22,
+        maneDark,
+      );
+    }
+    for (var i = 0; i < 14; i++) {
+      final a = (i + 0.5) * 2 * math.pi / 14;
+      canvas.drawCircle(
+        c + Offset(math.cos(a) * 56, math.sin(a) * 52),
+        20,
+        mane,
+      );
+    }
+    canvas.drawOval(Rect.fromCenter(center: c, width: 128, height: 120), mane);
+    // Oreilles rondes
+    for (final x in const [64.0, 136.0]) {
+      canvas.drawCircle(Offset(x, 56), 15, fur);
+      canvas.drawCircle(Offset(x, 57), 8, inner);
+    }
     // Tête
-    canvas.drawOval(const Rect.fromLTWH(38, 56, 124, 96), fur);
-    final muzzle = Path()
-      ..moveTo(62, 112)
-      ..quadraticBezierTo(100, 84, 138, 112)
-      ..quadraticBezierTo(130, 150, 100, 152)
-      ..quadraticBezierTo(70, 150, 62, 112)
+    canvas.drawOval(const Rect.fromLTWH(52, 56, 96, 92), fur);
+    // Petite mèche
+    final tuft = Path()
+      ..moveTo(90, 60)
+      ..quadraticBezierTo(96, 44, 108, 50)
+      ..quadraticBezierTo(100, 54, 104, 62)
       ..close();
-    canvas.drawPath(muzzle, face);
+    canvas.drawPath(tuft, mane);
+    // Museau
+    canvas.drawOval(const Rect.fromLTWH(72, 108, 56, 38), cream);
     // Yeux
     if (happy) {
       final eye = Paint()
@@ -84,41 +86,77 @@ class _FennoPainter extends CustomPainter {
         ..strokeWidth = 5
         ..strokeCap = StrokeCap.round;
       canvas.drawArc(
-        const Rect.fromLTWH(64, 92, 24, 18),
+        const Rect.fromLTWH(68, 88, 24, 18),
         math.pi,
         math.pi,
         false,
         eye,
       );
       canvas.drawArc(
-        const Rect.fromLTWH(112, 92, 24, 18),
+        const Rect.fromLTWH(108, 88, 24, 18),
         math.pi,
         math.pi,
         false,
         eye,
       );
     } else {
-      canvas.drawCircle(const Offset(77, 102), 10, ink);
-      canvas.drawCircle(const Offset(123, 102), 10, ink);
+      canvas.drawCircle(const Offset(80, 98), 10, ink);
+      canvas.drawCircle(const Offset(120, 98), 10, ink);
       final shine = Paint()..color = Colors.white;
-      canvas.drawCircle(const Offset(80, 98), 3.5, shine);
-      canvas.drawCircle(const Offset(126, 98), 3.5, shine);
+      canvas.drawCircle(const Offset(83, 94), 3.5, shine);
+      canvas.drawCircle(const Offset(123, 94), 3.5, shine);
     }
     // Joues
     final cheek = Paint()..color = const Color(0x66F08A73);
-    canvas.drawCircle(const Offset(66, 122), 8, cheek);
-    canvas.drawCircle(const Offset(134, 122), 8, cheek);
+    canvas.drawCircle(const Offset(66, 118), 8, cheek);
+    canvas.drawCircle(const Offset(134, 118), 8, cheek);
     // Nez et bouche
-    canvas.drawOval(const Rect.fromLTWH(92, 116, 16, 11), ink);
+    final nose = Path()
+      ..moveTo(91, 114)
+      ..quadraticBezierTo(100, 110, 109, 114)
+      ..quadraticBezierTo(104, 124, 100, 125)
+      ..quadraticBezierTo(96, 124, 91, 114)
+      ..close();
+    canvas.drawPath(nose, Paint()..color = const Color(0xFF7A4A2A));
     final mouth = Paint()
       ..color = ink.color
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3
       ..strokeCap = StrokeCap.round;
-    final m = Path()
-      ..moveTo(90, 133)
-      ..quadraticBezierTo(100, happy ? 145 : 140, 110, 133);
-    canvas.drawPath(m, mouth);
+    canvas.drawPath(
+      Path()
+        ..moveTo(100, 125)
+        ..lineTo(100, 130)
+        ..moveTo(89, 131)
+        ..quadraticBezierTo(94, happy ? 140 : 136, 100, 130)
+        ..quadraticBezierTo(106, happy ? 140 : 136, 111, 131),
+      mouth,
+    );
+    // Foulard sarcelle à pois safran
+    final scarf = Path()
+      ..moveTo(62, 146)
+      ..quadraticBezierTo(100, 164, 138, 146)
+      ..lineTo(140, 158)
+      ..quadraticBezierTo(100, 176, 60, 158)
+      ..close();
+    canvas.drawPath(scarf, Paint()..color = const Color(0xFF0F6E74));
+    canvas.drawPath(
+      Path()
+        ..moveTo(118, 160)
+        ..lineTo(132, 184)
+        ..lineTo(114, 180)
+        ..close(),
+      Paint()..color = const Color(0xFF0B5357),
+    );
+    final dot = Paint()..color = const Color(0xFFF2A93B);
+    for (final d in const [
+      Offset(76, 156),
+      Offset(92, 161),
+      Offset(108, 161),
+      Offset(124, 156),
+    ]) {
+      canvas.drawCircle(d, 3, dot);
+    }
 
     if (lantern) {
       canvas.save();
@@ -129,7 +167,7 @@ class _FennoPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _FennoPainter old) =>
+  bool shouldRepaint(covariant _LionPainter old) =>
       old.happy != happy || old.lantern != lantern;
 }
 

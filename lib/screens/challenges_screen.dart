@@ -29,7 +29,7 @@ class ChallengesScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const Fenno(size: 80),
+            const Mascot(size: 80),
           ],
         ),
         const SizedBox(height: 12),

@@ -165,7 +165,7 @@ class _TourOverlay extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      const Fenno(size: 64, lantern: false),
+                      const Mascot(size: 64, lantern: false),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(

@@ -6,7 +6,7 @@ import '../widgets/avatar.dart';
 import '../widgets/common.dart';
 import '../widgets/mascot.dart';
 
-/// Premier lancement : langue, histoire de Fenno, prénom, garçon/fille,
+/// Premier lancement : langue, histoire de Layth, prénom, garçon/fille,
 /// niveau, avatar, puis compte adulte.
 class OnboardingFlow extends StatefulWidget {
   const OnboardingFlow({super.key});
@@ -149,7 +149,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         child: Center(
           child: i == 2
               ? const SizedBox(width: 150, child: LanternIcon(size: 120))
-              : Fenno(size: 220, happy: i == 3),
+              : Mascot(size: 220, happy: i == 3),
         ),
       ),
       Text(
@@ -378,7 +378,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
             .showSnackBar(SnackBar(content: Text(context.tr('accountSoon'))));
     return _pad([
       const SizedBox(height: 12),
-      const Center(child: Fenno(size: 150, happy: true)),
+      const Center(child: Mascot(size: 150, happy: true)),
       const SizedBox(height: 12),
       Text(
         context.tr('parentTitle'),

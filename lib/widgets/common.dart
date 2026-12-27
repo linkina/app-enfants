@@ -154,7 +154,7 @@ class SecondaryButton extends StatelessWidget {
   );
 }
 
-/// Bulle de Fenno, avec bouton de lecture à voix haute.
+/// Bulle de la mascotte, avec bouton de lecture à voix haute.
 class MascotBubble extends StatelessWidget {
   final String text;
   final String speakLang;
@@ -175,7 +175,7 @@ class MascotBubble extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Fenno(size: mascotSize, happy: happy, lantern: false),
+        Mascot(size: mascotSize, happy: happy, lantern: false),
         const SizedBox(width: 8),
         Expanded(
           child: Container(

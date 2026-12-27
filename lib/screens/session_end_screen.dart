@@ -47,7 +47,7 @@ class _SessionEndScreenState extends State<SessionEndScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Spacer(),
-              const Center(child: Fenno(size: 170, happy: true)),
+              const Center(child: Mascot(size: 170, happy: true)),
               const SizedBox(height: 10),
               Text(
                 context.tr('seriesDone'),
