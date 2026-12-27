@@ -1,0 +1,32 @@
+{
+  "levels": [
+    {
+      "id": "cp",
+      "name": {"ar": "السنة الأولى ابتدائي (CP)", "fr": "CP (1re année)", "en": "Grade 1 (CP)"},
+      "available": true,
+      "subjects": [
+        {"id": "cp-arabe", "title": {"ar": "العربية", "fr": "Arabe", "en": "Arabic"}, "lang": "ar", "color": "#F2A93B", "icon": "أ ب", "file": "cp/arabe.json"},
+        {"id": "cp-maths", "title": {"ar": "الرياضيات", "fr": "Maths", "en": "Maths"}, "lang": "fr", "color": "#4C6FD8", "icon": "1+2", "file": "cp/maths.json"},
+        {"id": "cp-francais", "title": {"ar": "الفرنسية", "fr": "Français", "en": "French"}, "lang": "fr", "color": "#E8664A", "icon": "Aa", "file": "cp/francais.json"},
+        {"id": "cp-islam", "title": {"ar": "التربية الإسلامية", "fr": "Éducation islamique", "en": "Islamic education"}, "lang": "ar", "color": "#0F6E74", "icon": "ن", "file": "cp/islam.json"}
+      ]
+    },
+    {"id": "ce1", "name": {"ar": "السنة الثانية ابتدائي (CE1)", "fr": "CE1 (2e année)", "en": "Grade 2 (CE1)"}, "available": false, "subjects": []},
+    {"id": "ce2", "name": {"ar": "السنة الثالثة ابتدائي (CE2)", "fr": "CE2 (3e année)", "en": "Grade 3 (CE2)"}, "available": false, "subjects": []},
+    {"id": "cm1", "name": {"ar": "السنة الرابعة ابتدائي (CM1)", "fr": "CM1 (4e année)", "en": "Grade 4 (CM1)"}, "available": false, "subjects": []},
+    {
+      "id": "cm2",
+      "name": {"ar": "السنة الخامسة ابتدائي (CM2)", "fr": "CM2 (5e année)", "en": "Grade 5 (CM2)"},
+      "available": true,
+      "subjects": [
+        {"id": "cm2-arabe", "title": {"ar": "العربية", "fr": "Arabe", "en": "Arabic"}, "lang": "ar", "color": "#F2A93B", "icon": "أ ب", "file": "cm2/arabe.json"},
+        {"id": "cm2-maths", "title": {"ar": "الرياضيات", "fr": "Maths", "en": "Maths"}, "lang": "fr", "color": "#4C6FD8", "icon": "1+2", "file": "cm2/maths.json"},
+        {"id": "cm2-francais", "title": {"ar": "الفرنسية", "fr": "Français", "en": "French"}, "lang": "fr", "color": "#E8664A", "icon": "Aa", "file": "cm2/francais.json"},
+        {"id": "cm2-anglais", "title": {"ar": "الإنجليزية", "fr": "Anglais", "en": "English"}, "lang": "en", "color": "#8E5BD9", "icon": "ABC", "file": "cm2/anglais.json"},
+        {"id": "cm2-islam", "title": {"ar": "التربية الإسلامية", "fr": "Éducation islamique", "en": "Islamic education"}, "lang": "ar", "color": "#0F6E74", "icon": "ن", "file": "cm2/islam.json"},
+        {"id": "cm2-social", "title": {"ar": "الاجتماعيات", "fr": "Histoire-géo et civisme", "en": "Social studies"}, "lang": "ar", "color": "#B7793B", "icon": "خ", "file": "cm2/social.json"},
+        {"id": "cm2-sciences", "title": {"ar": "النشاط العلمي", "fr": "Sciences", "en": "Science"}, "lang": "fr", "color": "#2FA36B", "icon": "H₂O", "file": "cm2/sciences.json"}
+      ]
+    }
+  ]
+}

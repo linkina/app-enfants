@@ -1,0 +1,38 @@
+name: fanous
+description: "Fanous : application d'apprentissage pour enfants, du CP au CM2."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+  shared_preferences: ^2.5.6
+  flutter_tts: ^4.2.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/content/
+    - assets/content/cp/
+    - assets/content/cm2/
+  fonts:
+    - family: Baloo
+      fonts:
+        - asset: assets/fonts/BalooBhaijaan2-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/BalooBhaijaan2-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/BalooBhaijaan2-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/BalooBhaijaan2-ExtraBold.ttf
+          weight: 800

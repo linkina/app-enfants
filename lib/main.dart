@@ -1,0 +1,43 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'data/content_repository.dart';
+import 'models/app_state.dart';
+import 'screens/home_shell.dart';
+import 'screens/onboarding.dart';
+import 'theme.dart';
+import 'widgets/common.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final state = AppState();
+  final repo = ContentRepository();
+  await Future.wait([state.load(), repo.load()]);
+  runApp(FanousApp(state: state, repo: repo));
+}
+
+class FanousApp extends StatelessWidget {
+  final AppState state;
+  final ContentRepository repo;
+  const FanousApp({super.key, required this.state, required this.repo});
+
+  @override
+  Widget build(BuildContext context) {
+    return AppScope(
+      state: state,
+      repo: repo,
+      child: ListenableBuilder(
+        listenable: state,
+        builder: (context, _) => MaterialApp(
+          title: 'Fanous',
+          debugShowCheckedModeBanner: false,
+          theme: buildTheme(),
+          builder: (context, child) => Directionality(
+            textDirection: state.isRtl ? TextDirection.rtl : TextDirection.ltr,
+            child: child!,
+          ),
+          home: state.onboarded ? const HomeShell() : const OnboardingFlow(),
+        ),
+      ),
+    );
+  }
+}
