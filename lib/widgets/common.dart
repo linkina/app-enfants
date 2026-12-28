@@ -186,6 +186,28 @@ class SecondaryButton extends StatelessWidget {
   );
 }
 
+/// Bouton retour sur une pastille blanche, lisible sur les fonds illustrés.
+class RoundBackButton extends StatelessWidget {
+  const RoundBackButton({super.key});
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.only(start: 10),
+    child: Center(
+      child: Material(
+        color: Colors.white,
+        shape: const CircleBorder(),
+        elevation: 3,
+        shadowColor: const Color(0x550B5357),
+        child: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          onPressed: () => Navigator.of(context).maybePop(),
+          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.ink),
+        ),
+      ),
+    ),
+  );
+}
+
 /// En-tête des étapes : flèche retour et barre de progression dans une
 /// pastille blanche.
 class StepHeader extends StatelessWidget {

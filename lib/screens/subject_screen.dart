@@ -34,6 +34,8 @@ class _SubjectScreenState extends State<SubjectScreen> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
+        leading: const RoundBackButton(),
+        leadingWidth: 64,
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         title: Text(

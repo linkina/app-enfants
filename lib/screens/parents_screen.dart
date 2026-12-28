@@ -46,6 +46,8 @@ class _ParentsScreenState extends State<ParentsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        leading: const RoundBackButton(),
+        leadingWidth: 64,
         title: Text(
           context.tr('parentsSpace'),
           style: const TextStyle(fontWeight: FontWeight.w800),

@@ -205,6 +205,8 @@ class LessonSheetsScreen extends StatelessWidget {
     final color = AppColors.fromHex(subject.color);
     return Scaffold(
       appBar: AppBar(
+        leading: const RoundBackButton(),
+        leadingWidth: 64,
         title: Text(
           subject.title[lang] ?? subject.title['fr']!,
           style: const TextStyle(fontWeight: FontWeight.w800),
