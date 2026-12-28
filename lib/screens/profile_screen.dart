@@ -18,7 +18,7 @@ class ProfileScreen extends StatelessWidget {
     final level = context.repo.level(app.level);
     final stats = [
       (
-        LanternIcon(size: 20, light: app.currentStreak > 0 ? 1 : 0) as Widget,
+        LanternIcon(size: 20, light: app.litToday ? 1 : 0) as Widget,
         '${app.currentStreak}',
         'statStreak',
       ),

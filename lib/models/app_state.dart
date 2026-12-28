@@ -132,6 +132,9 @@ class AppState extends ChangeNotifier {
   int get totalStars => lessons.values.fold(0, (a, b) => a + b.stars);
   int get lessonsDone => lessons.values.where((l) => l.plays > 0).length;
 
+  /// L'enfant a déjà appris aujourd'hui : la lanterne est allumée.
+  bool get litToday => lastActive == today;
+
   /// La série de jours n'est plus valable si l'enfant n'a rien fait hier ni aujourd'hui.
   int get currentStreak {
     if (lastActive == null) return 0;

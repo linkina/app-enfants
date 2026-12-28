@@ -399,4 +399,13 @@ void main() {
       await shot(tester, name);
     }
   });
+
+  testWidgets('lanterne allumée sur l\'accueil', (tester) async {
+    phone(tester);
+    final s = await makeState(lang: 'fr');
+    s.lastActive = AppState.today;
+    s.streak = 2;
+    await tester.pumpWidget(FanousApp(state: s, repo: repo));
+    await shot(tester, '21_accueil_allume');
+  });
 }

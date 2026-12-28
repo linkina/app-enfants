@@ -63,12 +63,9 @@ class HomeScreen extends StatelessWidget {
             Container(
               key: streakKey,
               child: StatChip(
-                icon: LanternIcon(
-                  size: 16,
-                  light: app.currentStreak > 0 ? 1 : 0,
-                ),
+                icon: LanternIcon(size: 16, light: app.litToday ? 1 : 0),
                 value: '${app.currentStreak}',
-                background: app.currentStreak > 0
+                background: app.litToday
                     ? AppColors.saffronLight
                     : Colors.white,
               ),
