@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../models/content.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/mascot.dart';
+import '../widgets/scenery.dart';
 import 'session_end_screen.dart';
 
 /// Une série d'exercices (10 au plus) tirée d'une leçon.
@@ -99,19 +101,58 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
   Future<void> confirmQuit() async {
     final quit = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(context.tr('quitTitle')),
-        content: Text(context.tr('quitText')),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(context.tr('stay')),
+      builder: (ctx) => Dialog(
+        backgroundColor: const Color(0xFFFFFAF1),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 22),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: IconButton(
+                  tooltip: context.tr('stay'),
+                  onPressed: () => Navigator.pop(ctx, false),
+                  icon: const Icon(Icons.close_rounded),
+                ),
+              ),
+              const LanternArt(height: 110, leaves: true),
+              const SizedBox(height: 10),
+              Text(
+                context.tr('quitTitle'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              Text(
+                context.tr('quitText'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 17, color: AppColors.muted),
+              ),
+              const SizedBox(height: 18),
+              Row(
+                children: [
+                  Expanded(
+                    child: PrimaryButton(
+                      label: context.tr('quit'),
+                      onPressed: () => Navigator.pop(ctx, true),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: SecondaryButton(
+                      label: context.tr('stay'),
+                      onPressed: () => Navigator.pop(ctx, false),
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(context.tr('quit')),
-          ),
-        ],
+        ),
       ),
     );
     if (quit == true && mounted) Navigator.of(context).pop();
@@ -177,49 +218,52 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
         if (!didPop) confirmQuit();
       },
       child: Scaffold(
-        body: SafeArea(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(8, 8, 18, 4),
-                child: Row(
-                  children: [
-                    IconButton(
-                      tooltip: context.tr('quit'),
-                      onPressed: confirmQuit,
-                      icon: const Icon(Icons.close_rounded, size: 30),
-                    ),
-                    Expanded(
-                      child: ProgressBar(
-                        value: (index + (checked ? 1 : 0)) / series.length,
-                        height: 14,
+        body: SceneBackground(
+          scene: Scene.soft,
+          child: SafeArea(
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 8, 18, 4),
+                  child: Row(
+                    children: [
+                      IconButton(
+                        tooltip: context.tr('quit'),
+                        onPressed: confirmQuit,
+                        icon: const Icon(Icons.close_rounded, size: 30),
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    Text(
-                      '${index + 1}/${series.length}',
-                      style: const TextStyle(fontWeight: FontWeight.w800),
-                    ),
-                  ],
+                      Expanded(
+                        child: ProgressBar(
+                          value: (index + (checked ? 1 : 0)) / series.length,
+                          height: 14,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        '${index + 1}/${series.length}',
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(18, 8, 18, 18),
-                  children: [
-                    MascotBubble(
-                      text: ex.prompt,
-                      speakLang: lang,
-                      textDirection: dir,
-                      mascotSize: 70,
-                    ),
-                    const SizedBox(height: 18),
-                    Directionality(textDirection: dir, child: _body()),
-                  ],
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(18, 8, 18, 18),
+                    children: [
+                      MascotBubble(
+                        text: ex.prompt,
+                        speakLang: lang,
+                        textDirection: dir,
+                        mascotSize: 70,
+                      ),
+                      const SizedBox(height: 18),
+                      Directionality(textDirection: dir, child: _body()),
+                    ],
+                  ),
                 ),
-              ),
-              _bottomBar(),
-            ],
+                _bottomBar(),
+              ],
+            ),
           ),
         ),
       ),

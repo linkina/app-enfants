@@ -1,174 +1,92 @@
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
 
-/// Layth (ليث), le petit lion à la lanterne. Dessiné en code (pas d'image).
+/// Les poses de Layth (illustrations fournies par Sarah).
+enum MascotPose { head, lantern, book, cheer, night, cheerBooks }
+
+/// Layth (ليث), le petit lion à la lanterne.
 class Mascot extends StatelessWidget {
   final double size;
+  final MascotPose? pose;
   final bool happy;
   final bool lantern;
   const Mascot({
     super.key,
     this.size = 120,
+    this.pose,
     this.happy = false,
     this.lantern = true,
   });
+
+  MascotPose get _pose =>
+      pose ??
+      (happy
+          ? MascotPose.cheer
+          : lantern
+          ? MascotPose.lantern
+          : MascotPose.head);
+
+  static const _files = {
+    MascotPose.head: 'layth_tete',
+    MascotPose.lantern: 'layth_lanterne',
+    MascotPose.book: 'layth_livre',
+    MascotPose.cheer: 'layth_bravo',
+    MascotPose.night: 'layth_nuit',
+    MascotPose.cheerBooks: 'layth_bravo_livres',
+  };
 
   @override
   Widget build(BuildContext context) => SizedBox(
     width: size,
     height: size,
-    child: CustomPaint(
-      painter: _LionPainter(happy: happy, lantern: lantern),
+    child: Image.asset(
+      'assets/images/${_files[_pose]}.webp',
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.medium,
+      semanticLabel: 'Layth',
     ),
   );
 }
 
-class _LionPainter extends CustomPainter {
-  final bool happy;
-  final bool lantern;
-  _LionPainter({required this.happy, required this.lantern});
+/// Grande lanterne allumée (illustration), avec ou sans feuillage.
+class LanternArt extends StatelessWidget {
+  final double height;
+  final bool leaves;
+  final bool glow;
+  const LanternArt({
+    super.key,
+    this.height = 160,
+    this.leaves = false,
+    this.glow = false,
+  });
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final s = size.width / 200;
-    canvas.scale(s);
-    final fur = Paint()..color = const Color(0xFFF6C46B);
-    final mane = Paint()..color = const Color(0xFFD9822B);
-    final maneDark = Paint()..color = const Color(0xFFB9641C);
-    final cream = Paint()..color = const Color(0xFFFFF2DE);
-    final inner = Paint()..color = const Color(0xFFF9DDB0);
-    final ink = Paint()..color = const Color(0xFF1F2A37);
-
-    // Corps et ventre
-    canvas.drawOval(const Rect.fromLTWH(56, 132, 88, 62), fur);
-    canvas.drawOval(const Rect.fromLTWH(78, 148, 44, 42), cream);
-    // Crinière : une couronne de boucles
-    const c = Offset(100, 98);
-    for (var i = 0; i < 14; i++) {
-      final a = i * 2 * math.pi / 14;
-      canvas.drawCircle(
-        c + Offset(math.cos(a) * 62, math.sin(a) * 58),
-        22,
-        maneDark,
-      );
-    }
-    for (var i = 0; i < 14; i++) {
-      final a = (i + 0.5) * 2 * math.pi / 14;
-      canvas.drawCircle(
-        c + Offset(math.cos(a) * 56, math.sin(a) * 52),
-        20,
-        mane,
-      );
-    }
-    canvas.drawOval(Rect.fromCenter(center: c, width: 128, height: 120), mane);
-    // Oreilles rondes
-    for (final x in const [64.0, 136.0]) {
-      canvas.drawCircle(Offset(x, 56), 15, fur);
-      canvas.drawCircle(Offset(x, 57), 8, inner);
-    }
-    // Tête
-    canvas.drawOval(const Rect.fromLTWH(52, 56, 96, 92), fur);
-    // Petite mèche
-    final tuft = Path()
-      ..moveTo(90, 60)
-      ..quadraticBezierTo(96, 44, 108, 50)
-      ..quadraticBezierTo(100, 54, 104, 62)
-      ..close();
-    canvas.drawPath(tuft, mane);
-    // Museau
-    canvas.drawOval(const Rect.fromLTWH(72, 108, 56, 38), cream);
-    // Yeux
-    if (happy) {
-      final eye = Paint()
-        ..color = ink.color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 5
-        ..strokeCap = StrokeCap.round;
-      canvas.drawArc(
-        const Rect.fromLTWH(68, 88, 24, 18),
-        math.pi,
-        math.pi,
-        false,
-        eye,
-      );
-      canvas.drawArc(
-        const Rect.fromLTWH(108, 88, 24, 18),
-        math.pi,
-        math.pi,
-        false,
-        eye,
-      );
-    } else {
-      canvas.drawCircle(const Offset(80, 98), 10, ink);
-      canvas.drawCircle(const Offset(120, 98), 10, ink);
-      final shine = Paint()..color = Colors.white;
-      canvas.drawCircle(const Offset(83, 94), 3.5, shine);
-      canvas.drawCircle(const Offset(123, 94), 3.5, shine);
-    }
-    // Joues
-    final cheek = Paint()..color = const Color(0x66F08A73);
-    canvas.drawCircle(const Offset(66, 118), 8, cheek);
-    canvas.drawCircle(const Offset(134, 118), 8, cheek);
-    // Nez et bouche
-    final nose = Path()
-      ..moveTo(91, 114)
-      ..quadraticBezierTo(100, 110, 109, 114)
-      ..quadraticBezierTo(104, 124, 100, 125)
-      ..quadraticBezierTo(96, 124, 91, 114)
-      ..close();
-    canvas.drawPath(nose, Paint()..color = const Color(0xFF7A4A2A));
-    final mouth = Paint()
-      ..color = ink.color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3
-      ..strokeCap = StrokeCap.round;
-    canvas.drawPath(
-      Path()
-        ..moveTo(100, 125)
-        ..lineTo(100, 130)
-        ..moveTo(89, 131)
-        ..quadraticBezierTo(94, happy ? 140 : 136, 100, 130)
-        ..quadraticBezierTo(106, happy ? 140 : 136, 111, 131),
-      mouth,
+  Widget build(BuildContext context) {
+    final img = Image.asset(
+      leaves
+          ? 'assets/images/lanterne_feuilles.webp'
+          : 'assets/images/lanterne.webp',
+      height: height,
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.medium,
     );
-    // Foulard sarcelle à pois safran
-    final scarf = Path()
-      ..moveTo(62, 146)
-      ..quadraticBezierTo(100, 164, 138, 146)
-      ..lineTo(140, 158)
-      ..quadraticBezierTo(100, 176, 60, 158)
-      ..close();
-    canvas.drawPath(scarf, Paint()..color = const Color(0xFF0F6E74));
-    canvas.drawPath(
-      Path()
-        ..moveTo(118, 160)
-        ..lineTo(132, 184)
-        ..lineTo(114, 180)
-        ..close(),
-      Paint()..color = const Color(0xFF0B5357),
+    if (!glow) return img;
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Container(
+          width: height * 1.5,
+          height: height * 1.5,
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: RadialGradient(
+              colors: [Color(0x88FFE27A), Color(0x00FFE27A)],
+            ),
+          ),
+        ),
+        img,
+      ],
     );
-    final dot = Paint()..color = const Color(0xFFF2A93B);
-    for (final d in const [
-      Offset(76, 156),
-      Offset(92, 161),
-      Offset(108, 161),
-      Offset(124, 156),
-    ]) {
-      canvas.drawCircle(d, 3, dot);
-    }
-
-    if (lantern) {
-      canvas.save();
-      canvas.translate(146, 128);
-      paintLantern(canvas, 46, glow: true);
-      canvas.restore();
-    }
   }
-
-  @override
-  bool shouldRepaint(covariant _LionPainter old) =>
-      old.happy != happy || old.lantern != lantern;
 }
 
 /// Dessine une lanterne marocaine dont le coin haut-gauche est (0,0), largeur [w].

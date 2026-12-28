@@ -8,6 +8,7 @@ import 'package:fanous/screens/exercise_screen.dart';
 import 'package:fanous/screens/library_screen.dart';
 import 'package:fanous/screens/parents_screen.dart';
 import 'package:fanous/screens/review_screen.dart';
+import 'package:fanous/screens/session_end_screen.dart';
 import 'package:fanous/screens/subject_screen.dart';
 import 'package:fanous/theme.dart';
 import 'package:fanous/widgets/common.dart';
@@ -98,6 +99,13 @@ void main() {
 
   Future<void> shot(WidgetTester tester, String name) async {
     await tester.pumpAndSettle(const Duration(milliseconds: 300));
+    // Les images se décodent à part : on attend qu'elles soient prêtes.
+    await tester.runAsync(() async {
+      for (final e in find.byType(Image).evaluate()) {
+        await precacheImage((e.widget as Image).image, e);
+      }
+    });
+    await tester.pumpAndSettle();
     // Captures seulement à la demande : CAPTURES=1 flutter test --update-goldens
     if (Platform.environment['CAPTURES'] == '1') {
       await expectLater(
@@ -307,5 +315,61 @@ void main() {
     await tester.pumpAndSettle();
     expect(s.name, 'Adam');
     expect(find.textContaining('Adam'), findsWidgets);
+  });
+
+  testWidgets('accueil : histoire et prénom', (tester) async {
+    phone(tester);
+    final s = await makeState(onboarded: false);
+    await tester.pumpWidget(FanousApp(state: s, repo: repo));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('متابعة'));
+    await shot(tester, '11_histoire');
+    await tester.tap(
+      find.text('تخطَّ').hitTestable().first,
+      warnIfMissed: false,
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Sarah');
+    await shot(tester, '12_prenom');
+  });
+
+  testWidgets('lanterne allumée', (tester) async {
+    phone(tester);
+    final s = await makeState();
+    s.lastActive = AppState.today;
+    s.streak = 1;
+    s.activitiesByDay[AppState.today] = 1;
+    await tester.pumpWidget(wrap(s, StreakScreen(onContinue: () {})));
+    await shot(tester, '13_lanterne');
+  });
+
+  testWidgets('fin de révision et pause', (tester) async {
+    phone(tester);
+    final s = await makeState();
+    final ref = repo
+        .level('cm2')
+        .subjects
+        .firstWhere((x) => x.id == 'cm2-arabe');
+    final content = await repo.subject(ref);
+    final lesson = content.lessons.firstWhere((l) => l.cards.isNotEmpty);
+    await tester.pumpWidget(
+      wrap(s, ReviewScreen(subject: ref, lesson: lesson)),
+    );
+    await tester.pumpAndSettle();
+    for (var i = 0; i < lesson.cards.length; i++) {
+      await tester.tap(find.text('التالي').last);
+      await tester.pumpAndSettle();
+    }
+    if (find.byType(StreakScreen).evaluate().isNotEmpty) {
+      await tester.tap(find.text('متابعة'));
+      await tester.pumpAndSettle();
+    }
+    await shot(tester, '14_fin_revision');
+    await tester.pumpWidget(
+      wrap(s, ExerciseScreen(subject: ref, lesson: content.lessons[0])),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.close_rounded).first);
+    await shot(tester, '15_pause');
   });
 }

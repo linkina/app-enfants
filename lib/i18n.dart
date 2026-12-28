@@ -321,6 +321,12 @@ class Tr {
       'fr': 'Retourner la carte',
       'en': 'Flip the card',
     },
+    'bravo': {'ar': 'أحسنت!', 'fr': 'Bravo !', 'en': 'Well done!'},
+    'reviewFinished': {
+      'ar': 'أنهيت المراجعة',
+      'fr': 'Révision terminée',
+      'en': 'Review complete',
+    },
     'reviewDone': {
       'ar': 'أحسنت! أنهيت المراجعة',
       'fr': 'Bravo ! Révision terminée',

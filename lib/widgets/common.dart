@@ -59,6 +59,9 @@ class PrimaryButton extends StatelessWidget {
   final Color shadow;
   final Color textColor;
   final IconData? icon;
+
+  /// Flèche « suivant » au bout du bouton, comme sur les maquettes.
+  final bool arrow;
   const PrimaryButton({
     super.key,
     required this.label,
@@ -67,11 +70,28 @@ class PrimaryButton extends StatelessWidget {
     this.shadow = AppColors.primaryDark,
     this.textColor = Colors.white,
     this.icon,
+    this.arrow = false,
   });
+
+  /// Bouton jaune (écran de la série de jours).
+  const PrimaryButton.gold({
+    super.key,
+    required this.label,
+    this.onPressed,
+    this.icon,
+    this.arrow = true,
+  }) : color = const Color(0xFFFFCF4A),
+       shadow = const Color(0xFFE0A520),
+       textColor = AppColors.primaryDark;
 
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null;
+    final fg = enabled ? textColor : const Color(0xFF8A877F);
+    final text = Text(
+      label,
+      style: TextStyle(color: fg, fontSize: 20, fontWeight: FontWeight.w800),
+    );
     return Semantics(
       button: true,
       enabled: enabled,
@@ -79,38 +99,50 @@ class PrimaryButton extends StatelessWidget {
         onTap: onPressed,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),
-          height: 56,
+          height: 58,
+          padding: const EdgeInsets.symmetric(horizontal: 22),
           decoration: BoxDecoration(
-            color: enabled ? color : const Color(0xFFD6D2CA),
-            borderRadius: BorderRadius.circular(18),
+            gradient: enabled
+                ? LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color.lerp(color, Colors.white, 0.08)!, shadow],
+                  )
+                : null,
+            color: enabled ? null : const Color(0xFFD9D6CF),
+            borderRadius: BorderRadius.circular(40),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: enabled ? 0.55 : 0.8),
+              width: 2,
+            ),
             boxShadow: [
               BoxShadow(
-                color: enabled ? shadow : const Color(0xFFB9B4AA),
-                offset: const Offset(0, 4),
+                color: (enabled ? shadow : const Color(0xFFB9B4AA)).withValues(
+                  alpha: 0.35,
+                ),
+                blurRadius: 14,
+                offset: const Offset(0, 6),
               ),
             ],
           ),
-          alignment: Alignment.center,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                label,
-                style: TextStyle(
-                  color: enabled ? textColor : const Color(0xFF7D786F),
-                  fontSize: 19,
-                  fontWeight: FontWeight.w700,
+          child: arrow
+              ? Row(
+                  children: [
+                    const SizedBox(width: 24),
+                    Expanded(child: Center(child: text)),
+                    Icon(Icons.arrow_forward_rounded, color: fg, size: 24),
+                  ],
+                )
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    text,
+                    if (icon != null) ...[
+                      const SizedBox(width: 8),
+                      Icon(icon, color: fg),
+                    ],
+                  ],
                 ),
-              ),
-              if (icon != null) ...[
-                const SizedBox(width: 8),
-                Icon(
-                  icon,
-                  color: enabled ? textColor : const Color(0xFF7D786F),
-                ),
-              ],
-            ],
-          ),
         ),
       ),
     );
@@ -134,10 +166,10 @@ class SecondaryButton extends StatelessWidget {
     child: GestureDetector(
       onTap: onPressed,
       child: Container(
-        height: 54,
+        height: 56,
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(40),
           border: Border.all(color: color, width: 2),
         ),
         alignment: Alignment.center,
@@ -145,8 +177,8 @@ class SecondaryButton extends StatelessWidget {
           label,
           style: TextStyle(
             color: color,
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
+            fontSize: 19,
+            fontWeight: FontWeight.w800,
           ),
         ),
       ),
@@ -154,12 +186,58 @@ class SecondaryButton extends StatelessWidget {
   );
 }
 
+/// En-tête des étapes : flèche retour et barre de progression dans une
+/// pastille blanche.
+class StepHeader extends StatelessWidget {
+  final double progress;
+  final VoidCallback? onBack;
+  final Widget? leading;
+  const StepHeader({
+    super.key,
+    required this.progress,
+    this.onBack,
+    this.leading,
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+    height: 56,
+    padding: const EdgeInsets.symmetric(horizontal: 8),
+    decoration: softCard(radius: 30),
+    child: Row(
+      children: [
+        ?leading,
+        if (onBack != null)
+          IconButton(
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            onPressed: onBack,
+            icon: const Icon(Icons.arrow_back_rounded, color: AppColors.ink),
+          ),
+        const SizedBox(width: 4),
+        Expanded(child: ProgressBar(value: progress, height: 12)),
+        const SizedBox(width: 14),
+      ],
+    ),
+  );
+}
+
+/// Carte blanche légèrement transparente avec ombre douce (maquettes).
+BoxDecoration softCard({double radius = 24, Color? border}) => BoxDecoration(
+  color: Colors.white.withValues(alpha: 0.92),
+  borderRadius: BorderRadius.circular(radius),
+  border: border == null ? null : Border.all(color: border, width: 2.5),
+  boxShadow: const [
+    BoxShadow(color: Color(0x1A0B5357), blurRadius: 18, offset: Offset(0, 6)),
+  ],
+);
+
 /// Bulle de la mascotte, avec bouton de lecture à voix haute.
 class MascotBubble extends StatelessWidget {
   final String text;
   final String speakLang;
   final double mascotSize;
   final bool happy;
+  final MascotPose pose;
   final TextDirection? textDirection;
   const MascotBubble({
     super.key,
@@ -167,33 +245,31 @@ class MascotBubble extends StatelessWidget {
     required this.speakLang,
     this.mascotSize = 78,
     this.happy = false,
+    this.pose = MascotPose.head,
     this.textDirection,
   });
 
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Mascot(size: mascotSize, happy: happy, lantern: false),
-        const SizedBox(width: 8),
+        Mascot(size: mascotSize, pose: happy ? MascotPose.cheer : pose),
+        const SizedBox(width: 6),
         Expanded(
           child: Container(
-            padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
-            decoration: BoxDecoration(
-              color: AppColors.primaryLight,
-              borderRadius: BorderRadius.circular(18),
-            ),
+            padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
+            decoration: softCard(radius: 26),
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(
                   child: Text(
                     text,
                     textDirection: textDirection,
                     style: const TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
                       height: 1.35,
                     ),
                   ),
@@ -215,6 +291,55 @@ class MascotBubble extends StatelessWidget {
   }
 }
 
+/// Grand titre « Bravo ! » avec des petits traits jaunes autour.
+class BravoTitle extends StatelessWidget {
+  final String text;
+  const BravoTitle(this.text, {super.key});
+  @override
+  Widget build(BuildContext context) => Center(
+    child: CustomPaint(
+      painter: _SparkPainter(),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 4),
+        child: Text(
+          text,
+          style: const TextStyle(
+            fontSize: 46,
+            height: 1.2,
+            fontWeight: FontWeight.w800,
+            color: AppColors.primaryDark,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _SparkPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size s) {
+    final p = Paint()
+      ..color = const Color(0xFFFFC53D)
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(Offset(4, s.height * 0.86), Offset(30, s.height * 0.92), p);
+    canvas.drawLine(
+      Offset(s.width - 30, s.height * 0.9),
+      Offset(s.width - 2, s.height * 0.84),
+      p,
+    );
+    canvas.drawLine(Offset(10, s.height * 0.08), Offset(20, s.height * 0.2), p);
+    canvas.drawLine(
+      Offset(s.width - 12, s.height * 0.06),
+      Offset(s.width - 22, s.height * 0.2),
+      p,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
 class StatChip extends StatelessWidget {
   final Widget icon;
   final String value;
@@ -227,11 +352,18 @@ class StatChip extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
     decoration: BoxDecoration(
       color: background,
       borderRadius: BorderRadius.circular(30),
       border: Border.all(color: AppColors.line),
+      boxShadow: const [
+        BoxShadow(
+          color: Color(0x120B5357),
+          blurRadius: 8,
+          offset: Offset(0, 3),
+        ),
+      ],
     ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
@@ -291,7 +423,7 @@ class ProgressBar extends StatelessWidget {
       value: value.clamp(0, 1),
       minHeight: height,
       color: color,
-      backgroundColor: const Color(0xFFEDE7DC),
+      backgroundColor: const Color(0xFFD7E3E3),
     ),
   );
 }

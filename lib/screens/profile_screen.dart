@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
-import '../widgets/avatar.dart';
 import '../widgets/common.dart';
 import '../widgets/mascot.dart';
 import '../widgets/profile_switcher.dart';
+import '../widgets/scenery.dart';
 import 'parents_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -47,7 +47,7 @@ class ProfileScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
       children: [
-        Center(child: Avatar(index: app.avatar, size: 120)),
+        Center(child: InitialAvatar(name: app.name, size: 120)),
         const SizedBox(height: 8),
         Text(
           app.name,
@@ -60,14 +60,6 @@ class ProfileScreen extends StatelessWidget {
           style: const TextStyle(
             color: AppColors.muted,
             fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 12),
-        Center(
-          child: FilledButton.icon(
-            onPressed: () => _pickAvatar(context),
-            icon: const Icon(Icons.brush_rounded),
-            label: Text(context.tr('changeAvatar')),
           ),
         ),
         const SizedBox(height: 18),
@@ -194,44 +186,6 @@ class ProfileScreen extends StatelessWidget {
           style: TextStyle(color: AppColors.muted),
         ),
       ],
-    );
-  }
-
-  void _pickAvatar(BuildContext context) {
-    final app = context.app;
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: AppColors.cream,
-      builder: (ctx) => Padding(
-        padding: const EdgeInsets.all(20),
-        child: GridView.count(
-          crossAxisCount: 4,
-          shrinkWrap: true,
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 12,
-          children: [
-            for (var i = 0; i < avatars.length; i++)
-              GestureDetector(
-                onTap: () {
-                  app.update(() => app.avatar = i);
-                  Navigator.pop(ctx);
-                },
-                child: Container(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: i == app.avatar
-                          ? AppColors.primary
-                          : Colors.transparent,
-                      width: 4,
-                    ),
-                  ),
-                  child: Avatar(index: i, size: 70),
-                ),
-              ),
-          ],
-        ),
-      ),
     );
   }
 }

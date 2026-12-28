@@ -2,10 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/content.dart';
 import '../theme.dart';
-import '../widgets/avatar.dart';
 import '../widgets/common.dart';
 import '../widgets/mascot.dart';
 import '../widgets/profile_switcher.dart';
+import '../widgets/scenery.dart';
 import 'subject_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -35,7 +35,7 @@ class HomeScreen extends StatelessWidget {
               label: context.tr('switchChild'),
               child: GestureDetector(
                 onTap: () => showProfileSwitcher(context),
-                child: Avatar(index: app.avatar, size: 52),
+                child: InitialAvatar(name: app.name, size: 56),
               ),
             ),
             const SizedBox(width: 10),

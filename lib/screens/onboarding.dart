@@ -2,12 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../i18n.dart';
 import '../theme.dart';
-import '../widgets/avatar.dart';
+import '../widgets/scenery.dart';
 import '../widgets/common.dart';
 import '../widgets/mascot.dart';
 
-/// Premier lancement : langue, histoire de Layth, prénom, garçon/fille,
-/// niveau, avatar, puis compte adulte.
+/// Premier lancement : langue, histoire de Layth, prénom, niveau, puis
+/// compte adulte.
 class OnboardingFlow extends StatefulWidget {
   const OnboardingFlow({super.key});
   @override
@@ -15,11 +15,9 @@ class OnboardingFlow extends StatefulWidget {
 }
 
 class _OnboardingFlowState extends State<OnboardingFlow> {
-  int step = 0; // 0 langue, 1-3 histoire, 4 prénom, 5 genre, 6 niveau, 7 avatar, 8 compte
+  int step = 0; // 0 langue, 1-3 histoire, 4 prénom, 5 niveau, 6 compte
   final nameCtrl = TextEditingController();
-  String? gender;
   String level = 'cm2';
-  int avatar = 0;
 
   @override
   void dispose() {
@@ -34,9 +32,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     final app = context.app;
     app.update(() {
       app.name = nameCtrl.text.trim().isEmpty ? '…' : nameCtrl.text.trim();
-      app.gender = gender ?? 'boy';
       app.level = level;
-      app.avatar = avatar;
       app.onboarded = true;
       app.tourDone = false;
     });
@@ -45,47 +41,42 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
   @override
   Widget build(BuildContext context) {
     final lang = context.app.uiLang;
+    final story = step >= 1 && step <= 3;
     return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            if (context.app.canCancelNewProfile && step < 4)
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: IconButton(
-                  tooltip: context.tr('cancel'),
-                  onPressed: () => context.app.cancelNewProfile(),
-                  icon: const Icon(Icons.close_rounded),
+      body: SceneBackground(
+        scene: story
+            ? Scene.dayMosque
+            : step == 6
+            ? Scene.sand
+            : Scene.day,
+        child: SafeArea(
+          child: Column(
+            children: [
+              if (context.app.canCancelNewProfile && step < 4)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: IconButton(
+                    tooltip: context.tr('cancel'),
+                    onPressed: () => context.app.cancelNewProfile(),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                ),
+              if (step >= 4)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+                  child: StepHeader(progress: (step - 3) / 3, onBack: back),
+                ),
+              Expanded(
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 250),
+                  child: KeyedSubtree(
+                    key: ValueKey(step),
+                    child: _buildStep(context, lang),
+                  ),
                 ),
               ),
-            if (step >= 4)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 8, 20, 0),
-                child: Row(
-                  children: [
-                    IconButton(
-                      tooltip: 'Retour',
-                      onPressed: back,
-                      icon: Icon(
-                        lang == 'ar'
-                            ? Icons.arrow_forward_rounded
-                            : Icons.arrow_back_rounded,
-                      ),
-                    ),
-                    Expanded(child: ProgressBar(value: (step - 3) / 5)),
-                  ],
-                ),
-              ),
-            Expanded(
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 250),
-                child: KeyedSubtree(
-                  key: ValueKey(step),
-                  child: _buildStep(context, lang),
-                ),
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -102,11 +93,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       case 4:
         return _name(context, lang);
       case 5:
-        return _gender(context, lang);
-      case 6:
         return _level(context, lang);
-      case 7:
-        return _avatar(context);
       default:
         return _account(context);
     }
@@ -124,22 +111,53 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     final labels = {'ar': 'العربية', 'fr': 'Français', 'en': 'English'};
     return _pad([
       const SizedBox(height: 24),
-      MascotBubble(text: context.tr('pickLanguage'), speakLang: lang),
-      const SizedBox(height: 32),
+      MascotBubble(
+        text: context.tr('pickLanguage'),
+        speakLang: lang,
+        mascotSize: 130,
+        pose: MascotPose.book,
+      ),
+      const SizedBox(height: 28),
       for (final l in Tr.langs)
         Padding(
           padding: const EdgeInsets.only(bottom: 14),
           child: _ChoiceTile(
             selected: lang == l,
             onTap: () => context.app.update(() => context.app.uiLang = l),
-            child: Text(
-              labels[l]!,
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+            child: Row(
+              children: [
+                LangBadge(lang: l),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Text(
+                    labels[l]!,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 21,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: 34,
+                  child: lang == l
+                      ? const Icon(
+                          Icons.check_circle_rounded,
+                          color: AppColors.primary,
+                          size: 30,
+                        )
+                      : null,
+                ),
+              ],
             ),
           ),
         ),
       const Spacer(),
-      PrimaryButton(label: context.tr('continue'), onPressed: next),
+      PrimaryButton(
+        label: context.tr('continue'),
+        onPressed: next,
+        arrow: true,
+      ),
     ]);
   }
 
@@ -151,14 +169,24 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         alignment: AlignmentDirectional.centerEnd,
         child: TextButton(
           onPressed: () => setState(() => step = 4),
-          child: Text(context.tr('skip')),
+          child: Text(
+            context.tr('skip'),
+            style: const TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: AppColors.primaryDark,
+            ),
+          ),
         ),
       ),
       Expanded(
         child: Center(
           child: i == 2
-              ? const SizedBox(width: 150, child: LanternIcon(size: 120))
-              : Mascot(size: 220, happy: i == 3),
+              ? const LanternArt(height: 230, leaves: true)
+              : Mascot(
+                  size: 260,
+                  pose: i == 3 ? MascotPose.cheer : MascotPose.lantern,
+                ),
         ),
       ),
       Text(
@@ -201,6 +229,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       PrimaryButton(
         label: i == 3 ? context.tr('startAdventure') : context.tr('next'),
         onPressed: next,
+        arrow: true,
       ),
     ]);
   }
@@ -209,72 +238,52 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     const SizedBox(height: 16),
     MascotBubble(text: context.tr('askName'), speakLang: lang),
     const SizedBox(height: 28),
+    Padding(
+      padding: const EdgeInsetsDirectional.only(start: 18, bottom: 6),
+      child: Text(
+        context.tr('nameHint'),
+        style: const TextStyle(
+          color: AppColors.muted,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    ),
     TextField(
       controller: nameCtrl,
       autofocus: true,
       textCapitalization: TextCapitalization.words,
-      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
       decoration: InputDecoration(
-        labelText: context.tr('nameHint'),
         filled: true,
-        fillColor: Colors.white,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(18)),
+        fillColor: Colors.white.withValues(alpha: 0.95),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 24,
+          vertical: 18,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(40),
+          borderSide: const BorderSide(color: AppColors.primary, width: 2),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(40),
+          borderSide: const BorderSide(color: AppColors.primary, width: 2.5),
+        ),
       ),
       onChanged: (_) => setState(() {}),
       onSubmitted: (_) => nameCtrl.text.trim().isNotEmpty ? next() : null,
     ),
     const Spacer(),
+    Align(
+      alignment: AlignmentDirectional.centerEnd,
+      child: Image.asset('assets/images/livres.webp', height: 120),
+    ),
+    const SizedBox(height: 16),
     PrimaryButton(
       label: context.tr('continue'),
       onPressed: nameCtrl.text.trim().isEmpty ? null : next,
+      arrow: true,
     ),
   ]);
-
-  Widget _gender(BuildContext context, String lang) {
-    final name = nameCtrl.text.trim();
-    return _pad([
-      const SizedBox(height: 16),
-      MascotBubble(
-        text: context.tr('askGender', {'name': name}),
-        speakLang: lang,
-      ),
-      const SizedBox(height: 32),
-      Row(
-        children: [
-          for (final g in const ['boy', 'girl']) ...[
-            Expanded(
-              child: _ChoiceTile(
-                selected: gender == g,
-                onTap: () => setState(() {
-                  gender = g;
-                  avatar = g == 'boy' ? 0 : 2;
-                }),
-                child: Column(
-                  children: [
-                    Avatar(index: g == 'boy' ? 0 : 2, size: 90),
-                    const SizedBox(height: 8),
-                    Text(
-                      context.tr(g),
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            if (g == 'boy') const SizedBox(width: 14),
-          ],
-        ],
-      ),
-      const Spacer(),
-      PrimaryButton(
-        label: context.tr('continue'),
-        onPressed: gender == null ? null : next,
-      ),
-    ]);
-  }
 
   Widget _level(BuildContext context, String lang) {
     final levels = context.repo.levels;
@@ -335,51 +344,13 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
           ],
         ),
       ),
-      PrimaryButton(label: context.tr('continue'), onPressed: next),
+      PrimaryButton(
+        label: context.tr('continue'),
+        onPressed: next,
+        arrow: true,
+      ),
     ]);
   }
-
-  Widget _avatar(BuildContext context) => _pad([
-    const SizedBox(height: 12),
-    Text(
-      context.tr('askAvatar'),
-      textAlign: TextAlign.center,
-      style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
-    ),
-    const SizedBox(height: 16),
-    Center(child: Avatar(index: avatar, size: 150)),
-    const SizedBox(height: 20),
-    Expanded(
-      child: GridView.count(
-        crossAxisCount: 4,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        children: [
-          for (var i = 0; i < avatars.length; i++)
-            Semantics(
-              button: true,
-              selected: i == avatar,
-              child: GestureDetector(
-                onTap: () => setState(() => avatar = i),
-                child: Container(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: i == avatar
-                          ? AppColors.primary
-                          : Colors.transparent,
-                      width: 4,
-                    ),
-                  ),
-                  child: Avatar(index: i, size: 70),
-                ),
-              ),
-            ),
-        ],
-      ),
-    ),
-    PrimaryButton(label: context.tr('letsGo'), onPressed: next),
-  ]);
 
   Widget _account(BuildContext context) {
     void soon() =>
@@ -387,7 +358,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
             .showSnackBar(SnackBar(content: Text(context.tr('accountSoon'))));
     return _pad([
       const SizedBox(height: 12),
-      const Center(child: Mascot(size: 150, happy: true)),
+      const Center(child: Mascot(size: 170, pose: MascotPose.cheerBooks)),
       const SizedBox(height: 12),
       Text(
         context.tr('parentTitle'),
@@ -435,11 +406,13 @@ class _ChoiceTile extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 150),
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-        decoration: cardDecoration(
-          color: selected ? AppColors.primaryLight : Colors.white,
-          border: selected ? AppColors.primary : AppColors.line,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 15),
+        decoration: selected
+            ? softCard(
+                radius: 30,
+                border: AppColors.primary,
+              ).copyWith(color: const Color(0xFFEFF8F6))
+            : softCard(radius: 30),
         child: Center(child: child),
       ),
     ),

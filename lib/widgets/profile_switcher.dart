@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/notifications.dart';
 import '../theme.dart';
-import 'avatar.dart';
 import 'common.dart';
+import 'scenery.dart';
 
 /// Feuille « Qui apprend maintenant ? » : la liste des enfants de l'appareil,
 /// pour passer de l'un à l'autre ou en ajouter un.
@@ -60,7 +60,7 @@ Future<void> showProfileSwitcher(BuildContext context) {
                       ),
                       child: Row(
                         children: [
-                          Avatar(index: p.avatar, size: 54),
+                          InitialAvatar(name: p.name, size: 54),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(
