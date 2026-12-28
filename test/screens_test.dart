@@ -372,4 +372,31 @@ void main() {
     await tester.tap(find.byIcon(Icons.close_rounded).first);
     await shot(tester, '15_pause');
   });
+
+  testWidgets('visite guidée', (tester) async {
+    phone(tester);
+    final s = await makeState(lang: 'fr');
+    s.tourDone = false;
+    await tester.pumpWidget(FanousApp(state: s, repo: repo));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Suivant'));
+    await shot(tester, '16_visite');
+    expect(find.text('Passer la visite'), findsOneWidget);
+  });
+
+  testWidgets('onglets sur le fond de jour', (tester) async {
+    phone(tester);
+    final s = await makeState(lang: 'fr');
+    await tester.pumpWidget(FanousApp(state: s, repo: repo));
+    await tester.pumpAndSettle();
+    for (final (label, name) in [
+      ('Bibliothèque', '17_onglet_bibliotheque'),
+      ('Récompenses', '18_onglet_recompenses'),
+      ('Défis', '19_onglet_defis'),
+      ('Profil', '20_onglet_profil'),
+    ]) {
+      await tester.tap(find.text(label).last);
+      await shot(tester, name);
+    }
+  });
 }

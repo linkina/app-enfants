@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/mascot.dart';
+import '../widgets/scenery.dart';
 import 'challenges_screen.dart';
 import 'home_screen.dart';
 import 'library_screen.dart';
@@ -58,8 +59,10 @@ class _HomeShellState extends State<HomeShell> {
     return Stack(
       children: [
         Scaffold(
-          body: SafeArea(
-            child: IndexedStack(index: tab, children: pages),
+          body: SceneBackground(
+            child: SafeArea(
+              child: IndexedStack(index: tab, children: pages),
+            ),
           ),
           bottomNavigationBar: NavigationBar(
             key: navKey,
@@ -135,25 +138,6 @@ class _TourOverlay extends StatelessWidget {
         children: [
           Positioned.fill(child: CustomPaint(painter: _HolePainter(hole))),
           Positioned(
-            top: 8,
-            right: 12,
-            left: 12,
-            child: SafeArea(
-              child: Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: TextButton.icon(
-                  style: TextButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: AppColors.primary,
-                  ),
-                  onPressed: onSkip,
-                  icon: const Icon(Icons.close_rounded),
-                  label: Text(context.tr('skipTour')),
-                ),
-              ),
-            ),
-          ),
-          Positioned(
             left: 16,
             right: 16,
             top: hole == null
@@ -203,13 +187,33 @@ class _TourOverlay extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 12),
-                PrimaryButton(
+                PrimaryButton.gold(
                   label: step == 4 ? context.tr('letsGo') : context.tr('next'),
-                  color: AppColors.saffron,
-                  shadow: AppColors.saffronDark,
-                  textColor: AppColors.ink,
                   onPressed: onNext,
                 ),
+                if (step < 4) ...[
+                  const SizedBox(height: 10),
+                  OutlinedButton.icon(
+                    onPressed: onSkip,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      side: const BorderSide(color: Colors.white, width: 2),
+                      shape: const StadiumBorder(),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 10,
+                      ),
+                    ),
+                    icon: const Icon(Icons.close_rounded),
+                    label: Text(
+                      context.tr('skipTour'),
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
