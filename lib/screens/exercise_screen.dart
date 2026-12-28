@@ -218,8 +218,9 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
         if (!didPop) confirmQuit();
       },
       child: Scaffold(
-        body: SceneBackground(
-          scene: Scene.soft,
+        body: ImageBackground(
+          asset: subjectBackground(widget.subject),
+          veil: 0.6,
           child: SafeArea(
             child: Column(
               children: [

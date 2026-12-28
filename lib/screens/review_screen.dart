@@ -61,8 +61,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
     final dir = widget.subject.isRtl ? TextDirection.rtl : TextDirection.ltr;
     final text = flipped ? card.back : card.front;
     return Scaffold(
-      body: SceneBackground(
-        scene: Scene.soft,
+      body: ImageBackground(
+        asset: subjectBackground(widget.subject),
+        veil: 0.6,
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(8, 8, 18, 18),

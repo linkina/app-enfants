@@ -304,7 +304,15 @@ class SubjectPicto extends StatelessWidget {
 class ImageBackground extends StatelessWidget {
   final String asset;
   final Widget child;
-  const ImageBackground({super.key, required this.asset, required this.child});
+
+  /// Voile beige pastel par-dessus l'image, pour ne pas gêner la lecture.
+  final double veil;
+  const ImageBackground({
+    super.key,
+    required this.asset,
+    required this.child,
+    this.veil = 0,
+  });
   @override
   Widget build(BuildContext context) => Stack(
     children: [
@@ -315,6 +323,12 @@ class ImageBackground extends StatelessWidget {
           alignment: Alignment.bottomCenter,
         ),
       ),
+      if (veil > 0)
+        Positioned.fill(
+          child: ColoredBox(
+            color: const Color(0xFFFBF3E4).withValues(alpha: veil),
+          ),
+        ),
       Positioned.fill(child: child),
     ],
   );
