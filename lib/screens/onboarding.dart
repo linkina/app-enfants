@@ -167,14 +167,20 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     return _pad([
       Align(
         alignment: AlignmentDirectional.centerEnd,
-        child: TextButton(
-          onPressed: () => setState(() => step = 4),
-          child: Text(
-            context.tr('skip'),
-            style: const TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w700,
-              color: AppColors.primaryDark,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: OutlinedButton(
+            onPressed: () => setState(() => step = 4),
+            style: OutlinedButton.styleFrom(
+              backgroundColor: Colors.white.withValues(alpha: 0.9),
+              foregroundColor: AppColors.primaryDark,
+              side: const BorderSide(color: AppColors.primary, width: 2),
+              shape: const StadiumBorder(),
+              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
+            ),
+            child: Text(
+              context.tr('skip'),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
             ),
           ),
         ),

@@ -70,17 +70,6 @@ class SceneBackground extends StatelessWidget {
             alignment: Alignment.bottomCenter,
           ),
         ),
-        if (scene == Scene.dayMosque)
-          Align(
-            alignment: const Alignment(0, -0.18),
-            child: Opacity(
-              opacity: 0.22,
-              child: Image.asset(
-                'assets/images/paysage.webp',
-                fit: BoxFit.fitWidth,
-              ),
-            ),
-          ),
         Positioned.fill(child: child),
       ],
     );
