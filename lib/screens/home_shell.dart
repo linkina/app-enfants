@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/mascot.dart';
 import '../widgets/scenery.dart';
@@ -59,39 +58,72 @@ class _HomeShellState extends State<HomeShell> {
     return Stack(
       children: [
         Scaffold(
+          extendBody: true,
+          backgroundColor: Colors.transparent,
           body: SceneBackground(
             child: SafeArea(
               child: IndexedStack(index: tab, children: pages),
             ),
           ),
-          bottomNavigationBar: NavigationBar(
-            key: navKey,
-            selectedIndex: tab,
-            backgroundColor: Colors.white,
-            indicatorColor: AppColors.primaryLight,
-            onDestinationSelected: (i) => setState(() => tab = i),
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.home_rounded),
-                label: context.tr('navHome'),
+          // Barre du bas flottante : carte blanche arrondie avec contour.
+          bottomNavigationBar: SafeArea(
+            minimum: const EdgeInsets.fromLTRB(10, 0, 10, 10),
+            child: Container(
+              key: navKey,
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFFCF6),
+                borderRadius: BorderRadius.circular(30),
+                border: Border.all(color: Colors.white, width: 3),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x2A0B5357),
+                    blurRadius: 18,
+                    offset: Offset(0, 6),
+                  ),
+                ],
               ),
-              NavigationDestination(
-                icon: const Icon(Icons.local_library_rounded),
-                label: context.tr('navLibrary'),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(27),
+                child: NavigationBar(
+                  selectedIndex: tab,
+                  height: 70,
+                  elevation: 0,
+                  backgroundColor: Colors.transparent,
+                  surfaceTintColor: Colors.transparent,
+                  indicatorColor: const Color(0xFFCDEBE8),
+                  labelTextStyle: const WidgetStatePropertyAll(
+                    TextStyle(
+                      fontSize: 10.5,
+                      letterSpacing: -0.3,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  onDestinationSelected: (i) => setState(() => tab = i),
+                  destinations: [
+                    NavigationDestination(
+                      icon: const Icon(Icons.home_rounded),
+                      label: context.tr('navHome'),
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.local_library_rounded),
+                      label: context.tr('navLibrary'),
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.emoji_events_rounded),
+                      label: context.tr('navRewards'),
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.flag_rounded),
+                      label: context.tr('navChallenges'),
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.person_rounded),
+                      label: context.tr('navProfile'),
+                    ),
+                  ],
+                ),
               ),
-              NavigationDestination(
-                icon: const Icon(Icons.emoji_events_rounded),
-                label: context.tr('navRewards'),
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.flag_rounded),
-                label: context.tr('navChallenges'),
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.person_rounded),
-                label: context.tr('navProfile'),
-              ),
-            ],
+            ),
           ),
         ),
         if (tourStep != null)

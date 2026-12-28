@@ -156,7 +156,7 @@ void main() {
     await shot(tester, '03_accueil_fr');
   });
 
-  for (final id in ['cm2-francais', 'cm2-arabe']) {
+  for (final id in ['cm2-francais', 'cm2-arabe', 'cm2-maths', 'cm2-sciences']) {
     testWidgets('matière $id', (tester) async {
       phone(tester);
       final s = await makeState();

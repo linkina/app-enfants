@@ -186,36 +186,26 @@ class _SubjectTile extends StatelessWidget {
           MaterialPageRoute(builder: (_) => SubjectScreen(subject: subject)),
         ),
         child: Container(
-          decoration: cardDecoration(
+          decoration: BoxDecoration(
             color: Color.alphaBlend(
               color.withValues(alpha: 0.12),
-              Colors.white,
+              const Color(0xFFFFFCF7),
             ),
+            borderRadius: BorderRadius.circular(26),
+            border: Border.all(color: Colors.white, width: 4),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x220B5357),
+                blurRadius: 14,
+                offset: Offset(0, 6),
+              ),
+            ],
           ),
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(10),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(
-                width: 64,
-                height: 64,
-                decoration: BoxDecoration(
-                  color: color,
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  subject.icon,
-                  textDirection: subject.isRtl
-                      ? TextDirection.rtl
-                      : TextDirection.ltr,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
+              Flexible(child: SubjectPicto(subject: subject, size: 88)),
               const SizedBox(height: 8),
               Text(
                 subject.title[lang] ?? subject.title['fr']!,

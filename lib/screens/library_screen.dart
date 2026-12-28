@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../models/content.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/scenery.dart';
 
 /// Un document à imprimer (PDF), téléchargé à la demande depuis son adresse.
 class LibraryDoc {
@@ -113,22 +114,7 @@ class _SubjectBlock extends StatelessWidget {
       ),
       child: ExpansionTile(
         shape: const Border(),
-        leading: Container(
-          width: 44,
-          height: 44,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Text(
-            subject.icon,
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-        ),
+        leading: SubjectPicto(subject: subject, size: 50),
         title: Text(
           subject.title[lang] ?? subject.title['fr']!,
           style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17),

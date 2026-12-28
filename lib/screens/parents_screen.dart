@@ -8,6 +8,7 @@ import '../models/content.dart';
 import '../services/notifications.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/scenery.dart';
 
 /// Espace parents, protégé par une petite question de calcul.
 class ParentsScreen extends StatefulWidget {
@@ -425,22 +426,7 @@ class _ParentsScreenState extends State<ParentsScreen> {
       decoration: cardDecoration(),
       child: Row(
         children: [
-          Container(
-            width: 46,
-            height: 46,
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            alignment: Alignment.center,
-            child: Text(
-              s.icon,
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ),
+          SubjectPicto(subject: s, size: 50),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

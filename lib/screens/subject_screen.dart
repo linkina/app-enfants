@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/content.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/scenery.dart';
 import '../widgets/mascot.dart';
 import 'exercise_screen.dart';
 import 'review_screen.dart';
@@ -31,7 +32,10 @@ class _SubjectScreenState extends State<SubjectScreen> {
     final lang = app.uiLang;
     final color = AppColors.fromHex(widget.subject.color);
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
         title: Text(
           widget.subject.title[lang] ?? widget.subject.title['fr']!,
           style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 22),
@@ -43,107 +47,113 @@ class _SubjectScreenState extends State<SubjectScreen> {
           ),
         ],
       ),
-      body: FutureBuilder<SubjectContent>(
-        future: future,
-        builder: (context, snap) {
-          if (!snap.hasData) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          final content = snap.data!;
-          if (content.lessons.isEmpty) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Mascot(size: 140),
-                    const SizedBox(height: 12),
-                    Text(
-                      context.tr('levelSoon'),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w600,
-                      ),
+      body: ImageBackground(
+        asset: subjectBackground(widget.subject),
+        child: SafeArea(
+          child: FutureBuilder<SubjectContent>(
+            future: future,
+            builder: (context, snap) {
+              if (!snap.hasData) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              final content = snap.data!;
+              if (content.lessons.isEmpty) {
+                return Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Mascot(size: 140),
+                        const SizedBox(height: 12),
+                        Text(
+                          context.tr('levelSoon'),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              ),
-            );
-          }
-          final lessons = content.lessons
-              .where((l) => domain == 'all' || l.domain == domain)
-              .toList();
-          return Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: _ModeButton(
-                        label: context.tr('play'),
-                        selected: !reviewMode,
-                        onTap: () => setState(() => reviewMode = false),
-                      ),
+                  ),
+                );
+              }
+              final lessons = content.lessons
+                  .where((l) => domain == 'all' || l.domain == domain)
+                  .toList();
+              return Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: _ModeButton(
+                            label: context.tr('play'),
+                            selected: !reviewMode,
+                            onTap: () => setState(() => reviewMode = false),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: _ModeButton(
+                            label: context.tr('review'),
+                            selected: reviewMode,
+                            onTap: () => setState(() => reviewMode = true),
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: _ModeButton(
-                        label: context.tr('review'),
-                        selected: reviewMode,
-                        onTap: () => setState(() => reviewMode = true),
-                      ),
+                  ),
+                  SizedBox(
+                    height: 46,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      children: [
+                        _chip(context.tr('all'), 'all', color),
+                        for (final d in content.domains)
+                          _chip(d.title, d.id, color),
+                      ],
                     ),
-                  ],
-                ),
-              ),
-              SizedBox(
-                height: 46,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  children: [
-                    _chip(context.tr('all'), 'all', color),
-                    for (final d in content.domains)
-                      _chip(d.title, d.id, color),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                  itemCount: lessons.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 12),
-                  itemBuilder: (context, i) {
-                    final lesson = lessons[i];
-                    final idx = content.lessons.indexOf(lesson);
-                    final unlocked =
-                        idx < 2 ||
-                        (app.lessons[content.lessons[idx - 1].id]?.plays ?? 0) >
-                            0 ||
-                        (app.lessons[lesson.id]?.plays ?? 0) > 0;
-                    final domainTitle =
-                        content.domains
-                            .where((d) => d.id == lesson.domain)
-                            .map((d) => d.title)
-                            .firstOrNull ??
-                        '';
-                    return _LessonCard(
-                      lesson: lesson,
-                      domainTitle: domainTitle,
-                      subject: widget.subject,
-                      color: color,
-                      unlocked: unlocked,
-                      reviewMode: reviewMode,
-                    );
-                  },
-                ),
-              ),
-            ],
-          );
-        },
+                  ),
+                  Expanded(
+                    child: ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                      itemCount: lessons.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 12),
+                      itemBuilder: (context, i) {
+                        final lesson = lessons[i];
+                        final idx = content.lessons.indexOf(lesson);
+                        final unlocked =
+                            idx < 2 ||
+                            (app.lessons[content.lessons[idx - 1].id]?.plays ??
+                                    0) >
+                                0 ||
+                            (app.lessons[lesson.id]?.plays ?? 0) > 0;
+                        final domainTitle =
+                            content.domains
+                                .where((d) => d.id == lesson.domain)
+                                .map((d) => d.title)
+                                .firstOrNull ??
+                            '';
+                        return _LessonCard(
+                          lesson: lesson,
+                          domainTitle: domainTitle,
+                          subject: widget.subject,
+                          color: color,
+                          unlocked: unlocked,
+                          reviewMode: reviewMode,
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
       ),
     );
   }

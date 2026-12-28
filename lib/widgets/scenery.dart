@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/content.dart';
 import '../theme.dart';
 
 /// Décor des maquettes : fond de jour (ciel, collines, feuillage), fond de
@@ -225,4 +226,96 @@ class InitialAvatar extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Matière d'après son identifiant (« cm2-arabe » → « arabe »).
+String subjectKind(SubjectRef s) => s.id.split('-').last;
+
+const _pictos = {
+  'arabe',
+  'maths',
+  'francais',
+  'anglais',
+  'islam',
+  'social',
+  'sciences',
+};
+
+/// Fond illustré de la page d'une matière.
+String subjectBackground(SubjectRef s) {
+  switch (subjectKind(s)) {
+    case 'arabe':
+    case 'islam':
+      return 'assets/images/fond_arabe.webp';
+    case 'maths':
+      return 'assets/images/fond_maths.webp';
+    case 'francais':
+      return 'assets/images/fond_francais.webp';
+    case 'anglais':
+      return 'assets/images/fond_anglais.webp';
+    case 'sciences':
+      return 'assets/images/fond_sciences.webp';
+    case 'social':
+      return 'assets/images/fond_social.webp';
+  }
+  return 'assets/images/fond_jour.webp';
+}
+
+/// Picto illustré d'une matière (repli : tuile colorée avec son sigle).
+class SubjectPicto extends StatelessWidget {
+  final SubjectRef subject;
+  final double size;
+  const SubjectPicto({super.key, required this.subject, this.size = 64});
+
+  @override
+  Widget build(BuildContext context) {
+    final kind = subjectKind(subject);
+    if (_pictos.contains(kind)) {
+      return Image.asset(
+        'assets/images/picto_$kind.webp',
+        width: size,
+        height: size,
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.medium,
+      );
+    }
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: AppColors.fromHex(subject.color),
+        borderRadius: BorderRadius.circular(size * 0.28),
+      ),
+      alignment: Alignment.center,
+      child: Text(
+        subject.icon,
+        textDirection: subject.isRtl ? TextDirection.rtl : TextDirection.ltr,
+        style: TextStyle(
+          color: Colors.white,
+          fontSize: size * 0.34,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
+    );
+  }
+}
+
+/// Fond plein écran à partir d'une image.
+class ImageBackground extends StatelessWidget {
+  final String asset;
+  final Widget child;
+  const ImageBackground({super.key, required this.asset, required this.child});
+  @override
+  Widget build(BuildContext context) => Stack(
+    children: [
+      Positioned.fill(
+        child: Image.asset(
+          asset,
+          fit: BoxFit.cover,
+          alignment: Alignment.bottomCenter,
+        ),
+      ),
+      Positioned.fill(child: child),
+    ],
+  );
 }
