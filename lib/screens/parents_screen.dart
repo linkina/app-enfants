@@ -331,6 +331,47 @@ class _ParentsScreenState extends State<ParentsScreen> {
                 if (ok == true) await app.reset();
               },
             ),
+            if (app.profiles.length > 1) ...[
+              const Divider(height: 1),
+              ListTile(
+                leading: const Icon(
+                  Icons.person_remove_rounded,
+                  color: AppColors.bad,
+                ),
+                title: Text(
+                  context.tr('deleteChild'),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.bad,
+                  ),
+                ),
+                onTap: () async {
+                  final navigator = Navigator.of(context);
+                  final ok = await showDialog<bool>(
+                    context: context,
+                    builder: (ctx) => AlertDialog(
+                      content: Text(
+                        context.tr('deleteChildConfirm', {'name': app.name}),
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(ctx, false),
+                          child: Text(context.tr('cancel')),
+                        ),
+                        TextButton(
+                          onPressed: () => Navigator.pop(ctx, true),
+                          child: Text(context.tr('confirm')),
+                        ),
+                      ],
+                    ),
+                  );
+                  if (ok == true) {
+                    navigator.popUntil((r) => r.isFirst);
+                    await app.deleteActiveProfile();
+                  }
+                },
+              ),
+            ],
           ],
         ),
       ],

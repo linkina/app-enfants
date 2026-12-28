@@ -4,6 +4,7 @@ import '../theme.dart';
 import '../widgets/avatar.dart';
 import '../widgets/common.dart';
 import '../widgets/mascot.dart';
+import '../widgets/profile_switcher.dart';
 import 'parents_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -119,6 +120,26 @@ class ProfileScreen extends StatelessWidget {
         const SizedBox(height: 18),
         TileCard(
           children: [
+            ListTile(
+              leading: const Icon(
+                Icons.switch_account_rounded,
+                color: AppColors.primary,
+              ),
+              title: Text(
+                context.tr('switchChild'),
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: app.profiles.length > 1
+                  ? Text(
+                      app.profiles.map((p) => p.name).join(' · '),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    )
+                  : Text(context.tr('addChild')),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => showProfileSwitcher(context),
+            ),
+            const Divider(height: 1),
             ListTile(
               leading: const Icon(
                 Icons.family_restroom_rounded,

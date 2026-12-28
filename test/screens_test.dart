@@ -11,6 +11,7 @@ import 'package:fanous/screens/review_screen.dart';
 import 'package:fanous/screens/subject_screen.dart';
 import 'package:fanous/theme.dart';
 import 'package:fanous/widgets/common.dart';
+import 'package:fanous/widgets/profile_switcher.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -216,8 +217,95 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('الفرنسية'));
     await shot(tester, '08_bibliotheque');
-    final ref = repo.level('cm2').subjects.firstWhere((x) => x.id == 'cm2-arabe');
+    final ref = repo
+        .level('cm2')
+        .subjects
+        .firstWhere((x) => x.id == 'cm2-arabe');
     await tester.pumpWidget(wrap(s, LessonSheetsScreen(subject: ref)));
     await shot(tester, '09_fiches');
+  });
+
+  test('profils : chaque enfant garde son niveau et sa progression', () async {
+    final s = await makeState();
+    await s.save();
+    expect(s.profiles.length, 1);
+    s.recordSession(
+      subjectId: 'cm2-francais',
+      lessonId: 'x1',
+      correct: 9,
+      total: 10,
+      seconds: 60,
+    );
+    final xpFirst = s.xp;
+
+    await s.startNewProfile();
+    expect(s.onboarded, isFalse);
+    expect(s.canCancelNewProfile, isTrue);
+    expect(s.profiles.length, 1); // pas encore inscrit
+    s.update(() {
+      s.name = 'Lina';
+      s.level = 'cp';
+      s.onboarded = true;
+    });
+    await Future<void>.delayed(Duration.zero);
+    expect(s.profiles.length, 2);
+    expect(s.xp, 0);
+    expect(s.level, 'cp');
+
+    await s.switchTo(s.profiles.first.id);
+    expect(s.name, 'Adam');
+    expect(s.level, 'cm2');
+    expect(s.xp, xpFirst);
+
+    // Ajout abandonné : on revient à l'enfant d'avant.
+    await s.startNewProfile();
+    await s.cancelNewProfile();
+    expect(s.name, 'Adam');
+    expect(s.profiles.length, 2);
+
+    // Tout est relu correctement au redémarrage.
+    final again = AppState();
+    await again.load();
+    expect(again.profiles.map((p) => p.name), ['Adam', 'Lina']);
+    expect(again.name, 'Adam');
+
+    await again.switchTo(again.profiles[1].id);
+    await again.deleteActiveProfile();
+    expect(again.profiles.length, 1);
+    expect(again.name, 'Adam');
+  });
+
+  test('profils : reprise des données de l\'ancienne version', () async {
+    SharedPreferences.setMockInitialValues({
+      'fanous_state_v1': '{"onboarded":true,"name":"Sami","level":"cm2","xp":120,"uiLang":"fr"}',
+    });
+    final s = AppState();
+    await s.load();
+    expect(s.name, 'Sami');
+    expect(s.xp, 120);
+    expect(s.profiles.single.name, 'Sami');
+  });
+
+  testWidgets('changer d\'enfant', (tester) async {
+    phone(tester);
+    final s = await makeState(lang: 'fr');
+    await s.save();
+    await s.startNewProfile();
+    s.update(() {
+      s.name = 'Lina';
+      s.level = 'cp';
+      s.avatar = 3;
+      s.onboarded = true;
+      s.tourDone = true;
+    });
+    await tester.pumpWidget(FanousApp(state: s, repo: repo));
+    await tester.pumpAndSettle();
+    showProfileSwitcher(tester.element(find.byType(Scaffold).first));
+    await shot(tester, '10_changer_enfant');
+    expect(find.text('Adam'), findsOneWidget);
+    await tester.tap(find.text('Adam'));
+    await tester.pumpAndSettle();
+    expect(s.name, 'Adam');
+    expect(find.textContaining('Adam'), findsWidgets);
   });
 }

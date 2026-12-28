@@ -49,6 +49,15 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       body: SafeArea(
         child: Column(
           children: [
+            if (context.app.canCancelNewProfile && step < 4)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: IconButton(
+                  tooltip: context.tr('cancel'),
+                  onPressed: () => context.app.cancelNewProfile(),
+                  icon: const Icon(Icons.close_rounded),
+                ),
+              ),
             if (step >= 4)
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 8, 20, 0),

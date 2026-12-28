@@ -5,6 +5,7 @@ import '../theme.dart';
 import '../widgets/avatar.dart';
 import '../widgets/common.dart';
 import '../widgets/mascot.dart';
+import '../widgets/profile_switcher.dart';
 import 'subject_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -29,7 +30,14 @@ class HomeScreen extends StatelessWidget {
       children: [
         Row(
           children: [
-            Avatar(index: app.avatar, size: 52),
+            Semantics(
+              button: true,
+              label: context.tr('switchChild'),
+              child: GestureDetector(
+                onTap: () => showProfileSwitcher(context),
+                child: Avatar(index: app.avatar, size: 52),
+              ),
+            ),
             const SizedBox(width: 10),
             Expanded(
               child: Column(

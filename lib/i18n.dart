@@ -383,6 +383,31 @@ class Tr {
     'statCoins': {'ar': 'قطع نقدية', 'fr': 'Pièces', 'en': 'Coins'},
     'statStars': {'ar': 'نجوم', 'fr': 'Étoiles', 'en': 'Stars'},
     'statBadges': {'ar': 'شارات', 'fr': 'Badges', 'en': 'Badges'},
+    'switchChild': {
+      'ar': 'تغيير الطفل',
+      'fr': 'Changer d\'enfant',
+      'en': 'Switch child',
+    },
+    'whoPlays': {
+      'ar': 'من سيتعلّم الآن؟',
+      'fr': 'Qui apprend maintenant ?',
+      'en': 'Who is learning now?',
+    },
+    'addChild': {
+      'ar': 'إضافة طفل',
+      'fr': 'Ajouter un enfant',
+      'en': 'Add a child',
+    },
+    'deleteChild': {
+      'ar': 'حذف ملف هذا الطفل',
+      'fr': 'Supprimer le profil de cet enfant',
+      'en': 'Delete this child\'s profile',
+    },
+    'deleteChildConfirm': {
+      'ar': 'سيتم حذف ملف {name} وكل تقدّمه. هل أنت متأكد؟',
+      'fr': 'Le profil de {name} et toute sa progression seront effacés. Vous confirmez ?',
+      'en': '{name}\'s profile and all progress will be erased. Are you sure?',
+    },
     'parentsSpace': {
       'ar': 'فضاء الأولياء',
       'fr': 'Espace parents',
@@ -463,9 +488,9 @@ class Tr {
       'en': 'Reset progress',
     },
     'resetConfirm': {
-      'ar': 'سيتم حذف كل التقدّم والنقاط على هذا الجهاز. هل أنت متأكد؟',
-      'fr': 'Toute la progression et les points de cet appareil seront effacés. Vous confirmez ?',
-      'en': 'All progress and points on this device will be erased. Are you sure?',
+      'ar': 'سيتم حذف كل تقدّم هذا الطفل ونقاطه. هل أنت متأكد؟',
+      'fr': 'Toute la progression et les points de cet enfant seront effacés. Vous confirmez ?',
+      'en': 'All of this child\'s progress and points will be erased. Are you sure?',
     },
     'reminders': {
       'ar': 'تذكيرات يومية',

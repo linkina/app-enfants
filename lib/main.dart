@@ -36,7 +36,9 @@ class FanousApp extends StatelessWidget {
             textDirection: state.isRtl ? TextDirection.rtl : TextDirection.ltr,
             child: child!,
           ),
-          home: state.onboarded ? const HomeShell() : const OnboardingFlow(),
+          home: state.onboarded
+              ? HomeShell(key: ValueKey('home-${state.activeId}'))
+              : OnboardingFlow(key: ValueKey('new-${state.activeId}')),
         ),
       ),
     );

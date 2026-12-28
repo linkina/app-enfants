@@ -52,10 +52,50 @@ class SessionResult {
   });
 }
 
-/// État de l'enfant, sauvegardé sur l'appareil.
+/// Résumé d'un profil d'enfant, pour la liste des profils.
+class ProfileSummary {
+  final String id;
+  final String name;
+  final int avatar;
+  final String level;
+  const ProfileSummary({
+    required this.id,
+    required this.name,
+    required this.avatar,
+    required this.level,
+  });
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'avatar': avatar,
+    'level': level,
+  };
+  factory ProfileSummary.fromJson(Map<String, dynamic> j) => ProfileSummary(
+    id: j['id'],
+    name: j['name'] ?? '',
+    avatar: j['avatar'] ?? 0,
+    level: j['level'] ?? 'cm2',
+  );
+}
+
+/// État de l'enfant actif, sauvegardé sur l'appareil. Chaque enfant a son
+/// profil (prénom, niveau, progression) ; on passe de l'un à l'autre.
 class AppState extends ChangeNotifier {
-  static const _key = 'fanous_state_v1';
+  static const _oldKey = 'fanous_state_v1';
+  static const _indexKey = 'fanous_profiles_v1';
+  static String _childKey(String id) => 'fanous_child_$id';
   SharedPreferences? _prefs;
+
+  /// Profils terminés (l'inscription d'un profil en cours n'y est pas encore).
+  List<ProfileSummary> profiles = [];
+  String activeId = 'p1';
+
+  /// Profil à retrouver si on abandonne l'ajout d'un enfant.
+  String? _returnTo;
+  bool get canCancelNewProfile => _returnTo != null;
+
+  /// Rappels : réglage de l'appareil, commun à tous les enfants.
+  bool remindersOn = false;
 
   bool onboarded = false;
   bool tourDone = false;
@@ -64,7 +104,6 @@ class AppState extends ChangeNotifier {
   String gender = 'boy';
   String level = 'cm2';
   int avatar = 0;
-  bool remindersOn = false;
 
   int xp = 0;
   int coins = 0;
@@ -102,18 +141,51 @@ class AppState extends ChangeNotifier {
 
   Future<void> load() async {
     _prefs = await SharedPreferences.getInstance();
-    final raw = _prefs!.getString(_key);
-    if (raw == null) return;
+    final index = _prefs!.getString(_indexKey);
+    if (index != null) {
+      try {
+        final j = jsonDecode(index) as Map<String, dynamic>;
+        profiles = ((j['list'] ?? []) as List)
+            .map((e) => ProfileSummary.fromJson(e as Map<String, dynamic>))
+            .toList();
+        activeId = j['active'] ?? (profiles.isEmpty ? 'p1' : profiles[0].id);
+        remindersOn = j['remindersOn'] ?? false;
+      } catch (_) {}
+      _applyJson(_readChild(activeId));
+      return;
+    }
+    // Ancienne version : un seul enfant, enregistré sous une autre clé.
+    final old = _readRaw(_oldKey);
+    _applyJson(old);
+    remindersOn = old['remindersOn'] ?? false;
+    if (onboarded) {
+      await save();
+      await _prefs!.remove(_oldKey);
+    }
+  }
+
+  Map<String, dynamic> _readRaw(String key) {
+    final raw = _prefs?.getString(key);
+    if (raw == null) return {};
     try {
-      final j = jsonDecode(raw) as Map<String, dynamic>;
+      return jsonDecode(raw) as Map<String, dynamic>;
+    } catch (_) {
+      // Données illisibles : on repart de zéro plutôt que de bloquer l'app.
+      return {};
+    }
+  }
+
+  Map<String, dynamic> _readChild(String id) => _readRaw(_childKey(id));
+
+  void _applyJson(Map<String, dynamic> j) {
+    try {
       onboarded = j['onboarded'] ?? false;
       tourDone = j['tourDone'] ?? false;
-      uiLang = j['uiLang'] ?? 'ar';
+      uiLang = j['uiLang'] ?? uiLang;
       name = j['name'] ?? '';
       gender = j['gender'] ?? 'boy';
       level = j['level'] ?? 'cm2';
       avatar = j['avatar'] ?? 0;
-      remindersOn = j['remindersOn'] ?? false;
       xp = j['xp'] ?? 0;
       coins = j['coins'] ?? 0;
       streak = j['streak'] ?? 0;
@@ -132,39 +204,110 @@ class AppState extends ChangeNotifier {
       subjectsTried = Set<String>.from(j['subjectsTried'] ?? []);
       badges = Set<String>.from(j['badges'] ?? []);
       challengesClaimed = Set<String>.from(j['challengesClaimed'] ?? []);
-    } catch (_) {
-      // Données illisibles : on repart de zéro plutôt que de bloquer l'app.
-    }
+    } catch (_) {}
   }
 
+  Map<String, dynamic> _childJson() => {
+    'onboarded': onboarded,
+    'tourDone': tourDone,
+    'uiLang': uiLang,
+    'name': name,
+    'gender': gender,
+    'level': level,
+    'avatar': avatar,
+    'xp': xp,
+    'coins': coins,
+    'streak': streak,
+    'bestStreak': bestStreak,
+    'lastActive': lastActive,
+    'reviewsDone': reviewsDone,
+    'perfectSessions': perfectSessions,
+    'lessons': lessons.map((k, v) => MapEntry(k, v.toJson())),
+    'secondsByDay': secondsByDay,
+    'activitiesByDay': activitiesByDay,
+    'goodSessionsByDay': goodSessionsByDay,
+    'reviewsByDay': reviewsByDay,
+    'secondsBySubject': secondsBySubject,
+    'subjectsTried': subjectsTried.toList(),
+    'badges': badges.toList(),
+    'challengesClaimed': challengesClaimed.toList(),
+  };
+
   Future<void> save() async {
-    final j = {
-      'onboarded': onboarded,
-      'tourDone': tourDone,
-      'uiLang': uiLang,
-      'name': name,
-      'gender': gender,
-      'level': level,
-      'avatar': avatar,
-      'remindersOn': remindersOn,
-      'xp': xp,
-      'coins': coins,
-      'streak': streak,
-      'bestStreak': bestStreak,
-      'lastActive': lastActive,
-      'reviewsDone': reviewsDone,
-      'perfectSessions': perfectSessions,
-      'lessons': lessons.map((k, v) => MapEntry(k, v.toJson())),
-      'secondsByDay': secondsByDay,
-      'activitiesByDay': activitiesByDay,
-      'goodSessionsByDay': goodSessionsByDay,
-      'reviewsByDay': reviewsByDay,
-      'secondsBySubject': secondsBySubject,
-      'subjectsTried': subjectsTried.toList(),
-      'badges': badges.toList(),
-      'challengesClaimed': challengesClaimed.toList(),
-    };
-    await _prefs?.setString(_key, jsonEncode(j));
+    if (onboarded) {
+      final summary = ProfileSummary(
+        id: activeId,
+        name: name,
+        avatar: avatar,
+        level: level,
+      );
+      final i = profiles.indexWhere((p) => p.id == activeId);
+      i < 0 ? profiles.add(summary) : profiles[i] = summary;
+      _returnTo = null;
+    }
+    await _prefs?.setString(_childKey(activeId), jsonEncode(_childJson()));
+    await _writeIndex();
+  }
+
+  Future<void> _writeIndex() async {
+    final active = profiles.any((p) => p.id == activeId) || _returnTo == null
+        ? activeId
+        : _returnTo!;
+    await _prefs?.setString(
+      _indexKey,
+      jsonEncode({
+        'active': active,
+        'remindersOn': remindersOn,
+        'list': profiles.map((p) => p.toJson()).toList(),
+      }),
+    );
+  }
+
+  /// Passe à un autre enfant.
+  Future<void> switchTo(String id) async {
+    if (id == activeId) return;
+    await save();
+    activeId = id;
+    _applyJson(_readChild(id));
+    await _writeIndex();
+    notifyListeners();
+  }
+
+  /// Commence l'inscription d'un nouvel enfant (écrans de bienvenue).
+  Future<void> startNewProfile() async {
+    await save();
+    _returnTo = activeId;
+    var n = profiles.length + 1;
+    while (profiles.any((p) => p.id == 'p$n')) {
+      n++;
+    }
+    activeId = 'p$n';
+    _applyJson({'uiLang': uiLang});
+    notifyListeners();
+  }
+
+  /// Abandonne l'ajout d'un enfant et revient au profil précédent.
+  Future<void> cancelNewProfile() async {
+    final back = _returnTo;
+    if (back == null) return;
+    await _prefs?.remove(_childKey(activeId));
+    _returnTo = null;
+    activeId = back;
+    _applyJson(_readChild(back));
+    await _writeIndex();
+    notifyListeners();
+  }
+
+  /// Supprime le profil actif et passe à un autre enfant.
+  Future<void> deleteActiveProfile() async {
+    if (profiles.length < 2) return;
+    final gone = activeId;
+    profiles.removeWhere((p) => p.id == gone);
+    await _prefs?.remove(_childKey(gone));
+    activeId = profiles.first.id;
+    _applyJson(_readChild(activeId));
+    await _writeIndex();
+    notifyListeners();
   }
 
   void update(VoidCallback change) {
