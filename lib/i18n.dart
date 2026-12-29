@@ -548,6 +548,7 @@ class Tr {
       'fr': 'Une notification douce pour penser à apprendre.',
       'en': 'A gentle notification to remember to learn.',
     },
+    'dictation': {'ar': 'إملاء', 'fr': 'Dictée', 'en': 'Dictation'},
     'courseSummary': {
       'ar': 'ملخص الدروس، يُقرأ في التطبيق',
       'fr': 'Résumé de cours, à lire dans l\'app',

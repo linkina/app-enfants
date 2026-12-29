@@ -62,3 +62,11 @@ La bibliothèque montre les fiches de leçons (le `summary` de chaque leçon) et
 ```
 
 `kind` : `lessons` (rappels de cours), `exercises`, `exam` (exemples d'examens) ou `corrections`. Les PDF ne sont pas dans l'app : ils s'ouvrent depuis leur adresse (téléchargés à la demande), pour garder l'app légère.
+
+## Dictées
+
+`assets/content/dictees.json` contient les dictées prêtes à l'emploi (`id`, `level`, `lang` : fr ou ar, `title`, `focus` : ce que l'enfant vérifie en relisant, `text`). Les textes arabes sont entièrement vocalisés. L'app découpe le texte en phrases puis en petits groupes de mots, les lit deux fois chacun avec le temps d'écrire, puis relit tout le texte. Les parents peuvent ajouter leurs propres textes et enregistrer leur voix phrase par phrase : textes et enregistrements restent sur l'appareil.
+
+## Résumés de cours (bibliothèque)
+
+`library.json` → `sheets` : chaque résumé pointe vers un fichier texte de `assets/content/sheets/`. Format : `# Titre`, `## Sous-titre`, `> encadré à retenir`, `- élément de liste`, `| tableau | en | colonnes |`, `=> étape 1 → étape 2`, et `**gras**`.

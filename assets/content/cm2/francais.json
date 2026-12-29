@@ -3110,6 +3110,809 @@
    ]
   },
   {
+   "id": "fr-ortho-a",
+   "domain": "orthographe",
+   "title": "a ou à ?",
+   "summary": "a (sans accent) est le verbe avoir. On peut le remplacer par « avait » : Il a un vélo → Il avait un vélo.\n\nà (avec un accent) est un petit mot invariable. On ne peut pas le remplacer par « avait » : Il va à l'école.\n\nAstuce : je remplace par « avait ». Si la phrase a du sens, j'écris a ; sinon, j'écris à.",
+   "exercises": [
+    {
+     "type": "fill",
+     "prompt": "Complète avec a ou à.",
+     "text": "Mon frère ___ un nouveau cartable.",
+     "answers": [
+      "a"
+     ],
+     "choices": [
+      "à"
+     ],
+     "explain": "On peut dire « avait » : c'est le verbe avoir, a sans accent."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec a ou à.",
+     "text": "Nous allons ___ la plage.",
+     "answers": [
+      "à"
+     ],
+     "choices": [
+      "a"
+     ],
+     "explain": "On ne peut pas dire « avait » : c'est à avec un accent."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec a ou à.",
+     "text": "Elle ___ mangé une orange.",
+     "answers": [
+      "a"
+     ],
+     "choices": [
+      "à"
+     ],
+     "explain": "On peut dire « avait » : c'est le verbe avoir, a sans accent."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec a ou à.",
+     "text": "Il habite ___ Fès.",
+     "answers": [
+      "à"
+     ],
+     "choices": [
+      "a"
+     ],
+     "explain": "On ne peut pas dire « avait » : c'est à avec un accent."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec a ou à.",
+     "text": "Le bébé ___ deux dents.",
+     "answers": [
+      "a"
+     ],
+     "choices": [
+      "à"
+     ],
+     "explain": "On peut dire « avait » : c'est le verbe avoir, a sans accent."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec a ou à.",
+     "text": "J'ai donné un livre ___ mon ami.",
+     "answers": [
+      "à"
+     ],
+     "choices": [
+      "a"
+     ],
+     "explain": "On ne peut pas dire « avait » : c'est à avec un accent."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec a ou à.",
+     "text": "Papa ___ acheté du pain ___ la boulangerie.",
+     "answers": [
+      "a",
+      "à"
+     ],
+     "choices": [],
+     "explain": "Papa avait acheté : a. Il est allé à la boulangerie : à."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec a ou à.",
+     "text": "Il ___ peur du noir.",
+     "answers": [
+      "a"
+     ],
+     "choices": [
+      "à"
+     ],
+     "explain": "On peut dire « avait » : c'est le verbe avoir, a sans accent."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec a ou à.",
+     "text": "C'est une machine ___ laver.",
+     "answers": [
+      "à"
+     ],
+     "choices": [
+      "a"
+     ],
+     "explain": "On ne peut pas dire « avait » : c'est à avec un accent."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Dans « Il a faim », on peut remplacer a par avait.",
+     "answer": true,
+     "explain": "Vrai : « Il avait faim » : c'est le verbe avoir."
+    }
+   ],
+   "cards": [
+    {
+     "front": "a",
+     "back": "verbe avoir : on peut dire avait"
+    },
+    {
+     "front": "à",
+     "back": "petit mot : on ne peut pas dire avait"
+    }
+   ]
+  },
+  {
+   "id": "fr-ortho-et-est",
+   "domain": "orthographe",
+   "title": "et ou est ?",
+   "summary": "est est le verbe être. On peut le remplacer par « était » : Le ciel est bleu → Le ciel était bleu.\n\net relie deux mots ou deux groupes de mots. On peut le remplacer par « et puis » : du pain et du lait → du pain et puis du lait.",
+   "exercises": [
+    {
+     "type": "fill",
+     "prompt": "Complète avec et ou est.",
+     "text": "Le chat ___ sur le toit.",
+     "answers": [
+      "est"
+     ],
+     "choices": [
+      "et"
+     ],
+     "explain": "On peut dire « était » : c'est le verbe être, est."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec et ou est.",
+     "text": "J'aime les pommes ___ les poires.",
+     "answers": [
+      "et"
+     ],
+     "choices": [
+      "est"
+     ],
+     "explain": "On peut dire « et puis » : c'est et."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec et ou est.",
+     "text": "Ma sœur ___ malade aujourd'hui.",
+     "answers": [
+      "est"
+     ],
+     "choices": [
+      "et"
+     ],
+     "explain": "On peut dire « était » : c'est le verbe être, est."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec et ou est.",
+     "text": "Il ouvre la porte ___ il sort.",
+     "answers": [
+      "et"
+     ],
+     "choices": [
+      "est"
+     ],
+     "explain": "On peut dire « et puis » : c'est et."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec et ou est.",
+     "text": "Le soleil ___ chaud.",
+     "answers": [
+      "est"
+     ],
+     "choices": [
+      "et"
+     ],
+     "explain": "On peut dire « était » : c'est le verbe être, est."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec et ou est.",
+     "text": "Prends ton cahier ___ ton crayon.",
+     "answers": [
+      "et"
+     ],
+     "choices": [
+      "est"
+     ],
+     "explain": "On peut dire « et puis » : c'est et."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec et ou est.",
+     "text": "Cette maison ___ grande ___ belle.",
+     "answers": [
+      "est",
+      "et"
+     ],
+     "choices": [],
+     "explain": "Cette maison était grande : est. Grande et puis belle : et."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec et ou est.",
+     "text": "Où ___ ton manteau ?",
+     "answers": [
+      "est"
+     ],
+     "choices": [
+      "et"
+     ],
+     "explain": "On peut dire « était » : c'est le verbe être, est."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec et ou est.",
+     "text": "Le chien aboie ___ court.",
+     "answers": [
+      "et"
+     ],
+     "choices": [
+      "est"
+     ],
+     "explain": "On peut dire « et puis » : c'est et."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Dans « Il est grand », on peut dire « Il était grand ».",
+     "answer": true,
+     "explain": "Vrai : est est le verbe être."
+    }
+   ],
+   "cards": [
+    {
+     "front": "est",
+     "back": "verbe être : on peut dire était"
+    },
+    {
+     "front": "et",
+     "back": "relie deux mots : on peut dire et puis"
+    }
+   ]
+  },
+  {
+   "id": "fr-ortho-son-sont",
+   "domain": "orthographe",
+   "title": "son ou sont ?",
+   "summary": "sont est le verbe être au pluriel. On peut le remplacer par « étaient » : Les enfants sont contents → Les enfants étaient contents.\n\nson veut dire « le sien », à lui ou à elle. On peut le remplacer par « mon » : Il range son cartable → Il range mon cartable.",
+   "exercises": [
+    {
+     "type": "fill",
+     "prompt": "Complète avec son ou sont.",
+     "text": "Les élèves ___ dans la cour.",
+     "answers": [
+      "sont"
+     ],
+     "choices": [
+      "son"
+     ],
+     "explain": "On peut dire « étaient » : c'est le verbe être, sont."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec son ou sont.",
+     "text": "Karim prend ___ goûter.",
+     "answers": [
+      "son"
+     ],
+     "choices": [
+      "sont"
+     ],
+     "explain": "On peut dire « mon » : c'est son, le sien."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec son ou sont.",
+     "text": "Mes parents ___ partis au marché.",
+     "answers": [
+      "sont"
+     ],
+     "choices": [
+      "son"
+     ],
+     "explain": "On peut dire « étaient » : c'est le verbe être, sont."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec son ou sont.",
+     "text": "Elle cherche ___ stylo bleu.",
+     "answers": [
+      "son"
+     ],
+     "choices": [
+      "sont"
+     ],
+     "explain": "On peut dire « mon » : c'est son, le sien."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec son ou sont.",
+     "text": "Les fleurs ___ jolies.",
+     "answers": [
+      "sont"
+     ],
+     "choices": [
+      "son"
+     ],
+     "explain": "On peut dire « étaient » : c'est le verbe être, sont."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec son ou sont.",
+     "text": "Le chat dort dans ___ panier.",
+     "answers": [
+      "son"
+     ],
+     "choices": [
+      "sont"
+     ],
+     "explain": "On peut dire « mon » : c'est son, le sien."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec son ou sont.",
+     "text": "Où ___ mes lunettes ?",
+     "answers": [
+      "sont"
+     ],
+     "choices": [
+      "son"
+     ],
+     "explain": "On peut dire « étaient » : c'est le verbe être, sont."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec son ou sont.",
+     "text": "Il a perdu ___ ballon.",
+     "answers": [
+      "son"
+     ],
+     "choices": [
+      "sont"
+     ],
+     "explain": "On peut dire « mon » : c'est son, le sien."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec son ou sont.",
+     "text": "Ces livres ___ à moi.",
+     "answers": [
+      "sont"
+     ],
+     "choices": [
+      "son"
+     ],
+     "explain": "On peut dire « étaient » : c'est le verbe être, sont."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Dans « Il lit son livre », on peut dire « Il lit mon livre ».",
+     "answer": true,
+     "explain": "Vrai : son veut dire le sien."
+    }
+   ],
+   "cards": [
+    {
+     "front": "sont",
+     "back": "verbe être : on peut dire étaient"
+    },
+    {
+     "front": "son",
+     "back": "le sien : on peut dire mon"
+    }
+   ]
+  },
+  {
+   "id": "fr-ortho-on-ont",
+   "domain": "orthographe",
+   "title": "on ou ont ?",
+   "summary": "ont est le verbe avoir au pluriel. On peut le remplacer par « avaient » : Ils ont faim → Ils avaient faim.\n\non est un pronom sujet, comme il. On peut le remplacer par « il » : On joue dehors → Il joue dehors.",
+   "exercises": [
+    {
+     "type": "fill",
+     "prompt": "Complète avec on ou ont.",
+     "text": "Mes amis ___ gagné le match.",
+     "answers": [
+      "ont"
+     ],
+     "choices": [
+      "on"
+     ],
+     "explain": "On peut dire « avaient » : c'est le verbe avoir, ont."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec on ou ont.",
+     "text": "___ part en vacances demain.",
+     "answers": [
+      "On"
+     ],
+     "choices": [
+      "Ont"
+     ],
+     "explain": "On peut dire « il » : c'est le pronom on."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec on ou ont.",
+     "text": "Les oiseaux ___ construit un nid.",
+     "answers": [
+      "ont"
+     ],
+     "choices": [
+      "on"
+     ],
+     "explain": "On peut dire « avaient » : c'est le verbe avoir, ont."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec on ou ont.",
+     "text": "Le soir, ___ regarde les étoiles.",
+     "answers": [
+      "on"
+     ],
+     "choices": [
+      "ont"
+     ],
+     "explain": "On peut dire « il » : c'est le pronom on."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec on ou ont.",
+     "text": "Ils ___ peur de l'orage.",
+     "answers": [
+      "ont"
+     ],
+     "choices": [
+      "on"
+     ],
+     "explain": "On peut dire « avaient » : c'est le verbe avoir, ont."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec on ou ont.",
+     "text": "___ entend la pluie sur le toit.",
+     "answers": [
+      "On"
+     ],
+     "choices": [
+      "Ont"
+     ],
+     "explain": "On peut dire « il » : c'est le pronom on."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec on ou ont.",
+     "text": "Les filles ___ dansé à la fête.",
+     "answers": [
+      "ont"
+     ],
+     "choices": [
+      "on"
+     ],
+     "explain": "On peut dire « avaient » : c'est le verbe avoir, ont."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec on ou ont.",
+     "text": "À l'école, ___ apprend à lire.",
+     "answers": [
+      "on"
+     ],
+     "choices": [
+      "ont"
+     ],
+     "explain": "On peut dire « il » : c'est le pronom on."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Dans « On mange à midi », on peut dire « Il mange à midi ».",
+     "answer": true,
+     "explain": "Vrai : on est un pronom sujet."
+    }
+   ],
+   "cards": [
+    {
+     "front": "ont",
+     "back": "verbe avoir : on peut dire avaient"
+    },
+    {
+     "front": "on",
+     "back": "pronom sujet : on peut dire il"
+    }
+   ]
+  },
+  {
+   "id": "fr-ortho-pluriel",
+   "domain": "orthographe",
+   "title": "Le pluriel des noms",
+   "summary": "En général, on ajoute un s au pluriel : un livre → des livres.\n\nLes noms en -s, -x, -z ne changent pas : un nez → des nez ; une voix → des voix.\n\nLes noms en -eau, -au, -eu prennent un x : un bateau → des bateaux ; un jeu → des jeux. Sauf : des pneus, des bleus.\n\nLes noms en -al font -aux : un cheval → des chevaux. Sauf : des bals, des festivals, des carnavals.\n\nSept noms en -ou prennent un x : bijou, caillou, chou, genou, hibou, joujou, pou. Les autres prennent un s : des clous, des trous.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Le pluriel de « un bateau » :",
+     "options": [
+      "des bateaux",
+      "des bateaus",
+      "des bateau"
+     ],
+     "answer": 0,
+     "explain": "Les noms en -eau prennent un x."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Le pluriel de « un cheval » :",
+     "options": [
+      "des chevaux",
+      "des chevals",
+      "des chevales"
+     ],
+     "answer": 0,
+     "explain": "Les noms en -al font -aux."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Le pluriel de « un genou » :",
+     "options": [
+      "des genoux",
+      "des genous",
+      "des genou"
+     ],
+     "answer": 0,
+     "explain": "Genou fait partie des 7 noms en -ou qui prennent un x."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Le pluriel de « un trou » :",
+     "options": [
+      "des trous",
+      "des troux",
+      "des trou"
+     ],
+     "answer": 0,
+     "explain": "Trou n'est pas dans la liste des 7 : il prend un s."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Le pluriel de « une souris » :",
+     "options": [
+      "des souris",
+      "des souriss",
+      "des sourix"
+     ],
+     "answer": 0,
+     "explain": "Les noms en -s ne changent pas."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Le pluriel de « un jeu » :",
+     "options": [
+      "des jeux",
+      "des jeus",
+      "des jeu"
+     ],
+     "answer": 0,
+     "explain": "Les noms en -eu prennent un x."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Le pluriel de « un festival » :",
+     "options": [
+      "des festivals",
+      "des festivaux",
+      "des festivales"
+     ],
+     "answer": 0,
+     "explain": "Festival est une exception : des festivals."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Le pluriel de « un journal » :",
+     "options": [
+      "des journaux",
+      "des journals",
+      "des journales"
+     ],
+     "answer": 0,
+     "explain": "Les noms en -al font -aux."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Le pluriel de « un hibou » :",
+     "options": [
+      "des hiboux",
+      "des hibous",
+      "des hibou"
+     ],
+     "answer": 0,
+     "explain": "Hibou fait partie des 7 noms en -ou qui prennent un x."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Le pluriel de « un pneu » :",
+     "options": [
+      "des pneus",
+      "des pneux",
+      "des pneu"
+     ],
+     "answer": 0,
+     "explain": "Pneu est une exception : des pneus."
+    },
+    {
+     "type": "match",
+     "prompt": "Relie chaque nom à son pluriel.",
+     "pairs": [
+      [
+       "un oiseau",
+       "des oiseaux"
+      ],
+      [
+       "un animal",
+       "des animaux"
+      ],
+      [
+       "un caillou",
+       "des cailloux"
+      ],
+      [
+       "un prix",
+       "des prix"
+      ]
+     ],
+     "explain": "oiseau → -x ; animal → -aux ; caillou est dans la liste des 7 ; prix ne change pas."
+    }
+   ],
+   "cards": [
+    {
+     "front": "-eau, -au, -eu au pluriel",
+     "back": "+x : bateaux, jeux (sauf pneus, bleus)"
+    },
+    {
+     "front": "-al au pluriel",
+     "back": "-aux : chevaux (sauf bals, festivals, carnavals)"
+    },
+    {
+     "front": "Les 7 noms en -ou avec x",
+     "back": "bijou, caillou, chou, genou, hibou, joujou, pou"
+    }
+   ]
+  },
+  {
+   "id": "fr-ortho-accord-gn",
+   "domain": "orthographe",
+   "title": "L'accord dans le groupe nominal",
+   "summary": "Dans un groupe nominal, le déterminant et l'adjectif s'accordent avec le nom : ils prennent son genre (masculin ou féminin) et son nombre (singulier ou pluriel).\n\nun petit chat → une petite chatte → des petits chats → des petites chattes.\n\nAu féminin, l'adjectif prend souvent un e : grand → grande. Au pluriel, il prend souvent un s : grand → grands.\nAttention : beau → belle, blanc → blanche, gentil → gentille, heureux → heureuse.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Choisis la bonne forme.",
+     "options": [
+      "des fleurs rouges",
+      "des fleurs rouge",
+      "des fleur rouges"
+     ],
+     "answer": 0,
+     "explain": "Fleurs est au pluriel : rouges prend un s."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Choisis la bonne forme.",
+     "options": [
+      "une grande maison",
+      "une grand maison",
+      "une grands maison"
+     ],
+     "answer": 0,
+     "explain": "Maison est féminin singulier : grande."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Choisis la bonne forme.",
+     "options": [
+      "de beaux arbres",
+      "de beau arbres",
+      "de belles arbres"
+     ],
+     "answer": 0,
+     "explain": "Arbres est masculin pluriel : beaux."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Choisis la bonne forme.",
+     "options": [
+      "une robe blanche",
+      "une robe blanc",
+      "une robe blanchee"
+     ],
+     "answer": 0,
+     "explain": "Blanc devient blanche au féminin."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Choisis la bonne forme.",
+     "options": [
+      "des élèves attentifs",
+      "des élèves attentif",
+      "des élèves attentives"
+     ],
+     "answer": 0,
+     "explain": "Les élèves (des garçons ou un groupe mélangé) : masculin pluriel, attentifs."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Choisis la bonne forme.",
+     "options": [
+      "une fille heureuse",
+      "une fille heureux",
+      "une fille heureuxe"
+     ],
+     "answer": 0,
+     "explain": "Heureux devient heureuse au féminin."
+    },
+    {
+     "type": "fill",
+     "prompt": "Accorde l'adjectif.",
+     "text": "Les nuits sont ___ en hiver.",
+     "answers": [
+      "froides"
+     ],
+     "choices": [
+      "froids",
+      "froide"
+     ],
+     "explain": "Les nuits : féminin pluriel → froides."
+    },
+    {
+     "type": "fill",
+     "prompt": "Accorde l'adjectif.",
+     "text": "J'ai vu deux chiens ___ dans le jardin.",
+     "answers": [
+      "noirs"
+     ],
+     "choices": [
+      "noir",
+      "noires"
+     ],
+     "explain": "Deux chiens : masculin pluriel → noirs."
+    },
+    {
+     "type": "fill",
+     "prompt": "Accorde l'adjectif.",
+     "text": "Ma tante est très ___ avec moi.",
+     "answers": [
+      "gentille"
+     ],
+     "choices": [
+      "gentil",
+      "gentile"
+     ],
+     "explain": "Gentil devient gentille au féminin."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Dans « des chemises vertes », l'adjectif est bien accordé.",
+     "answer": true,
+     "explain": "Vrai : chemises est féminin pluriel, vertes aussi."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Accord dans le groupe nominal",
+     "back": "déterminant et adjectif prennent le genre et le nombre du nom"
+    },
+    {
+     "front": "beau, blanc, gentil au féminin",
+     "back": "belle, blanche, gentille"
+    }
+   ]
+  },
+  {
    "id": "fr-accord",
    "domain": "orthographe",
    "title": "L'accord du verbe avec le sujet",
@@ -3468,6 +4271,387 @@
     {
      "front": "Cite trois verbes de conflit.",
      "back": "se disputer, accuser, menacer (aussi : trahir, mentir…)"
+    }
+   ]
+  },
+  {
+   "id": "fr-lex-synonymes",
+   "domain": "lexique",
+   "title": "Synonymes et contraires",
+   "summary": "Deux synonymes sont des mots de sens proche : content = joyeux ; maison = demeure.\n\nDeux contraires (antonymes) sont des mots de sens opposé : grand ≠ petit ; ouvrir ≠ fermer.\n\nOn peut former des contraires avec un préfixe : possible → impossible ; content → mécontent ; faire → défaire ; utile → inutile.",
+   "exercises": [
+    {
+     "type": "match",
+     "prompt": "Relie chaque mot à son synonyme.",
+     "pairs": [
+      [
+       "rapide",
+       "vite"
+      ],
+      [
+       "effrayé",
+       "apeuré"
+      ],
+      [
+       "commencer",
+       "débuter"
+      ],
+      [
+       "beau",
+       "joli"
+      ]
+     ],
+     "explain": "Ces mots ont un sens proche."
+    },
+    {
+     "type": "match",
+     "prompt": "Relie chaque mot à son contraire.",
+     "pairs": [
+      [
+       "chaud",
+       "froid"
+      ],
+      [
+       "monter",
+       "descendre"
+      ],
+      [
+       "toujours",
+       "jamais"
+      ],
+      [
+       "lourd",
+       "léger"
+      ]
+     ],
+     "explain": "Ces mots ont des sens opposés."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le synonyme de « bâtir » ?",
+     "options": [
+      "construire",
+      "détruire",
+      "dormir"
+     ],
+     "answer": 0,
+     "explain": "Bâtir et construire ont le même sens."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le contraire de « courageux » ?",
+     "options": [
+      "peureux",
+      "brave",
+      "fort"
+     ],
+     "answer": 0,
+     "explain": "Courageux ≠ peureux."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le contraire de « possible » ?",
+     "options": [
+      "impossible",
+      "dépossible",
+      "malpossible"
+     ],
+     "answer": 0,
+     "explain": "Devant p, in- devient im- : impossible."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le contraire de « content » ?",
+     "options": [
+      "mécontent",
+      "incontent",
+      "décontent"
+     ],
+     "answer": 0,
+     "explain": "On dit mécontent."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le contraire de « coller » ?",
+     "options": [
+      "décoller",
+      "incoller",
+      "mécoller"
+     ],
+     "answer": 0,
+     "explain": "Le préfixe dé- veut dire « le contraire de » : décoller."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Dans « Le repas était délicieux », par quel mot peut-on remplacer « délicieux » ?",
+     "options": [
+      "savoureux",
+      "amer",
+      "froid"
+     ],
+     "answer": 0,
+     "explain": "Savoureux est un synonyme de délicieux."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "« Gai » et « triste » sont des synonymes.",
+     "answer": false,
+     "explain": "Faux : ce sont des contraires."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "« Achever » et « terminer » sont des synonymes.",
+     "answer": true,
+     "explain": "Vrai : les deux veulent dire finir."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Synonymes",
+     "back": "sens proche : content = joyeux"
+    },
+    {
+     "front": "Contraires",
+     "back": "sens opposé : grand ≠ petit"
+    },
+    {
+     "front": "Préfixes de contraire",
+     "back": "in-, im-, dé-, mé- : impossible, défaire, mécontent"
+    }
+   ]
+  },
+  {
+   "id": "fr-lex-sens",
+   "domain": "lexique",
+   "title": "Sens propre et sens figuré",
+   "summary": "Un mot a un sens propre, son sens premier et concret : J'ai froid aux pieds.\n\nIl peut aussi avoir un sens figuré, une image : Ils sont au pied de la montagne (en bas de la montagne).\n\nAutres exemples : avoir un cœur de pierre (être dur, sans pitié) ; une pluie de cadeaux (beaucoup de cadeaux) ; dévorer un livre (le lire avec passion).",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Dans quelle phrase « pied » est-il au sens figuré ?",
+     "options": [
+      "Le village est au pied de la colline.",
+      "Je me suis fait mal au pied.",
+      "Le bébé marche pieds nus."
+     ],
+     "answer": 0,
+     "explain": "Le pied de la colline, c'est le bas de la colline : c'est une image."
+    },
+    {
+     "type": "qcm",
+     "prompt": "« Il a un cœur d'or » veut dire :",
+     "options": [
+      "il est très généreux",
+      "il est riche",
+      "il a mal au cœur"
+     ],
+     "answer": 0,
+     "explain": "C'est un sens figuré : il est bon et généreux."
+    },
+    {
+     "type": "qcm",
+     "prompt": "« Dévorer un livre » veut dire :",
+     "options": [
+      "le lire avec passion",
+      "le manger",
+      "le déchirer"
+     ],
+     "answer": 0,
+     "explain": "Dévorer est ici au sens figuré."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Dans quelle phrase « tête » est-il au sens propre ?",
+     "options": [
+      "Il porte un chapeau sur la tête.",
+      "Elle est à la tête de la classe.",
+      "Il en a par-dessus la tête."
+     ],
+     "answer": 0,
+     "explain": "Sur la tête : la vraie partie du corps."
+    },
+    {
+     "type": "qcm",
+     "prompt": "« Une pluie d'étoiles » veut dire :",
+     "options": [
+      "beaucoup d'étoiles",
+      "de l'eau qui tombe",
+      "un orage"
+     ],
+     "answer": 0,
+     "explain": "C'est une image : une très grande quantité."
+    },
+    {
+     "type": "qcm",
+     "prompt": "« Avoir la tête dans les nuages » veut dire :",
+     "options": [
+      "être distrait, rêver",
+      "voler en avion",
+      "avoir de la fièvre"
+     ],
+     "answer": 0,
+     "explain": "C'est une expression au sens figuré."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Dans « Le lion rugit », le verbe rugir est au sens propre.",
+     "answer": true,
+     "explain": "Vrai : c'est le vrai cri du lion."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Dans « Mon père rugit de colère », rugir est au sens propre.",
+     "answer": false,
+     "explain": "Faux : un homme ne rugit pas vraiment, c'est une image."
+    },
+    {
+     "type": "match",
+     "prompt": "Relie chaque expression à son sens.",
+     "pairs": [
+      [
+       "avoir un cœur de pierre",
+       "être sans pitié"
+      ],
+      [
+       "avoir les yeux plus gros que le ventre",
+       "se servir trop"
+      ],
+      [
+       "être muet comme une carpe",
+       "ne rien dire"
+      ]
+     ],
+     "explain": "Ces expressions sont au sens figuré."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Sens propre",
+     "back": "le sens premier, concret"
+    },
+    {
+     "front": "Sens figuré",
+     "back": "une image : le pied de la montagne"
+    }
+   ]
+  },
+  {
+   "id": "fr-lex-dico",
+   "domain": "lexique",
+   "title": "Le dictionnaire et l'ordre alphabétique",
+   "summary": "Dans le dictionnaire, les mots sont rangés dans l'ordre alphabétique : a, b, c, d…\n\nQuand deux mots commencent par la même lettre, on regarde la deuxième lettre, puis la troisième : bateau, biche, bonbon ; carte, chat, citron.\n\nLes mots repères, en haut de chaque page, donnent le premier et le dernier mot de la page.\n\nUn article de dictionnaire donne : la nature du mot (nom, verbe, adjectif), son genre, ses différents sens et des exemples.",
+   "exercises": [
+    {
+     "type": "order",
+     "prompt": "Range ces mots dans l'ordre alphabétique.",
+     "items": [
+      "arbre",
+      "cheval",
+      "fleur",
+      "maison",
+      "soleil"
+     ],
+     "explain": "On regarde la première lettre : a, c, f, m, s."
+    },
+    {
+     "type": "order",
+     "prompt": "Range ces mots dans l'ordre alphabétique.",
+     "items": [
+      "balle",
+      "banane",
+      "bateau",
+      "biche",
+      "bol"
+     ],
+     "explain": "Même première lettre : on regarde la deuxième, puis la troisième."
+    },
+    {
+     "type": "order",
+     "prompt": "Range ces mots dans l'ordre alphabétique.",
+     "items": [
+      "car",
+      "carte",
+      "cartable",
+      "ciel",
+      "citron"
+     ],
+     "explain": "car vient avant carte ; carta- vient avant carte."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel mot vient en premier dans le dictionnaire ?",
+     "options": [
+      "école",
+      "étoile",
+      "éléphant"
+     ],
+     "answer": 0,
+     "explain": "é-c vient avant é-l et é-t."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Sur une page avec les mots repères « lait » et « lampe », on peut trouver :",
+     "options": [
+      "lame",
+      "lune",
+      "loup"
+     ],
+     "answer": 0,
+     "explain": "lame est entre lait et lampe (lai < lam < lamp)."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Dans un dictionnaire, « n.m. » veut dire :",
+     "options": [
+      "nom masculin",
+      "nom mixte",
+      "nouveau mot"
+     ],
+     "answer": 0,
+     "explain": "n.m. = nom masculin ; n.f. = nom féminin."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Dans un dictionnaire, « v. » veut dire :",
+     "options": [
+      "verbe",
+      "voyelle",
+      "vrai"
+     ],
+     "answer": 0,
+     "explain": "v. = verbe."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Dans le dictionnaire, « zèbre » vient avant « abeille ».",
+     "answer": false,
+     "explain": "Faux : a vient avant z."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Les verbes sont écrits à l'infinitif dans le dictionnaire.",
+     "answer": true,
+     "explain": "Vrai : on cherche « courir », pas « il court »."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Même première lettre ?",
+     "back": "on regarde la 2e lettre, puis la 3e"
+    },
+    {
+     "front": "Les mots repères",
+     "back": "premier et dernier mot de la page"
+    },
+    {
+     "front": "n.m. / n.f. / v. / adj.",
+     "back": "nom masculin, nom féminin, verbe, adjectif"
     }
    ]
   }

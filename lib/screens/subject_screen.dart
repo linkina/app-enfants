@@ -6,6 +6,7 @@ import '../widgets/common.dart';
 import '../widgets/grade.dart';
 import '../widgets/scenery.dart';
 import '../widgets/mascot.dart';
+import 'dictation_screens.dart';
 import 'exercise_screen.dart';
 import 'review_screen.dart';
 
@@ -117,6 +118,23 @@ class _SubjectScreenState extends State<SubjectScreen> {
                             onTap: () => setState(() => reviewMode = true),
                           ),
                         ),
+                        if (dictationLangOf(widget.subject) != null) ...[
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: _ModeButton(
+                              label: context.tr('dictation'),
+                              selected: false,
+                              onTap: () => Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => DictationListScreen(
+                                    subject: widget.subject,
+                                    lang: dictationLangOf(widget.subject)!,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),

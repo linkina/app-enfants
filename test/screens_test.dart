@@ -4,6 +4,8 @@ import 'package:fanous/data/content_repository.dart';
 import 'package:fanous/main.dart';
 import 'package:fanous/models/app_state.dart';
 import 'package:fanous/models/content.dart';
+import 'package:fanous/models/dictation.dart';
+import 'package:fanous/screens/dictation_screens.dart';
 import 'package:fanous/screens/exercise_screen.dart';
 import 'package:fanous/screens/library_screen.dart';
 import 'package:fanous/widgets/sheet_view.dart';
@@ -226,6 +228,85 @@ void main() {
     await tester.tap(find.byIcon(Icons.menu_book_rounded));
     await shot(tester, '23_relire_texte');
     expect(find.textContaining('cigogne', findRichText: true), findsWidgets);
+  });
+
+  test('dictée : découpage et correction', () {
+    final g = splitGroups(
+      'Samedi matin, nous sommes allés au marché avec maman.',
+      'fr',
+    );
+    expect(g.first, 'Samedi matin,');
+    expect(g.every((x) => x.split(' ').length <= 4), isTrue);
+    final m = compareDictation(
+      'Elle est allée au parc.',
+      'Elle est allé parc',
+      'fr',
+    );
+    expect(m.where((x) => x.mark == WordMark.wrong).length, 1);
+    expect(m.where((x) => x.mark == WordMark.missing).length, 1);
+    // En arabe, l'enfant écrit sans les voyelles courtes.
+    final a = compareDictation('ذَهَبَ التِّلْمِيذُ.', 'ذهب التلميذ', 'ar');
+    expect(a.every((x) => x.mark == WordMark.ok), isTrue);
+    expect(splitSentences('Un. Deux ! Trois ?').length, 3);
+  });
+
+  testWidgets('dictées : liste et préparation', (tester) async {
+    phone(tester);
+    final s = await makeState(lang: 'fr');
+    final ref = repo
+        .level('cm2')
+        .subjects
+        .firstWhere((x) => x.id == 'cm2-francais');
+    await tester.pumpWidget(
+      wrap(s, DictationListScreen(subject: ref, lang: 'fr')),
+    );
+    await tester.runAsync(
+      () => Future.delayed(const Duration(milliseconds: 200)),
+    );
+    await shot(tester, '24_dictees');
+    expect(find.text('Le marché du samedi'), findsOneWidget);
+    final all = await DictationStore.all('fr');
+    await tester.pumpWidget(
+      wrap(s, DictationIntroScreen(subject: ref, dictation: all.first)),
+    );
+    await tester.runAsync(
+      () => Future.delayed(const Duration(milliseconds: 200)),
+    );
+    await shot(tester, '25_dictee_debut');
+  });
+
+  testWidgets('dictée : correction en couleur', (tester) async {
+    phone(tester);
+    final s = await makeState(lang: 'fr');
+    final ref = repo
+        .level('cm2')
+        .subjects
+        .firstWhere((x) => x.id == 'cm2-francais');
+    final d = (await DictationStore.all('fr')).first;
+    final typed = d.text
+        .replaceFirst('sommes allés', 'sommes allé')
+        .replaceFirst('a acheté', 'a acheter');
+    await tester.pumpWidget(
+      wrap(s, DictationResultScreen(subject: ref, dictation: d, typed: typed)),
+    );
+    await shot(tester, '26_dictee_correction');
+    expect(find.text('2 mot(s) à revoir'), findsOneWidget);
+  });
+
+  testWidgets('dictées en arabe', (tester) async {
+    phone(tester);
+    final s = await makeState();
+    final ref = repo
+        .level('cm2')
+        .subjects
+        .firstWhere((x) => x.id == 'cm2-arabe');
+    await tester.pumpWidget(
+      wrap(s, DictationListScreen(subject: ref, lang: 'ar')),
+    );
+    await tester.runAsync(
+      () => Future.delayed(const Duration(milliseconds: 200)),
+    );
+    await shot(tester, '27_dictees_ar');
   });
 
   testWidgets('page d\'accueil en français', (tester) async {
