@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'data/content_repository.dart';
 import 'models/app_state.dart';
 import 'screens/home_shell.dart';
+import 'widgets/splash.dart';
 import 'screens/onboarding.dart';
 import 'services/notifications.dart';
 import 'services/reminders.dart';
@@ -41,7 +42,7 @@ class FanousApp extends StatelessWidget {
           theme: buildTheme(),
           builder: (context, child) => Directionality(
             textDirection: state.isRtl ? TextDirection.rtl : TextDirection.ltr,
-            child: child!,
+            child: SplashGate(child: child!),
           ),
           home: state.onboarded
               ? HomeShell(key: ValueKey('home-${state.activeId}'))
