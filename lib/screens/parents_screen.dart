@@ -6,6 +6,7 @@ import '../i18n.dart';
 import '../models/app_state.dart';
 import '../models/content.dart';
 import '../services/notifications.dart';
+import '../services/reminders.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/grade.dart';
@@ -342,29 +343,69 @@ class _ParentsScreenState extends State<ParentsScreen> {
               value: app.remindersOn,
               onChanged: (on) async {
                 final messenger = ScaffoldMessenger.of(context);
-                if (!Notifications.available) {
+                if (!Reminders.available && !Notifications.available) {
                   messenger.showSnackBar(
                     SnackBar(content: Text(context.tr('remindersOff'))),
                   );
                   return;
                 }
                 if (on) {
-                  final ok = await Notifications.enable(
-                    level: app.level,
-                    lang: app.uiLang,
-                  );
+                  final ok = await _scheduleReminder(context);
                   if (!ok && context.mounted) {
                     messenger.showSnackBar(
                       SnackBar(content: Text(context.tr('remindersDenied'))),
                     );
                     return;
                   }
+                  // Messages envoyés depuis la console Firebase, si elle est prête.
+                  await Notifications.enable(
+                    level: app.level,
+                    lang: app.uiLang,
+                  );
                 } else {
+                  await Reminders.cancel();
                   await Notifications.disable();
                 }
                 app.update(() => app.remindersOn = on);
               },
             ),
+            if (app.remindersOn) ...[
+              const Divider(height: 1),
+              ListTile(
+                leading: const Icon(
+                  Icons.schedule_rounded,
+                  color: AppColors.primary,
+                ),
+                title: Text(
+                  context.tr('reminderTime'),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                trailing: Text(
+                  '${app.reminderHour.toString().padLeft(2, '0')}:${app.reminderMinute.toString().padLeft(2, '0')}',
+                  style: const TextStyle(
+                    fontFamily: kNumberFont,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                  ),
+                ),
+                onTap: () async {
+                  final t = await showTimePicker(
+                    context: context,
+                    initialTime: TimeOfDay(
+                      hour: app.reminderHour,
+                      minute: app.reminderMinute,
+                    ),
+                  );
+                  if (t == null || !context.mounted) return;
+                  app.update(() {
+                    app.reminderHour = t.hour;
+                    app.reminderMinute = t.minute;
+                  });
+                  await _scheduleReminder(context);
+                },
+              ),
+            ],
             const Divider(height: 1),
             ListTile(
               leading: const Icon(
@@ -442,6 +483,16 @@ class _ParentsScreenState extends State<ParentsScreen> {
           ],
         ),
       ],
+    );
+  }
+
+  Future<bool> _scheduleReminder(BuildContext context) {
+    final app = context.app;
+    return Reminders.schedule(
+      hour: app.reminderHour,
+      minute: app.reminderMinute,
+      title: context.tr('reminderTitle'),
+      body: context.tr('reminderBody'),
     );
   }
 

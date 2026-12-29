@@ -548,6 +548,21 @@ class Tr {
       'fr': 'Une notification douce pour penser à apprendre.',
       'en': 'A gentle notification to remember to learn.',
     },
+    'reminderTime': {
+      'ar': 'وقت التذكير',
+      'fr': 'Heure du rappel',
+      'en': 'Reminder time',
+    },
+    'reminderTitle': {
+      'ar': 'حان وقت فانوسي!',
+      'fr': 'C\'est l\'heure de Fanoosi !',
+      'en': 'Time for Fanoosi!',
+    },
+    'reminderBody': {
+      'ar': 'ليث ينتظرك لنُضيء الفانوس معًا.',
+      'fr': 'Layth t\'attend pour allumer ta lanterne.',
+      'en': 'Layth is waiting to light your lantern.',
+    },
     'remindersOff': {
       'ar': 'الإشعارات غير متوفّرة بعد في هذه النسخة.',
       'fr': 'Les notifications ne sont pas encore disponibles dans cette version.',

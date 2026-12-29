@@ -107,6 +107,8 @@ class AppState extends ChangeNotifier {
 
   /// Rappels : réglage de l'appareil, commun à tous les enfants.
   bool remindersOn = false;
+  int reminderHour = 17;
+  int reminderMinute = 30;
 
   bool onboarded = false;
   bool tourDone = false;
@@ -216,6 +218,8 @@ class AppState extends ChangeNotifier {
             .toList();
         activeId = j['active'] ?? (profiles.isEmpty ? 'p1' : profiles[0].id);
         remindersOn = j['remindersOn'] ?? false;
+        reminderHour = j['reminderHour'] ?? 17;
+        reminderMinute = j['reminderMinute'] ?? 30;
       } catch (_) {}
       _applyJson(_readChild(activeId));
       return;
@@ -333,6 +337,8 @@ class AppState extends ChangeNotifier {
       jsonEncode({
         'active': active,
         'remindersOn': remindersOn,
+        'reminderHour': reminderHour,
+        'reminderMinute': reminderMinute,
         'list': profiles.map((p) => p.toJson()).toList(),
       }),
     );

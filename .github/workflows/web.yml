@@ -1,0 +1,45 @@
+# Met en ligne la webapp de Fanoosi sur Firebase Hosting à chaque mise à jour
+# de main. Ne fait rien tant que le dépôt n'a pas :
+#   - la variable FIREBASE_PROJECT_ID (Settings → Secrets and variables →
+#     Actions → onglet Variables) : l'identifiant du projet Firebase ;
+#   - le secret FIREBASE_SERVICE_ACCOUNT (même page, onglet Secrets) : la clé
+#     JSON d'un compte de service du projet (voir docs/WEBAPP.md).
+name: Webapp
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+      HAS_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+    steps:
+      - name: Vérifier la configuration
+        id: check
+        run: |
+          if [ -n "$PROJECT_ID" ] && [ "$HAS_KEY" = "true" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Firebase pas encore configuré : rien à mettre en ligne."
+          fi
+      - if: steps.check.outputs.ok == 'true'
+        uses: actions/checkout@v4
+      - if: steps.check.outputs.ok == 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - if: steps.check.outputs.ok == 'true'
+        run: flutter build web --release --no-web-resources-cdn
+      - if: steps.check.outputs.ok == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
+          channelId: live
