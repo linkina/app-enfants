@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 import 'package:material_ui/material_ui.dart';
 
 import 'mascot.dart';
@@ -20,7 +22,8 @@ class _SplashGateState extends State<SplashGate>
     vsync: this,
     duration: const Duration(milliseconds: 6200),
   );
-  bool done = !Motion.enabled;
+  // Sur le web, la même animation est jouée par la page pendant le chargement.
+  bool done = !Motion.enabled || kIsWeb;
 
   @override
   void initState() {
