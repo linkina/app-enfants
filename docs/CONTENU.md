@@ -1,4 +1,4 @@
-# Ajouter des leçons dans Fanous
+# Ajouter des leçons dans Fanoosi
 
 Tout le contenu est dans `assets/content/`, en fichiers JSON. On n'a pas besoin de toucher au code pour ajouter une leçon.
 

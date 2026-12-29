@@ -195,8 +195,15 @@ class ProfileScreen extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 14),
+        Center(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(18),
+            child: Image.asset('assets/images/logo.webp', width: 72),
+          ),
+        ),
+        const SizedBox(height: 4),
         const Text(
-          'Fanous 0.1',
+          'Fanoosi 0.1',
           textAlign: TextAlign.center,
           style: TextStyle(color: AppColors.muted),
         ),

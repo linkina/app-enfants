@@ -1,11 +1,11 @@
 # Notifications avec Firebase
 
-Le code est prêt (`lib/services/notifications.dart`). Il reste à créer le projet Firebase de Fanous et à ajouter deux fichiers. Tant qu'ils manquent, l'app marche normalement, sans notifications.
+Le code est prêt (`lib/services/notifications.dart`). Il reste à créer le projet Firebase de Fanoosi et à ajouter deux fichiers. Tant qu'ils manquent, l'app marche normalement, sans notifications.
 
-Fanous a son propre projet Firebase : on ne touche pas aux projets des autres apps.
+Fanoosi a son propre projet Firebase : on ne touche pas aux projets des autres apps.
 
 ## 1. Créer le projet
-Console Firebase → « Ajouter un projet » → nom : Fanous. Google Analytics : facultatif.
+Console Firebase → « Ajouter un projet » → nom : Fanoosi. Google Analytics : facultatif.
 
 ## 2. Ajouter l'app Android
 Icône Android → nom du package : `com.preprodlab.fanous` → télécharger `google-services.json` → le mettre dans `android/app/`.

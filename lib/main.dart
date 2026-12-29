@@ -30,7 +30,7 @@ class FanousApp extends StatelessWidget {
       child: ListenableBuilder(
         listenable: state,
         builder: (context, _) => MaterialApp(
-          title: 'Fanous',
+          title: 'Fanoosi',
           debugShowCheckedModeBanner: false,
           theme: buildTheme(),
           builder: (context, child) => Directionality(

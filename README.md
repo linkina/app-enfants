@@ -1,4 +1,4 @@
-# Fanous
+# Fanoosi (فانوسي)
 
 Application Android et iOS (Flutter) d'apprentissage pour les enfants du CP au CM2. Première version : CP (structure prête, leçons à venir) et CM2 (leçons du contrôle continu n°2).
 

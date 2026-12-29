@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Couleurs de Fanous : sarcelle (lanterne la nuit), safran (lumière), crème.
+/// Couleurs de Fanoosi : sarcelle (lanterne la nuit), safran (lumière), crème.
 class AppColors {
   static const primary = Color(0xFF0F6E74);
   static const primaryDark = Color(0xFF0B5357);
