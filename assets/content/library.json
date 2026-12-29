@@ -1,4 +1,26 @@
 {
-  "_aide": "Documents à imprimer (PDF), téléchargés à la demande. subject = id de la matière dans index.json ; kind = lessons, exercises, exam ou corrections ; url = adresse publique du PDF ; size = taille affichée.",
-  "docs": []
+  "_aide": "Documents à imprimer (PDF), téléchargés à la demande. subject = id de la matière dans index.json ; kind = lessons, exercises, exam ou corrections ; url = adresse publique du PDF ; size = taille affichée. sheets = résumés de cours lus dans l'app : subject, title, file (dans assets/content/sheets/, format décrit dans lib/widgets/sheet_view.dart).",
+  "docs": [],
+  "sheets": [
+    {
+      "subject": "cm2-arabe",
+      "title": "تذكير بالدروس والقواعد",
+      "file": "sheets/cm2-arabe.txt"
+    },
+    {
+      "subject": "cm2-francais",
+      "title": "Rappels de cours et règles",
+      "file": "sheets/cm2-francais.txt"
+    },
+    {
+      "subject": "cm2-islam",
+      "title": "ملخصات دروس التربية الإسلامية",
+      "file": "sheets/cm2-islam.txt"
+    },
+    {
+      "subject": "cm2-social",
+      "title": "ملخصات دروس الاجتماعيات",
+      "file": "sheets/cm2-social.txt"
+    }
+  ]
 }

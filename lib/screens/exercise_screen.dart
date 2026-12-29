@@ -210,6 +210,61 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
     );
   }
 
+  /// Compréhension de l'écrit : le texte reste consultable pendant les questions.
+  void showText() {
+    final lesson = widget.lesson;
+    final textDir = widget.subject.isRtl
+        ? TextDirection.rtl
+        : TextDirection.ltr;
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: const Color(0xFFFFFCF6),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (ctx) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.8,
+        maxChildSize: 0.95,
+        builder: (ctx, scroll) => ListView(
+          controller: scroll,
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    lesson.title,
+                    textDirection: textDir,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  onPressed: () =>
+                      Speaker.say(lesson.summary, widget.subject.lang),
+                  icon: const Icon(
+                    Icons.volume_up_rounded,
+                    color: AppColors.primary,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              lesson.summary,
+              textDirection: textDir,
+              style: const TextStyle(fontSize: 17, height: 1.55),
+            ),
+          ],
+        ),
+      ),
+    ).whenComplete(Speaker.stop);
+  }
+
   @override
   Widget build(BuildContext context) {
     return PopScope(
@@ -240,6 +295,15 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
                           height: 14,
                         ),
                       ),
+                      if (widget.lesson.domain == 'comprehension')
+                        IconButton(
+                          tooltip: context.tr('rereadText'),
+                          onPressed: showText,
+                          icon: const Icon(
+                            Icons.menu_book_rounded,
+                            color: AppColors.primary,
+                          ),
+                        ),
                       const SizedBox(width: 10),
                       Text(
                         '${index + 1}/${series.length}',

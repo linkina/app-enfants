@@ -31,6 +31,7 @@ flutter:
     - assets/content/
     - assets/content/cp/
     - assets/content/cm2/
+    - assets/content/sheets/
     - assets/images/
   fonts:
     - family: Baloo

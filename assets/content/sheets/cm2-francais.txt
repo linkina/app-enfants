@@ -1,0 +1,99 @@
+# Grammaire
+## Le sujet
+Le sujet indique qui fait l'action. On le trouve avec la question « **Qui est-ce qui** … ? » (personne) ou « **Qu'est-ce qui** … ? » (chose) posée avant le verbe.
+- un **nom propre** : Saïd
+- un **groupe nominal** : les chameaux de la caravane
+- un **pronom** : ils, chacun
+- un **verbe à l'infinitif** : Mentir est un défaut.
+> Le sujet peut être placé **après le verbe** : Dans l'oasis poussent des palmiers.
+
+## Les pronoms personnels et indéfinis
+**Pronoms personnels** : ils remplacent une personne ou une chose.
+- Sujets : je, tu, il, elle, nous, vous, ils, elles.
+- Compléments : me, te, le, la, l', les, lui, leur, eux. Je donne de l'eau aux chameaux → je **leur** donne de l'eau.
+**Pronoms indéfinis** : ils désignent des personnes ou des choses de façon vague : quelqu'un, personne, quelque chose, rien, chacun, tout, tous, aucun, plusieurs, certains.
+> Contraires : quelqu'un ≠ personne ; quelque chose ≠ rien ; tout ≠ rien. Avec personne, rien et aucun, on met « ne » : Personne **n'**est venu.
+
+## L'accord du verbe avec le sujet
+> Le verbe s'accorde avec le **nom principal** du sujet, pas avec le mot qui est juste devant : Le chant des oiseaux réveill**e** le village (le chant → réveille).
+- Deux sujets au singulier donnent un verbe au pluriel : Le sage et son fils march**ent**.
+- Toi et moi = nous ; toi et lui = vous.
+- Attention au sujet placé après le verbe : Près du puits jou**ent** les enfants.
+- Chacun, tout le monde, personne : verbe au singulier.
+
+# Conjugaison
+## Le passé composé
+> Passé composé = **auxiliaire avoir ou être au présent** + **participe passé**. Il dit une action passée et terminée : Hier, j'ai joué au football.
+| Avec avoir : manger | Avec être : partir |
+| j'ai mangé | je suis parti(e) |
+| tu as mangé | tu es parti(e) |
+| il / elle a mangé | il est parti / elle est partie |
+| nous avons mangé | nous sommes parti(e)s |
+| vous avez mangé | vous êtes parti(e)(s) |
+| ils / elles ont mangé | ils sont partis / elles sont parties |
+
+## Avoir ou être ?
+La plupart des verbes prennent **avoir** : j'ai mangé, j'ai couru, j'ai sauté, j'ai dormi.
+Prennent **être** les verbes qui disent qu'on va d'un endroit à un autre ou qu'on change d'état, appris par paires :
+> aller / venir – arriver / partir – entrer / sortir – monter / descendre – naître / mourir – tomber – rester – devenir – revenir – rentrer – retourner
+**Attention :** courir, sauter, nager, marcher, grimper bougent aussi, mais prennent **avoir** : il a couru, il a grimpé.
+
+## Le participe passé
+| Verbes | Fin | Exemples |
+| 1er groupe (-er) et aller | -é | chanté, mangé, acheté, payé, appelé, jeté, nettoyé, allé |
+| 2e groupe (finir) | -i | fini, choisi, grandi, rougi |
+| 3e groupe | -i | parti, sorti, dormi, ri, suivi |
+| 3e groupe | -u | venu, vu, lu, bu, couru, voulu, pu, su, dû, cru, reçu, attendu, répondu, descendu |
+| 3e groupe | -is | pris, mis, appris, assis |
+| 3e groupe | -it | dit, écrit, fait, conduit |
+| 3e groupe | -ert | ouvert, offert, couvert |
+| 3e groupe | -int | peint, éteint |
+| Par cœur |  | être → été ; avoir → eu ; naître → né ; mourir → mort |
+> **Astuce de la lettre muette :** on met le participe au féminin pour entendre la dernière lettre. Une photo prise → **pris** ; une phrase dite → **dit** ; une porte ouverte → **ouvert**.
+
+## L'accord du participe passé
+> **Avec être**, le participe s'accorde avec le sujet, comme un adjectif : Il est parti. Elle est parti**e**. Ils sont parti**s**. Elles sont parti**es**. Un garçon et une fille ensemble → masculin pluriel : Mon oncle et ma tante sont venu**s**.
+> **Avec avoir**, le participe ne s'accorde pas avec le sujet : Il a dansé. Elle a dansé. Elles ont dansé.
+
+## La méthode en 4 étapes
+=> 1. Je trouve le **sujet** → 2. Je choisis l'**auxiliaire** → 3. Je conjugue l'auxiliaire **au présent** → 4. J'écris le **participe passé** (et j'accorde avec être)
+
+## Les pièges à éviter
+- **-é ou -er ?** Après avoir ou être : -é (il a mangé). Après un autre verbe : -er (il va manger). Astuce : remplace par « vendre ». Il a vend**u** → -é ; il va vend**re** → -er.
+- **Pas de « prit », « mit », « dis » au passé composé :** j'ai pris, j'ai mis, j'ai dit.
+- **Ne pas inventer :** ouvrir → ouvert (pas « ouvri ») ; venir → venu (pas « veni ») ; prendre → pris (pas « prendu »).
+- **Avec « elle » ou « elles » et être, penser à l'accord :** elle est allé**e**, elles sont arrivé**es**.
+
+## Le présent : les verbes qui piègent
+| Verbes | Règle | Exemples |
+| payer, nettoyer, essuyer, envoyer, employer | y devient i devant e, es, e, ent | je nettoie, ils envoient, nous nettoyons ; je paie ou je paye |
+| appeler, jeter, épeler | on double le l ou le t devant e, es, e, ent | j'appelle, ils jettent, nous appelons |
+| acheter, lever, peser | e devient è devant e, es, e, ent | j'achète, il lève, nous achetons |
+| finir, rougir, choisir | -is, -is, -it, -issons, -issez, -issent | il rougit, nous choisissons |
+| faire, dire | « vous » finit par -tes | vous faites, vous dites |
+
+# Orthographe
+## ses / ces et mais / mes
+- **ses** = les siens, à lui ou à elle ; au singulier : son, sa (ses champs → son champ).
+- **ces** = ceux-là, qu'on montre ; au singulier : ce, cet, cette (ces nuages → ce nuage).
+- **mes** = les miens ; au singulier : mon, ma (mes livres → mon livre).
+- **mais** marque une opposition ; on peut le remplacer par « pourtant » (Il fait froid, mais le soleil brille).
+
+# Lexique
+## Les familles de mots
+Une famille de mots réunit des mots formés à partir du même **radical** et qui ont un sens proche : terre, terrain, enterrer, terrestre.
+> On les forme en ajoutant un **préfixe** devant (en-terrer) ou un **suffixe** derrière (jardin-ier). Attention aux faux amis qui se ressemblent sans avoir le même sens : terrible, champ, mère.
+
+## Les verbes de relation entre personnages
+Ils montrent comment les personnages se comportent les uns avec les autres.
+- **Amitié** : aider, conseiller, consoler, encourager, protéger, remercier, pardonner, rassurer, se réconcilier, respecter, obéir.
+- **Conflit** : se disputer, accuser, menacer, trahir, mentir, se moquer, désobéir, jalouser, tromper.
+
+# Compréhension de l'écrit
+## Bien lire un texte
+=> 1. Je lis le titre et je regarde la forme du texte → 2. Je lis tout le texte une première fois → 3. Je lis chaque question → 4. Je retrouve la réponse dans le texte
+- **Récit** : une histoire avec des personnages, un lieu, un moment et des événements.
+- **Texte documentaire** : il donne des informations vraies, souvent avec des chiffres.
+- **Lettre** : lieu et date, formule d'appel, message, formule finale, signature.
+- **Texte qui explique** : le matériel, puis des étapes dans l'ordre.
+> Quand je ne connais pas un mot, je relis la phrase : les mots autour m'aident à deviner son sens.

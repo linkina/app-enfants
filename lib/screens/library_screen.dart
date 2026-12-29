@@ -8,6 +8,7 @@ import '../models/content.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/scenery.dart';
+import '../widgets/sheet_view.dart';
 
 /// Un document à imprimer (PDF), téléchargé à la demande depuis son adresse.
 class LibraryDoc {
@@ -27,14 +28,33 @@ class LibraryDoc {
   );
 }
 
-Future<List<LibraryDoc>> loadLibraryDocs() async {
+/// Un résumé de cours, lu directement dans l'app.
+class LibrarySheet {
+  final String subject;
+  final String title;
+  final String file;
+  LibrarySheet(this.subject, this.title, this.file);
+}
+
+class LibraryData {
+  final List<LibraryDoc> docs;
+  final List<LibrarySheet> sheets;
+  LibraryData(this.docs, this.sheets);
+}
+
+Future<LibraryData> loadLibrary() async {
   try {
-    final raw = await rootBundle.loadString('assets/content/library.json');
-    return ((jsonDecode(raw)['docs'] ?? []) as List)
-        .map((d) => LibraryDoc.fromJson(d))
-        .toList();
+    final raw = jsonDecode(
+      await rootBundle.loadString('assets/content/library.json'),
+    );
+    return LibraryData(
+      ((raw['docs'] ?? []) as List).map((d) => LibraryDoc.fromJson(d)).toList(),
+      ((raw['sheets'] ?? []) as List)
+          .map((d) => LibrarySheet(d['subject'], d['title'], d['file']))
+          .toList(),
+    );
   } catch (_) {
-    return [];
+    return LibraryData([], []);
   }
 }
 
@@ -47,17 +67,18 @@ class LibraryScreen extends StatefulWidget {
 }
 
 class _LibraryScreenState extends State<LibraryScreen> {
-  late Future<List<LibraryDoc>> docs = loadLibraryDocs();
+  late Future<LibraryData> data = loadLibrary();
 
   @override
   Widget build(BuildContext context) {
     final app = context.app;
     final lang = app.uiLang;
     final level = context.repo.level(app.level);
-    return FutureBuilder<List<LibraryDoc>>(
-      future: docs,
+    return FutureBuilder<LibraryData>(
+      future: data,
       builder: (context, snap) {
-        final all = snap.data ?? [];
+        final all = snap.data?.docs ?? [];
+        final sheets = snap.data?.sheets ?? [];
         return ListView(
           padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
           children: [
@@ -74,6 +95,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
               _SubjectBlock(
                 subject: s,
                 docs: all.where((d) => d.subject == s.id).toList(),
+                sheets: sheets.where((d) => d.subject == s.id).toList(),
                 lang: lang,
               ),
               const SizedBox(height: 12),
@@ -88,10 +110,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
 class _SubjectBlock extends StatelessWidget {
   final SubjectRef subject;
   final List<LibraryDoc> docs;
+  final List<LibrarySheet> sheets;
   final String lang;
   const _SubjectBlock({
     required this.subject,
     required this.docs,
+    required this.sheets,
     required this.lang,
   });
 
@@ -133,6 +157,26 @@ class _SubjectBlock extends StatelessWidget {
               ),
             ),
           ),
+          for (final sh in sheets) ...[
+            const Divider(height: 1),
+            ListTile(
+              leading: Icon(Icons.summarize_rounded, color: color),
+              title: Text(
+                sh.title,
+                textDirection: subject.isRtl
+                    ? TextDirection.rtl
+                    : TextDirection.ltr,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: Text(context.tr('courseSummary')),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => SheetScreen(subject: subject, sheet: sh),
+                ),
+              ),
+            ),
+          ],
           const Divider(height: 1),
           Padding(
             padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 16, 4),
@@ -296,6 +340,49 @@ class LessonSheetsScreen extends StatelessWidget {
                   ),
                 );
               },
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// Un résumé de cours de la bibliothèque.
+class SheetScreen extends StatelessWidget {
+  final SubjectRef subject;
+  final LibrarySheet sheet;
+  const SheetScreen({super.key, required this.subject, required this.sheet});
+
+  @override
+  Widget build(BuildContext context) {
+    final dir = subject.isRtl ? TextDirection.rtl : TextDirection.ltr;
+    final color = AppColors.fromHex(subject.color);
+    return Scaffold(
+      backgroundColor: const Color(0xFFFFFCF6),
+      appBar: AppBar(
+        leading: const RoundBackButton(),
+        leadingWidth: 64,
+        title: Text(
+          sheet.title,
+          textDirection: dir,
+          style: const TextStyle(fontWeight: FontWeight.w800),
+        ),
+      ),
+      body: PageArea(
+        maxWidth: 820,
+        child: FutureBuilder<String>(
+          future: rootBundle.loadString('assets/content/${sheet.file}'),
+          builder: (context, snap) {
+            if (!snap.hasData) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            return Directionality(
+              textDirection: dir,
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(18, 4, 18, 30),
+                children: [SheetView(source: snap.data!, color: color)],
+              ),
             );
           },
         ),

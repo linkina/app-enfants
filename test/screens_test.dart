@@ -6,6 +6,7 @@ import 'package:fanous/models/app_state.dart';
 import 'package:fanous/models/content.dart';
 import 'package:fanous/screens/exercise_screen.dart';
 import 'package:fanous/screens/library_screen.dart';
+import 'package:fanous/widgets/sheet_view.dart';
 import 'package:fanous/screens/parents_screen.dart';
 import 'package:fanous/screens/review_screen.dart';
 import 'package:fanous/screens/session_end_screen.dart';
@@ -173,11 +174,58 @@ void main() {
   testWidgets('tablette : matière', (tester) async {
     tablet(tester);
     final s = await makeState(lang: 'fr');
-    final ref = repo.level('cm2').subjects.firstWhere(
-      (x) => x.id == 'cm2-francais',
-    );
+    final ref = repo
+        .level('cm2')
+        .subjects
+        .firstWhere((x) => x.id == 'cm2-francais');
     await tester.pumpWidget(wrap(s, SubjectScreen(subject: ref)));
     await shot(tester, '21_tablette_matiere');
+  });
+
+  for (final sh in [
+    ('cm2-social', 'sheets/cm2-social.txt'),
+    ('cm2-arabe', 'sheets/cm2-arabe.txt'),
+    ('cm2-francais', 'sheets/cm2-francais.txt'),
+  ]) {
+    testWidgets('résumé de cours ${sh.$1}', (tester) async {
+      phone(tester);
+      final s = await makeState(lang: 'fr');
+      final ref = repo.level('cm2').subjects.firstWhere((x) => x.id == sh.$1);
+      await tester.pumpWidget(
+        wrap(
+          s,
+          SheetScreen(
+            subject: ref,
+            sheet: LibrarySheet(sh.$1, 'Résumé', sh.$2),
+          ),
+        ),
+      );
+      await tester.runAsync(
+        () => Future.delayed(const Duration(milliseconds: 200)),
+      );
+      await shot(tester, '22_resume_${sh.$1}');
+      expect(find.byType(SheetView), findsOneWidget);
+    });
+  }
+
+  testWidgets('compréhension : relire le texte', (tester) async {
+    phone(tester);
+    final s = await makeState(lang: 'fr');
+    final ref = repo
+        .level('cm2')
+        .subjects
+        .firstWhere((x) => x.id == 'cm2-francais');
+    final content = await repo.subject(ref);
+    final lesson = content.lessons.firstWhere(
+      (l) => l.domain == 'comprehension',
+    );
+    await tester.pumpWidget(
+      wrap(s, ExerciseScreen(subject: ref, lesson: lesson)),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.menu_book_rounded));
+    await shot(tester, '23_relire_texte');
+    expect(find.textContaining('cigogne', findRichText: true), findsWidgets);
   });
 
   testWidgets('page d\'accueil en français', (tester) async {

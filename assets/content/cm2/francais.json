@@ -1,8 +1,8 @@
 {
  "domains": [
   {
-   "id": "lecture",
-   "title": "Lecture"
+   "id": "comprehension",
+   "title": "Compréhension de l'écrit"
   },
   {
    "id": "grammaire",
@@ -23,286 +23,568 @@
  ],
  "lessons": [
   {
-   "id": "fr-conte-puits",
-   "domain": "lecture",
-   "title": "Conte : Les deux voisins et le puits",
-   "summary": "Les deux voisins et le puits\n\nIl y a très longtemps, dans un village au pied de l'Atlas, deux voisins, Saïd et Hamid, partageaient le même puits. Une année, la pluie ne vint pas et l'eau baissa chaque jour. Hamid, inquiet, remplissait ses jarres en cachette chaque nuit et arrosait ses champs sans compter. Saïd, lui, arrosait ses légumes tôt le matin, au pied de chaque plante, et il portait l'eau qu'il économisait à la vieille Lalla Fatma, qui ne pouvait plus marcher.\n\nUn matin, le seau de Hamid remonta vide. Furieux, il accusa son voisin de voler l'eau. Le vieux sage du village vint régler la dispute. Il regarda les champs : ceux de Hamid étaient pleins de boue et les plantes pourrissaient, ceux de Saïd étaient verts comme une émeraude. « L'eau du puits n'appartient pas à un seul homme, dit le sage, elle est à tout le village. » Hamid eut honte et demanda pardon à Saïd. Depuis ce jour, les deux voisins partagent l'eau à parts égales.\n\nMorale : Celui qui garde tout pour lui finit par tout perdre.",
+   "id": "fr-compr-cigogne",
+   "domain": "comprehension",
+   "title": "Récit : La cigogne du minaret",
+   "summary": "La cigogne du minaret\n\nChaque année, à la fin de l'hiver, une grande cigogne blanche revenait se poser sur le vieux minaret de la médina. Les habitants du quartier l'attendaient avec impatience, car son retour annonçait le printemps.\n\nCette année-là, pourtant, février passa sans qu'on la voie. Nadia, qui habitait la maison d'en face, montait chaque soir sur la terrasse pour scruter le ciel. « Elle s'est peut-être perdue », pensait-elle tristement.\n\nUn matin de mars, un bruit d'ailes la réveilla. Elle courut sur la terrasse : la cigogne était là, mais elle n'était pas seule. Une deuxième cigogne, plus petite, l'accompagnait. Toute la journée, les deux oiseaux firent des allers-retours pour apporter des branches et réparer le nid abîmé par les pluies.\n\nQuelques semaines plus tard, Nadia aperçut trois petites têtes grises qui dépassaient du nid. Elle prit son cahier et écrivit : « Aujourd'hui, le printemps est vraiment arrivé. »",
    "exercises": [
     {
      "type": "qcm",
      "prompt": "Quel est le type de ce texte ?",
      "options": [
-      "Un conte de sagesse",
+      "Un récit",
       "Une recette",
       "Un poème",
       "Une lettre"
      ],
      "answer": 0,
-     "explain": "C'est un récit imaginaire qui donne une leçon de vie (une morale) : c'est un conte de sagesse."
+     "explain": "Le texte raconte une histoire avec des personnages et des événements : c'est un récit."
     },
     {
      "type": "qcm",
-     "prompt": "Où se passe l'histoire ?",
+     "prompt": "Où la cigogne fait-elle son nid ?",
      "options": [
-      "Dans un village au pied de l'Atlas",
-      "Dans le désert",
-      "Dans une grande ville",
-      "Au bord de la mer"
+      "Sur le vieux minaret de la médina",
+      "Sur la terrasse de Nadia",
+      "Dans un arbre du jardin",
+      "Sur le toit de l'école"
      ],
      "answer": 0,
-     "explain": "Le texte dit : « dans un village au pied de l'Atlas »."
+     "explain": "Le texte dit : « se poser sur le vieux minaret de la médina »."
     },
     {
      "type": "qcm",
-     "prompt": "Pourquoi l'eau du puits baissait-elle ?",
+     "prompt": "Pourquoi les habitants attendent-ils la cigogne ?",
      "options": [
-      "La pluie ne venait pas et Hamid gaspillait l'eau",
-      "Saïd volait l'eau",
-      "Le puits était cassé",
-      "Lalla Fatma buvait toute l'eau"
+      "Son retour annonce le printemps",
+      "Elle apporte des cadeaux",
+      "Elle chante le matin",
+      "Elle chasse les insectes"
      ],
      "answer": 0,
-     "explain": "Il y avait une sécheresse (« la pluie ne vint pas ») et Hamid arrosait ses champs sans compter."
+     "explain": "« son retour annonçait le printemps »."
     },
     {
      "type": "qcm",
-     "prompt": "Que faisait Hamid chaque nuit ?",
+     "prompt": "Pourquoi Nadia est-elle triste en février ?",
      "options": [
-      "Il remplissait ses jarres en cachette",
-      "Il aidait Lalla Fatma",
-      "Il réparait le puits",
-      "Il dormait"
+      "La cigogne n'est pas revenue",
+      "Il pleut tous les jours",
+      "Elle a perdu son cahier",
+      "Le nid est tombé"
      ],
      "answer": 0,
-     "explain": "« Hamid, inquiet, remplissait ses jarres en cachette chaque nuit. »"
+     "explain": "Février passe « sans qu'on la voie » : Nadia a peur que la cigogne soit perdue."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Dans le texte, « scruter le ciel » veut dire :",
+     "options": [
+      "regarder le ciel avec attention",
+      "dessiner le ciel",
+      "nettoyer la terrasse",
+      "attendre la pluie"
+     ],
+     "answer": 0,
+     "explain": "Scruter, c'est regarder très attentivement pour trouver quelque chose."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Que font les deux cigognes toute la journée ?",
+     "options": [
+      "Elles réparent le nid",
+      "Elles cherchent à manger",
+      "Elles dorment",
+      "Elles repartent vers le sud"
+     ],
+     "answer": 0,
+     "explain": "Elles apportent des branches « pour réparer le nid abîmé par les pluies »."
     },
     {
      "type": "tf",
      "prompt": "Vrai ou faux ?",
-     "text": "Saïd arrosait ses légumes à midi.",
+     "text": "La cigogne revient seule au mois de mars.",
      "answer": false,
-     "explain": "Faux : Saïd arrosait ses légumes tôt le matin."
+     "explain": "Faux : une deuxième cigogne, plus petite, l'accompagne."
     },
     {
      "type": "tf",
      "prompt": "Vrai ou faux ?",
-     "text": "Le sage a regardé les champs pour découvrir la vérité.",
+     "text": "Le nid avait été abîmé par les pluies.",
      "answer": true,
-     "explain": "Vrai : il a vu que les champs de Hamid étaient pleins de boue."
+     "explain": "Vrai : le texte le dit à la fin du troisième paragraphe."
     },
     {
      "type": "qcm",
-     "prompt": "Pourquoi Saïd arrose-t-il tôt le matin ?",
+     "prompt": "Combien de petits voit Nadia dans le nid ?",
      "options": [
-      "Le soleil chauffe moins, l'eau ne s'évapore pas",
-      "Il veut se cacher",
-      "Le puits est fermé le soir",
-      "Il n'aime pas le soleil"
+      "Trois",
+      "Deux",
+      "Un",
+      "Quatre"
      ],
      "answer": 0,
-     "explain": "Le matin, il fait moins chaud : l'eau ne s'évapore pas et va aux racines."
+     "explain": "« trois petites têtes grises qui dépassaient du nid »."
     },
     {
      "type": "qcm",
-     "prompt": "Quelle phrase contient une comparaison ?",
+     "prompt": "Que ressent Nadia à la fin de l'histoire ?",
      "options": [
-      "Ceux de Saïd étaient verts comme une émeraude.",
-      "Hamid eut honte.",
-      "Le seau remonta vide.",
-      "La pluie ne vint pas."
-     ],
-     "answer": 0,
-     "explain": "Le mot « comme » rapproche la couleur des champs et celle d'une émeraude."
-    },
-    {
-     "type": "qcm",
-     "prompt": "Que ressent Hamid à la fin de l'histoire ?",
-     "options": [
-      "De la honte",
       "De la joie",
       "De la peur",
-      "De la fierté"
+      "De la colère",
+      "De l'ennui"
      ],
      "answer": 0,
-     "explain": "Le texte dit : « Hamid eut honte et demanda pardon à Saïd »."
-    },
-    {
-     "type": "qcm",
-     "prompt": "Quelle est la morale de ce conte ?",
-     "options": [
-      "Celui qui garde tout pour lui finit par tout perdre.",
-      "Qui veut aller trop vite arrive souvent le dernier.",
-      "Il faut toujours se dépêcher.",
-      "L'eau appartient au plus fort."
-     ],
-     "answer": 0,
-     "explain": "L'égoïste perd tout ; celui qui partage ne manque de rien."
+     "explain": "Elle écrit que le printemps est vraiment arrivé : elle est heureuse."
     },
     {
      "type": "order",
-     "prompt": "Range les étapes du conte dans l'ordre.",
+     "prompt": "Remets les événements dans l'ordre de l'histoire.",
      "items": [
-      "Situation initiale",
-      "Élément perturbateur",
-      "Péripéties",
-      "Dénouement",
-      "Situation finale"
+      "La cigogne ne revient pas en février",
+      "Nadia guette le ciel chaque soir",
+      "Deux cigognes arrivent en mars",
+      "Elles réparent le nid",
+      "Trois petits apparaissent"
      ],
-     "explain": "Un conte suit cinq étapes : situation initiale, élément perturbateur, péripéties, dénouement, situation finale."
+     "explain": "C'est l'ordre du texte, du début à la fin."
     }
    ],
    "cards": [
     {
-     "front": "Qu'est-ce qu'un conte de sagesse ?",
-     "back": "Un récit imaginaire qui transmet une leçon de vie : la morale."
+     "front": "Le récit",
+     "back": "une histoire avec des personnages, un lieu, des événements"
     },
     {
-     "front": "Comment commence souvent un conte ?",
-     "back": "« Il était une fois », « Autrefois », « Il y a très longtemps »."
-    },
-    {
-     "front": "Quelles sont les cinq étapes du conte ?",
-     "back": "Situation initiale, élément perturbateur, péripéties, dénouement, situation finale (puis la morale)."
-    },
-    {
-     "front": "Qu'est-ce qu'une comparaison ?",
-     "back": "Elle rapproche deux choses avec un mot comme « comme » : verts comme une émeraude."
+     "front": "scruter",
+     "back": "regarder avec beaucoup d'attention"
     }
    ]
   },
   {
-   "id": "fr-conte-marchand",
-   "domain": "lecture",
-   "title": "Conte : Le marchand pressé",
-   "summary": "Le marchand pressé\n\nAutrefois, un riche marchand nommé Youssef devait traverser le désert pour vendre ses tapis à la ville. Il partit avec un vieux chamelier, Ba Lahcen, qui connaissait chaque dune comme la paume de sa main. Youssef était toujours pressé : « Plus vite ! criait-il. Chaque jour perdu, c'est de l'argent perdu ! » Le troisième jour, ils arrivèrent à une oasis. Ba Lahcen conseilla de s'y reposer jusqu'au lendemain, car les chameaux étaient épuisés. Mais le marchand refusa et obligea la caravane à repartir.\n\nLe soir même, un vent de sable se leva. Les chameaux, assoiffés, se couchèrent et refusèrent d'avancer. Youssef eut peur pour la première fois. Le vieux chamelier le rassura et guida la caravane, pas à pas, jusqu'à l'oasis. Ils durent y rester deux jours pour soigner les bêtes et arrivèrent en ville avec quatre jours de retard. Youssef remercia Ba Lahcen et, depuis ce jour, il ne partit plus jamais sans demander conseil.\n\nMorale : Qui veut aller trop vite arrive souvent le dernier.",
+   "id": "fr-compr-dromadaire",
+   "domain": "comprehension",
+   "title": "Documentaire : Le dromadaire",
+   "summary": "Le dromadaire, champion du désert\n\nLe dromadaire est un grand mammifère qui vit dans les déserts d'Afrique du Nord et du Moyen-Orient. On le reconnaît facilement à sa bosse unique, alors que le chameau d'Asie en a deux.\n\nContrairement à ce que beaucoup de gens pensent, la bosse du dromadaire ne contient pas d'eau. Elle est remplie de graisse, une réserve d'énergie qui lui permet de rester plusieurs jours sans manger. Quand il trouve un point d'eau, il peut boire jusqu'à cent litres en quelques minutes.\n\nSon corps est bien adapté à la chaleur et au sable. Ses longs cils et ses narines, qu'il peut fermer, le protègent des tempêtes de sable. Ses larges pieds, aux soles épaisses, l'empêchent de s'enfoncer dans les dunes.\n\nDepuis des siècles, les nomades utilisent le dromadaire pour transporter des marchandises à travers le Sahara. Ils boivent son lait, tissent sa laine et l'appellent souvent « le vaisseau du désert ».",
    "exercises": [
     {
      "type": "qcm",
-     "prompt": "Qui est le personnage principal ?",
+     "prompt": "Quel est le type de ce texte ?",
      "options": [
-      "Youssef, un marchand de tapis",
-      "Ba Lahcen, le chamelier",
-      "Le vieux sage",
-      "Un chameau"
+      "Un texte documentaire",
+      "Un conte",
+      "Une lettre",
+      "Un poème"
      ],
      "answer": 0,
-     "explain": "L'histoire raconte ce qui arrive à Youssef, un riche marchand de tapis."
+     "explain": "Il donne des informations vraies sur un animal : c'est un texte documentaire."
     },
     {
      "type": "qcm",
-     "prompt": "Pourquoi Youssef traverse-t-il le désert ?",
+     "prompt": "Combien de bosses a le dromadaire ?",
      "options": [
-      "Pour vendre ses tapis à la ville",
-      "Pour trouver une oasis",
-      "Pour acheter des chameaux",
-      "Pour rendre visite à sa famille"
+      "Une",
+      "Deux",
+      "Trois",
+      "Aucune"
      ],
      "answer": 0,
-     "explain": "« Il devait traverser le désert pour vendre ses tapis à la ville. »"
+     "explain": "« sa bosse unique » : le dromadaire n'en a qu'une."
     },
     {
      "type": "qcm",
-     "prompt": "Quelle phrase montre que Youssef est pressé ?",
+     "prompt": "Que contient la bosse du dromadaire ?",
      "options": [
-      "« Plus vite ! Chaque jour perdu, c'est de l'argent perdu ! »",
-      "Ils arrivèrent à une oasis.",
-      "Le vieux chamelier le rassura.",
-      "Youssef remercia Ba Lahcen."
+      "De la graisse",
+      "De l'eau",
+      "Du lait",
+      "Du sable"
      ],
      "answer": 0,
-     "explain": "Youssef crie « Plus vite ! » : il veut aller toujours plus vite."
+     "explain": "Le texte corrige une idée fausse : la bosse est remplie de graisse."
     },
     {
      "type": "qcm",
-     "prompt": "Quel conseil Ba Lahcen donne-t-il à l'oasis ?",
+     "prompt": "À quoi sert cette graisse ?",
      "options": [
-      "Se reposer jusqu'au lendemain",
-      "Repartir tout de suite",
-      "Vendre les tapis",
-      "Changer de chemin"
+      "À rester plusieurs jours sans manger",
+      "À nager",
+      "À dormir debout",
+      "À courir vite"
      ],
      "answer": 0,
-     "explain": "Il conseille de se reposer, car les chameaux étaient épuisés."
+     "explain": "C'est « une réserve d'énergie »."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Combien de litres d'eau peut-il boire en quelques minutes ?",
+     "options": [
+      "Jusqu'à cent litres",
+      "Dix litres",
+      "Un litre",
+      "Mille litres"
+     ],
+     "answer": 0,
+     "explain": "« jusqu'à cent litres en quelques minutes »."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Qu'est-ce qui le protège des tempêtes de sable ?",
+     "options": [
+      "Ses longs cils et ses narines",
+      "Sa bosse",
+      "Sa queue",
+      "Ses oreilles"
+     ],
+     "answer": 0,
+     "explain": "Les cils et les narines qu'il peut fermer empêchent le sable d'entrer."
     },
     {
      "type": "tf",
      "prompt": "Vrai ou faux ?",
-     "text": "Youssef a accepté de se reposer à l'oasis.",
+     "text": "Les pieds du dromadaire s'enfoncent facilement dans les dunes.",
      "answer": false,
-     "explain": "Faux : le marchand refusa et obligea la caravane à repartir."
+     "explain": "Faux : ses larges pieds l'empêchent de s'enfoncer."
     },
     {
      "type": "tf",
      "prompt": "Vrai ou faux ?",
-     "text": "La caravane est arrivée en ville avec quatre jours de retard.",
+     "text": "Le chameau d'Asie a deux bosses.",
      "answer": true,
-     "explain": "Vrai : ils ont dû rester deux jours à l'oasis pour soigner les bêtes."
+     "explain": "Vrai : le texte dit que le chameau d'Asie en a deux."
     },
     {
      "type": "qcm",
-     "prompt": "Que se passe-t-il le soir même ?",
+     "prompt": "Pourquoi l'appelle-t-on « le vaisseau du désert » ?",
      "options": [
-      "Un vent de sable se lève",
-      "Il pleut très fort",
-      "Ils arrivent en ville",
-      "Ils trouvent un trésor"
+      "Il transporte les marchandises à travers le désert, comme un bateau sur la mer",
+      "Il nage dans les oasis",
+      "Il est construit en bois",
+      "Il vole au-dessus des dunes"
      ],
      "answer": 0,
-     "explain": "Un vent de sable se lève et les chameaux assoiffés refusent d'avancer."
+     "explain": "Un vaisseau est un grand bateau : le dromadaire traverse le désert comme un bateau traverse la mer."
+    },
+    {
+     "type": "match",
+     "prompt": "Relie chaque partie du corps à son rôle.",
+     "pairs": [
+      [
+       "la bosse",
+       "réserve d'énergie"
+      ],
+      [
+       "les cils",
+       "protègent les yeux"
+      ],
+      [
+       "les larges pieds",
+       "marcher sur le sable"
+      ]
+     ],
+     "explain": "Chaque partie du corps aide le dromadaire à vivre dans le désert."
     },
     {
      "type": "qcm",
-     "prompt": "Que veut dire « il connaissait chaque dune comme la paume de sa main » ?",
+     "prompt": "Un « nomade », c'est quelqu'un qui :",
      "options": [
-      "Il connaissait parfaitement le désert",
-      "Il avait mal à la main",
-      "Il comptait les dunes",
-      "Il avait peur du désert"
+      "se déplace souvent et n'habite pas toujours au même endroit",
+      "vit toujours dans la même ville",
+      "travaille dans un bateau",
+      "élève des poissons"
      ],
      "answer": 0,
-     "explain": "C'est une comparaison : il connaît le désert aussi bien que sa propre main."
-    },
-    {
-     "type": "qcm",
-     "prompt": "Que veut dire le mot « épuisés » ?",
-     "options": [
-      "Très fatigués",
-      "Très contents",
-      "Très affamés",
-      "Très rapides"
-     ],
-     "answer": 0,
-     "explain": "Les chameaux étaient épuisés : ils n'avaient plus de forces."
-    },
-    {
-     "type": "qcm",
-     "prompt": "Quelle est la morale de ce conte ?",
-     "options": [
-      "Qui veut aller trop vite arrive souvent le dernier.",
-      "Celui qui garde tout pour lui finit par tout perdre.",
-      "Le plus riche a toujours raison.",
-      "Il ne faut jamais voyager."
-     ],
-     "answer": 0,
-     "explain": "Il faut écouter les conseils et ne pas être trop pressé."
+     "explain": "Les nomades se déplacent avec leurs troupeaux."
     }
    ],
    "cards": [
     {
-     "front": "Qu'est-ce qu'un conte de sagesse ?",
-     "back": "Un récit imaginaire qui transmet une leçon de vie : la morale."
+     "front": "Le texte documentaire",
+     "back": "donne des informations vraies, souvent avec des chiffres"
     },
     {
-     "front": "Comment commence souvent un conte ?",
-     "back": "« Il était une fois », « Autrefois », « Il y a très longtemps »."
+     "front": "nomade",
+     "back": "personne qui se déplace et ne vit pas toujours au même endroit"
+    }
+   ]
+  },
+  {
+   "id": "fr-compr-lettre",
+   "domain": "comprehension",
+   "title": "Lettre : Une semaine à Ifrane",
+   "summary": "Ifrane, le 12 janvier\n\nChère Salma,\n\nJe t'écris depuis Ifrane, où nous passons une semaine chez notre oncle. Tu ne vas pas me croire : hier matin, en ouvrant les volets, j'ai vu que tout était blanc ! Il avait neigé toute la nuit. Les toits, les arbres et les voitures étaient couverts d'une épaisse couche de neige.\n\nNous sommes sortis tout de suite, bien emmitouflés dans nos manteaux, nos bonnets et nos gants. Avec mon petit frère, nous avons construit un bonhomme de neige. Nous lui avons mis une carotte pour le nez et deux olives noires pour les yeux. Ensuite, nous avons fait une bataille de boules de neige avec les enfants des voisins.\n\nL'après-midi, mon oncle nous a emmenés voir les singes magots dans la forêt de cèdres. Ils n'avaient pas du tout peur de nous !\n\nLe soir, nous avons bu un bon chocolat chaud près de la cheminée. J'aimerais tellement que tu sois avec nous. L'été prochain, c'est moi qui viendrai te voir à Agadir.\n\nJe t'embrasse très fort,\nYasmine",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Quel est le type de ce texte ?",
+     "options": [
+      "Une lettre",
+      "Un texte documentaire",
+      "Un poème",
+      "Une recette"
+     ],
+     "answer": 0,
+     "explain": "On voit une date, une formule d'appel (« Chère Salma »), une formule finale et une signature : c'est une lettre."
     },
     {
-     "front": "Quelles sont les cinq étapes du conte ?",
-     "back": "Situation initiale, élément perturbateur, péripéties, dénouement, situation finale (puis la morale)."
+     "type": "qcm",
+     "prompt": "Qui écrit la lettre ?",
+     "options": [
+      "Yasmine",
+      "Salma",
+      "L'oncle",
+      "Le petit frère"
+     ],
+     "answer": 0,
+     "explain": "La signature, à la fin, est celle de Yasmine."
     },
     {
-     "front": "Qu'est-ce qu'une comparaison ?",
-     "back": "Elle rapproche deux choses avec un mot comme « comme » : verts comme une émeraude."
+     "type": "qcm",
+     "prompt": "À qui la lettre est-elle adressée ?",
+     "options": [
+      "À Salma",
+      "À Yasmine",
+      "À l'oncle",
+      "Aux voisins"
+     ],
+     "answer": 0,
+     "explain": "Elle commence par « Chère Salma »."
+    },
+    {
+     "type": "qcm",
+     "prompt": "D'où Yasmine écrit-elle ?",
+     "options": [
+      "D'Ifrane",
+      "D'Agadir",
+      "De Tanger",
+      "De Marrakech"
+     ],
+     "answer": 0,
+     "explain": "« Je t'écris depuis Ifrane »."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Qu'est-ce qui a surpris Yasmine hier matin ?",
+     "options": [
+      "Tout était couvert de neige",
+      "Il faisait très chaud",
+      "Les volets étaient cassés",
+      "Sa cousine était arrivée"
+     ],
+     "answer": 0,
+     "explain": "« tout était blanc ! Il avait neigé toute la nuit »."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Qu'ont-ils utilisé pour faire les yeux du bonhomme de neige ?",
+     "options": [
+      "Deux olives noires",
+      "Deux boutons",
+      "Deux cailloux",
+      "Deux dattes"
+     ],
+     "answer": 0,
+     "explain": "« deux olives noires pour les yeux »."
+    },
+    {
+     "type": "qcm",
+     "prompt": "« Bien emmitouflés » veut dire :",
+     "options": [
+      "bien couverts de vêtements chauds",
+      "bien réveillés",
+      "bien fatigués",
+      "bien coiffés"
+     ],
+     "answer": 0,
+     "explain": "S'emmitoufler, c'est s'envelopper dans des vêtements chauds."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Les singes magots avaient peur des enfants.",
+     "answer": false,
+     "explain": "Faux : « Ils n'avaient pas du tout peur de nous ! »"
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Yasmine ira voir Salma à Agadir l'été prochain.",
+     "answer": true,
+     "explain": "Vrai : c'est ce qu'elle annonce à la fin de la lettre."
+    },
+    {
+     "type": "order",
+     "prompt": "Remets la journée de Yasmine dans l'ordre.",
+     "items": [
+      "Elle découvre la neige en ouvrant les volets",
+      "Elle construit un bonhomme de neige",
+      "Elle fait une bataille de boules de neige",
+      "Elle va voir les singes dans la forêt",
+      "Elle boit un chocolat chaud près de la cheminée"
+     ],
+     "explain": "C'est l'ordre de la lettre, du matin au soir."
+    },
+    {
+     "type": "match",
+     "prompt": "Relie chaque partie de la lettre à son exemple.",
+     "pairs": [
+      [
+       "le lieu et la date",
+       "Ifrane, le 12 janvier"
+      ],
+      [
+       "la formule d'appel",
+       "Chère Salma,"
+      ],
+      [
+       "la formule finale",
+       "Je t'embrasse très fort"
+      ],
+      [
+       "la signature",
+       "Yasmine"
+      ]
+     ],
+     "explain": "Une lettre a toujours ces quatre parties."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Les parties d'une lettre",
+     "back": "lieu et date, formule d'appel, message, formule finale, signature"
+    },
+    {
+     "front": "emmitouflé",
+     "back": "bien couvert de vêtements chauds"
+    }
+   ]
+  },
+  {
+   "id": "fr-compr-haricot",
+   "domain": "comprehension",
+   "title": "Texte qui explique : Faire pousser un haricot",
+   "summary": "Faire pousser une graine de haricot\n\nMatériel : un pot de yaourt vide et propre, du coton, trois graines de haricot, un peu d'eau.\n\n1. Place une couche de coton au fond du pot de yaourt.\n2. Pose les graines de haricot sur le coton, en les écartant un peu les unes des autres.\n3. Arrose doucement le coton pour qu'il soit bien humide, mais sans laisser d'eau au fond du pot.\n4. Installe le pot près d'une fenêtre, à la lumière, mais pas en plein soleil.\n5. Chaque jour, vérifie que le coton reste humide et ajoute quelques gouttes d'eau si nécessaire.\n\nAu bout de trois ou quatre jours, la graine se gonfle et une petite racine blanche apparaît : c'est la germination. Quelques jours plus tard, une tige verte sort et se dirige vers la lumière. Note chaque jour ce que tu observes dans ton cahier de sciences : tu pourras ainsi suivre la croissance de ta plante.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "À quoi sert ce texte ?",
+     "options": [
+      "À expliquer comment faire quelque chose",
+      "À raconter une histoire",
+      "À donner des nouvelles à un ami",
+      "À faire rire"
+     ],
+     "answer": 0,
+     "explain": "Il donne le matériel et des étapes numérotées : c'est un texte qui explique (une fiche de fabrication)."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Combien de graines faut-il ?",
+     "options": [
+      "Trois",
+      "Une",
+      "Deux",
+      "Cinq"
+     ],
+     "answer": 0,
+     "explain": "Le matériel indique « trois graines de haricot »."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Que met-on en premier au fond du pot ?",
+     "options": [
+      "Du coton",
+      "Les graines",
+      "De l'eau",
+      "De la terre"
+     ],
+     "answer": 0,
+     "explain": "Étape 1 : « Place une couche de coton au fond du pot »."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Où faut-il installer le pot ?",
+     "options": [
+      "Près d'une fenêtre, mais pas en plein soleil",
+      "Dans un placard",
+      "Dans le réfrigérateur",
+      "Dehors en plein soleil"
+     ],
+     "answer": 0,
+     "explain": "Étape 4 : à la lumière, mais pas en plein soleil."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Il faut laisser beaucoup d'eau au fond du pot.",
+     "answer": false,
+     "explain": "Faux : le coton doit être humide, « sans laisser d'eau au fond du pot »."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Comment appelle-t-on le moment où la petite racine apparaît ?",
+     "options": [
+      "La germination",
+      "La récolte",
+      "La floraison",
+      "L'arrosage"
+     ],
+     "answer": 0,
+     "explain": "Le texte le dit : « c'est la germination »."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Vers quoi la tige se dirige-t-elle ?",
+     "options": [
+      "Vers la lumière",
+      "Vers le fond du pot",
+      "Vers l'eau",
+      "Vers le sol"
+     ],
+     "answer": 0,
+     "explain": "« une tige verte sort et se dirige vers la lumière »."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "La petite racine apparaît après trois ou quatre jours.",
+     "answer": true,
+     "explain": "Vrai : « Au bout de trois ou quatre jours »."
+    },
+    {
+     "type": "order",
+     "prompt": "Remets les étapes dans l'ordre.",
+     "items": [
+      "Mettre du coton au fond du pot",
+      "Poser les graines sur le coton",
+      "Arroser le coton",
+      "Placer le pot près d'une fenêtre",
+      "Vérifier chaque jour que le coton est humide"
+     ],
+     "explain": "Ce sont les étapes 1 à 5 du texte."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Pourquoi faut-il noter ses observations chaque jour ?",
+     "options": [
+      "Pour suivre la croissance de la plante",
+      "Pour arroser moins",
+      "Pour faire un dessin",
+      "Pour donner le pot à un ami"
+     ],
+     "answer": 0,
+     "explain": "La dernière phrase l'explique."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Le texte qui explique",
+     "back": "matériel + étapes dans l'ordre, verbes à l'impératif"
+    },
+    {
+     "front": "la germination",
+     "back": "la graine se gonfle et la première racine sort"
     }
    ]
   },

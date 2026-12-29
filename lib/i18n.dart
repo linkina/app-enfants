@@ -548,6 +548,16 @@ class Tr {
       'fr': 'Une notification douce pour penser à apprendre.',
       'en': 'A gentle notification to remember to learn.',
     },
+    'courseSummary': {
+      'ar': 'ملخص الدروس، يُقرأ في التطبيق',
+      'fr': 'Résumé de cours, à lire dans l\'app',
+      'en': 'Course summary, read in the app',
+    },
+    'rereadText': {
+      'ar': 'إعادة قراءة النص',
+      'fr': 'Relire le texte',
+      'en': 'Read the text again',
+    },
     'reminderTime': {
       'ar': 'وقت التذكير',
       'fr': 'Heure du rappel',
