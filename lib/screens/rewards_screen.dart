@@ -37,9 +37,14 @@ class RewardsScreen extends StatelessWidget {
               value: '${app.totalStars}',
             ),
             const SizedBox(width: 8),
-            StatChip(icon: coinIcon(18), value: '${app.coins}'),
-            const SizedBox(width: 8),
-            StatChip(icon: xpIcon(20), value: '${app.xp}'),
+            StatChip(
+              icon: const Icon(
+                Icons.workspace_premium_rounded,
+                color: Color(0xFFE8664A),
+                size: 20,
+              ),
+              value: '${app.badges.length}',
+            ),
           ],
         ),
         for (final entry in cats.entries) ...[

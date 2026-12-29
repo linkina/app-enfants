@@ -10,24 +10,35 @@ class LessonProgress {
   int stars; // meilleur nombre d'étoiles (0 à 3)
   double best; // meilleur score (0 à 1)
   double total; // somme des scores, pour la moyenne
+  List<double> recent; // scores des 3 dernières séries (0 à 1)
   LessonProgress({
     this.plays = 0,
     this.stars = 0,
     this.best = 0,
     this.total = 0,
-  });
+    List<double>? recent,
+  }) : recent = recent ?? [];
+
+  /// Note de la leçon sur 20 : moyenne des 3 dernières séries.
+  double? get grade {
+    if (plays == 0) return null;
+    final r = recent.isNotEmpty ? recent : [total / plays];
+    return r.reduce((a, b) => a + b) / r.length * 20;
+  }
 
   Map<String, dynamic> toJson() => {
     'p': plays,
     's': stars,
     'b': best,
     't': total,
+    'r': recent,
   };
   factory LessonProgress.fromJson(Map<String, dynamic> j) => LessonProgress(
     plays: j['p'] ?? 0,
     stars: j['s'] ?? 0,
     best: (j['b'] ?? 0).toDouble(),
     total: (j['t'] ?? 0).toDouble(),
+    recent: ((j['r'] ?? []) as List).map((e) => (e as num).toDouble()).toList(),
   );
 }
 
@@ -123,6 +134,58 @@ class AppState extends ChangeNotifier {
   Set<String> badges = {};
   Set<String> challengesClaimed = {}; // « date:id »
 
+  /// Notes enregistrées chaque jour : { jour : { matière ou « _all » : note } }.
+  Map<String, Map<String, double>> gradeHistory = {};
+
+  /// Leçon → matière, rempli au démarrage à partir du contenu.
+  static Map<String, String> lessonSubject = {};
+
+  /// Note d'une matière sur 20 (moyenne des leçons faites), ou null.
+  double? subjectGrade(String subjectId) {
+    final g = [
+      for (final e in lessons.entries)
+        if (lessonSubject[e.key] == subjectId && e.value.grade != null)
+          e.value.grade!,
+    ];
+    if (g.isEmpty) return null;
+    return g.reduce((a, b) => a + b) / g.length;
+  }
+
+  /// Niveau global sur 20 : moyenne des matières commencées du niveau choisi.
+  double? get overallGrade {
+    final subjects = lessonSubject.values
+        .where((s) => s.startsWith('$level-'))
+        .toSet();
+    final g = [
+      for (final s in subjects)
+        if (subjectGrade(s) != null) subjectGrade(s)!,
+    ];
+    if (g.isEmpty) return null;
+    return g.reduce((a, b) => a + b) / g.length;
+  }
+
+  /// Évolution d'une note (matière, ou « _all » pour le niveau global)
+  /// depuis une semaine, ou depuis le premier jour noté s'il est plus récent.
+  double? weekChange(String key) {
+    final now = key == '_all' ? overallGrade : subjectGrade(key);
+    if (now == null) return null;
+    final limit = dayKey(DateTime.now().subtract(const Duration(days: 7)));
+    final days = gradeHistory.keys.where((d) => d != today).toList()..sort();
+    String? ref;
+    for (final d in days) {
+      if (gradeHistory[d]!.containsKey(key)) {
+        if (d.compareTo(limit) <= 0 || ref == null) ref = d;
+      }
+    }
+    if (ref == null) return null;
+    return now - gradeHistory[ref]![key]!;
+  }
+
+  bool get anyGrade18 =>
+      lessonSubject.values.toSet().any((s) => (subjectGrade(s) ?? 0) >= 18);
+  bool get anyGrade16 =>
+      lessonSubject.values.toSet().any((s) => (subjectGrade(s) ?? 0) >= 16);
+
   bool get isRtl => uiLang == 'ar';
 
   static String dayKey(DateTime d) =>
@@ -207,6 +270,14 @@ class AppState extends ChangeNotifier {
       subjectsTried = Set<String>.from(j['subjectsTried'] ?? []);
       badges = Set<String>.from(j['badges'] ?? []);
       challengesClaimed = Set<String>.from(j['challengesClaimed'] ?? []);
+      gradeHistory = ((j['gradeHistory'] ?? {}) as Map<String, dynamic>).map(
+        (d, v) => MapEntry(
+          d,
+          (v as Map<String, dynamic>).map(
+            (k, g) => MapEntry(k, (g as num).toDouble()),
+          ),
+        ),
+      );
     } catch (_) {}
   }
 
@@ -234,6 +305,7 @@ class AppState extends ChangeNotifier {
     'subjectsTried': subjectsTried.toList(),
     'badges': badges.toList(),
     'challengesClaimed': challengesClaimed.toList(),
+    'gradeHistory': gradeHistory,
   };
 
   Future<void> save() async {
@@ -353,6 +425,10 @@ class AppState extends ChangeNotifier {
     final lp = lessons.putIfAbsent(lessonId, () => LessonProgress());
     lp.plays++;
     lp.total += ratio;
+    lp.recent = [...lp.recent, ratio];
+    if (lp.recent.length > 3) {
+      lp.recent = lp.recent.sublist(lp.recent.length - 3);
+    }
     if (ratio > lp.best) lp.best = ratio;
     if (stars > lp.stars) lp.stars = stars;
     xp += gainedXp;
@@ -363,6 +439,11 @@ class AppState extends ChangeNotifier {
     secondsBySubject[subjectId] = (secondsBySubject[subjectId] ?? 0) + seconds;
     subjectsTried.add(subjectId);
     final streakUp = _markActive(seconds);
+    final day = gradeHistory.putIfAbsent(t, () => {});
+    final sg = subjectGrade(subjectId);
+    if (sg != null) day[subjectId] = sg;
+    final og = overallGrade;
+    if (og != null) day['_all'] = og;
     _claimChallenges();
     final fresh = _checkBadges();
     notifyListeners();
@@ -445,6 +526,7 @@ class AppState extends ChangeNotifier {
     subjectsTried = {};
     badges = {};
     challengesClaimed = {};
+    gradeHistory = {};
     notifyListeners();
     await save();
   }

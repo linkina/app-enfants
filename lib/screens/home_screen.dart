@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/content.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/grade.dart';
 import '../widgets/mascot.dart';
 import '../widgets/profile_switcher.dart';
 import '../widgets/scenery.dart';
@@ -12,11 +13,13 @@ class HomeScreen extends StatelessWidget {
   final GlobalKey streakKey;
   final GlobalKey challengeKey;
   final GlobalKey subjectsKey;
+  final VoidCallback? onOpenChallenges;
   const HomeScreen({
     super.key,
     required this.streakKey,
     required this.challengeKey,
     required this.subjectsKey,
+    this.onOpenChallenges,
   });
 
   @override
@@ -24,7 +27,7 @@ class HomeScreen extends StatelessWidget {
     final app = context.app;
     final lang = app.uiLang;
     final level = context.repo.level(app.level);
-    final good = app.dailyChallenges[1];
+    final challenges = app.dailyChallenges;
     return ListView(
       padding: const EdgeInsets.fromLTRB(18, 12, 18, 24),
       children: [
@@ -74,89 +77,122 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 10),
-        Row(
-          children: [
-            StatChip(icon: coinIcon(18), value: '${app.coins}'),
-            const SizedBox(width: 8),
-            StatChip(icon: xpIcon(20), value: '${app.xp}'),
-          ],
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: LevelChip(grade: app.overallGrade),
         ),
         const SizedBox(height: 16),
-        Container(
-          key: challengeKey,
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF14807F), Color(0xFF0B5A5E)],
-            ),
-            borderRadius: BorderRadius.circular(kRadius + 4),
-            border: Border.all(color: Colors.white, width: 3),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x330B5357),
-                blurRadius: 16,
-                offset: Offset(0, 6),
+        GestureDetector(
+          onTap: onOpenChallenges,
+          child: Container(
+            key: challengeKey,
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF14807F), Color(0xFF0B5A5E)],
               ),
-            ],
-          ),
-          child: CustomPaint(
-            painter: const SoftTexturePainter(),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  const Floating(amplitude: 5, child: Mascot(size: 84)),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 2,
+              borderRadius: BorderRadius.circular(kRadius + 4),
+              border: Border.all(color: Colors.white, width: 3),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x330B5357),
+                  blurRadius: 16,
+                  offset: Offset(0, 6),
+                ),
+              ],
+            ),
+            child: CustomPaint(
+              painter: const SoftTexturePainter(),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    const Floating(amplitude: 5, child: Mascot(size: 84)),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.saffron,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Text(
+                                  context.tr('challengesToday'),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.ink,
+                                  ),
+                                ),
+                              ),
+                              const Spacer(),
+                              Text(
+                                '${challenges.where((c) => c.value >= c.goal).length}/${challenges.length}',
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 16,
+                                ),
+                              ),
+                            ],
                           ),
-                          decoration: BoxDecoration(
-                            color: AppColors.saffron,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Text(
-                            context.tr('dailyChallenge'),
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.ink,
+                          const SizedBox(height: 8),
+                          for (final c in challenges)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 5),
+                              child: Row(
+                                children: [
+                                  Icon(
+                                    c.value >= c.goal
+                                        ? Icons.check_circle_rounded
+                                        : Icons.radio_button_unchecked_rounded,
+                                    size: 20,
+                                    color: c.value >= c.goal
+                                        ? const Color(0xFFFFD54A)
+                                        : const Color(0xFFB8DCDA),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      context.tr(c.id),
+                                      maxLines: 2,
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 15,
+                                        height: 1.2,
+                                        fontWeight: FontWeight.w700,
+                                        decoration: c.value >= c.goal
+                                            ? TextDecoration.lineThrough
+                                            : null,
+                                        decorationColor: Colors.white70,
+                                      ),
+                                    ),
+                                  ),
+                                  if (c.goal > 1 && c.value < c.goal)
+                                    Text(
+                                      '${c.value}/${c.goal}',
+                                      style: const TextStyle(
+                                        color: Color(0xFFD6EFEE),
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                ],
+                              ),
                             ),
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          context.tr('dailyChallengeText'),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        ProgressBar(
-                          value: good.value / good.goal,
-                          color: AppColors.saffron,
-                          height: 8,
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '${good.value.clamp(0, good.goal)}/${good.goal} · ${context.tr('reward')} +${good.xp} XP',
-                          style: const TextStyle(
-                            color: Color(0xFFD6EFEE),
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -198,46 +234,59 @@ class _SubjectTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = AppColors.fromHex(subject.color);
     final lang = context.app.uiLang;
+    final grade = context.app.subjectGrade(subject.id);
     return Semantics(
       button: true,
       child: GestureDetector(
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute(builder: (_) => SubjectScreen(subject: subject)),
         ),
-        child: Container(
-          decoration: BoxDecoration(
-            color: Color.alphaBlend(
-              color.withValues(alpha: 0.12),
-              const Color(0xFFFFFCF7),
-            ),
-            borderRadius: BorderRadius.circular(26),
-            border: Border.all(color: Colors.white, width: 4),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x220B5357),
-                blurRadius: 14,
-                offset: Offset(0, 6),
-              ),
-            ],
-          ),
-          padding: const EdgeInsets.all(10),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Flexible(child: SubjectPicto(subject: subject, size: 88)),
-              const SizedBox(height: 8),
-              Text(
-                subject.title[lang] ?? subject.title['fr']!,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  height: 1.15,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Color.alphaBlend(
+                    color.withValues(alpha: 0.12),
+                    const Color(0xFFFFFCF7),
+                  ),
+                  borderRadius: BorderRadius.circular(26),
+                  border: Border.all(color: Colors.white, width: 4),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x220B5357),
+                      blurRadius: 14,
+                      offset: Offset(0, 6),
+                    ),
+                  ],
+                ),
+                padding: const EdgeInsets.all(10),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Flexible(child: SubjectPicto(subject: subject, size: 88)),
+                    const SizedBox(height: 8),
+                    Text(
+                      subject.title[lang] ?? subject.title['fr']!,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        height: 1.15,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+            if (grade != null)
+              PositionedDirectional(
+                top: 8,
+                end: 8,
+                child: GradeBadge(grade: grade),
+              ),
+          ],
         ),
       ),
     );

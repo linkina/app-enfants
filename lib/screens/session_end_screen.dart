@@ -6,6 +6,7 @@ import '../models/badges.dart';
 import '../models/content.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/grade.dart';
 import '../widgets/mascot.dart';
 import '../widgets/scenery.dart';
 import 'exercise_screen.dart';
@@ -91,8 +92,10 @@ class _SessionEndScreenState extends State<SessionEndScreen> {
                     ),
                     const SizedBox(width: 10),
                     _Stat(
-                      label: context.tr('xpWon'),
-                      value: '+${r.xp}',
+                      label: context.tr('gradeWord'),
+                      value: r.total == 0
+                          ? '–'
+                          : '${formatGrade(r.correct / r.total * 20)}/20',
                       color: const Color(0xFF4C6FD8),
                     ),
                     const SizedBox(width: 10),
@@ -187,6 +190,7 @@ class _Stat extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
+              fontFamily: kNumberFont,
               color: color,
               fontSize: 22,
               fontWeight: FontWeight.w800,
@@ -287,6 +291,7 @@ class StreakScreen extends StatelessWidget {
                                 child: Text(
                                   '${day.day}',
                                   style: TextStyle(
+                                    fontFamily: kNumberFont,
                                     color: active
                                         ? AppColors.ink
                                         : Colors.white,

@@ -54,6 +54,9 @@ ThemeData buildTheme() {
 
 const kRadius = 20.0;
 
+/// Police des chiffres (points, notes, séries).
+const kNumberFont = 'Fredoka';
+
 BoxDecoration cardDecoration({Color color = Colors.white, Color? border}) =>
     BoxDecoration(
       color: color,

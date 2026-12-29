@@ -390,6 +390,41 @@ class Tr {
       'fr': 'Leçons faites',
       'en': 'Lessons done',
     },
+    'myLevel': {'ar': 'مستواي', 'fr': 'Mon niveau', 'en': 'My level'},
+    'toDiscover': {
+      'ar': 'لم يبدأ بعد',
+      'fr': 'à découvrir',
+      'en': 'to discover',
+    },
+    'statGrade': {
+      'ar': 'المستوى العام',
+      'fr': 'Niveau global',
+      'en': 'Overall level',
+    },
+    'statPerfect': {
+      'ar': 'سلاسل كاملة',
+      'fr': 'Sans-faute',
+      'en': 'Perfect series',
+    },
+    'gradeWord': {'ar': 'النقطة', 'fr': 'Note', 'en': 'Grade'},
+    'gVeryGood': {
+      'ar': 'إتقان ممتاز',
+      'fr': 'Très bonne maîtrise',
+      'en': 'Excellent mastery',
+    },
+    'gGood': {'ar': 'إتقان جيد', 'fr': 'Bonne maîtrise', 'en': 'Good mastery'},
+    'gOk': {'ar': 'مُرضٍ', 'fr': 'Satisfaisant', 'en': 'Satisfactory'},
+    'gFragile': {'ar': 'غير ثابت بعد', 'fr': 'Fragile', 'en': 'Fragile'},
+    'gRework': {
+      'ar': 'يحتاج إلى مراجعة',
+      'fr': 'À retravailler',
+      'en': 'Needs work',
+    },
+    'weekChange': {
+      'ar': 'هذا الأسبوع: {d}',
+      'fr': 'Cette semaine : {d}',
+      'en': 'This week: {d}',
+    },
     'statXp': {'ar': 'نقاط الخبرة', 'fr': 'Points d\'XP', 'en': 'XP points'},
     'statCoins': {'ar': 'قطع نقدية', 'fr': 'Pièces', 'en': 'Coins'},
     'statStars': {'ar': 'نجوم', 'fr': 'Étoiles', 'en': 'Stars'},
@@ -479,7 +514,7 @@ class Tr {
     },
     'lessonsOf': {
       'ar': '{a} من {b} دروس',
-      'fr': '{a} leçon(s) sur {b}',
+      'fr': '{a} sur {b} leçons faites',
       'en': '{a} of {b} lessons',
     },
     'avgScore': {

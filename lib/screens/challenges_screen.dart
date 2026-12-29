@@ -73,8 +73,8 @@ class ChallengesScreen extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(
                           c.value >= c.goal
-                              ? '${context.tr('done')} · +${c.xp} XP'
-                              : '${c.value.clamp(0, c.goal)}/${c.goal} · ${context.tr('reward')} +${c.xp} XP',
+                              ? context.tr('done')
+                              : '${c.value.clamp(0, c.goal)}/${c.goal}',
                           style: const TextStyle(
                             color: AppColors.muted,
                             fontWeight: FontWeight.w700,

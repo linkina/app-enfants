@@ -13,6 +13,7 @@ Future<void> main() async {
   final state = AppState();
   final repo = ContentRepository();
   await Future.wait([state.load(), repo.load(), Notifications.init()]);
+  AppState.lessonSubject = repo.lessonSubject;
   runApp(FanousApp(state: state, repo: repo));
 }
 

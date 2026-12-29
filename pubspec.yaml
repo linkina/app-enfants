@@ -40,3 +40,10 @@ flutter:
           weight: 700
         - asset: assets/fonts/BalooBhaijaan2-ExtraBold.ttf
           weight: 800
+    # Chiffres : les chiffres de Baloo sont irréguliers en gros et en gras.
+    - family: Fredoka
+      fonts:
+        - asset: assets/fonts/Fredoka-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Fredoka-Bold.ttf
+          weight: 700

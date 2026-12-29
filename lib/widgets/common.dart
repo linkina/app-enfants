@@ -397,7 +397,8 @@ class StatChip extends StatelessWidget {
         Text(
           value,
           style: TextStyle(
-            fontWeight: FontWeight.w800,
+            fontFamily: kNumberFont,
+            fontWeight: FontWeight.w700,
             fontSize: valueSize,
             height: 1.1,
           ),

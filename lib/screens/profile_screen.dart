@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/grade.dart';
 import '../widgets/mascot.dart';
 import '../widgets/profile_switcher.dart';
 import '../widgets/scenery.dart';
@@ -27,8 +28,21 @@ class ProfileScreen extends StatelessWidget {
         '${app.lessonsDone}',
         'statLessons',
       ),
-      (xpIcon(24), '${app.xp}', 'statXp'),
-      (coinIcon(24), '${app.coins}', 'statCoins'),
+      (
+        Icon(
+          Icons.insights_rounded,
+          color: app.overallGrade == null
+              ? AppColors.muted
+              : gradeColor(app.overallGrade!),
+        ),
+        app.overallGrade == null ? '–' : '${formatGrade(app.overallGrade!)}/20',
+        'statGrade',
+      ),
+      (
+        const Icon(Icons.verified_rounded, color: AppColors.good),
+        '${app.perfectSessions}',
+        'statPerfect',
+      ),
       (
         const Icon(Icons.star_rounded, color: AppColors.saffron, size: 28),
         '${app.totalStars}',
@@ -87,6 +101,7 @@ class ProfileScreen extends StatelessWidget {
                           Text(
                             s.$2,
                             style: const TextStyle(
+                              fontFamily: kNumberFont,
                               fontSize: 21,
                               fontWeight: FontWeight.w800,
                               height: 1.1,

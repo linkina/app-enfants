@@ -8,11 +8,14 @@ import '../models/content.dart';
 import '../services/notifications.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/grade.dart';
 import '../widgets/scenery.dart';
 
 /// Espace parents, protégé par une petite question de calcul.
 class ParentsScreen extends StatefulWidget {
-  const ParentsScreen({super.key});
+  /// Pour les tests : ouvre directement le tableau de bord.
+  final bool unlocked;
+  const ParentsScreen({super.key, this.unlocked = false});
   @override
   State<ParentsScreen> createState() => _ParentsScreenState();
 }
@@ -27,6 +30,17 @@ class _ParentsScreenState extends State<ParentsScreen> {
   void initState() {
     super.initState();
     _newQuestion();
+    if (widget.unlocked) {
+      unlocked = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          final f = context.repo.allSubjects(context.app.level);
+          setState(() {
+            subjects = f;
+          });
+        }
+      });
+    }
   }
 
   void _newQuestion() {
@@ -133,6 +147,56 @@ class _ParentsScreenState extends State<ParentsScreen> {
           style: const TextStyle(
             color: AppColors.muted,
             fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: cardDecoration(),
+          child: Row(
+            children: [
+              Icon(
+                Icons.insights_rounded,
+                size: 36,
+                color: app.overallGrade == null
+                    ? AppColors.muted
+                    : gradeColor(app.overallGrade!),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.tr('statGrade'),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 17,
+                      ),
+                    ),
+                    Text(
+                      app.overallGrade == null
+                          ? context.tr('toDiscover')
+                          : '${context.tr(gradeLevelKey(app.overallGrade!))}${(app.weekChange('_all')?.abs() ?? 0) < 0.25 ? '' : '\n${context.tr('weekChange', {'d': '${app.weekChange('_all')! > 0 ? '+' : ''}${formatGrade(app.weekChange('_all')!, precise: true, lang: lang)}'})}'}',
+                      style: const TextStyle(
+                        color: AppColors.muted,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (app.overallGrade != null)
+                Text(
+                  '${formatGrade(app.overallGrade!, precise: true, lang: lang)}/20',
+                  style: TextStyle(
+                    fontFamily: kNumberFont,
+                    fontSize: 26,
+                    fontWeight: FontWeight.w700,
+                    color: gradeColor(app.overallGrade!),
+                  ),
+                ),
+            ],
           ),
         ),
         const SizedBox(height: 12),
@@ -410,18 +474,9 @@ class _ParentsScreenState extends State<ParentsScreen> {
     final played = c.lessons
         .where((l) => (app.lessons[l.id]?.plays ?? 0) > 0)
         .toList();
-    final avg = played.isEmpty
-        ? 0
-        : (played
-                      .map(
-                        (l) =>
-                            app.lessons[l.id]!.total / app.lessons[l.id]!.plays,
-                      )
-                      .reduce((a, b) => a + b) /
-                  played.length *
-                  100)
-              .round();
     final color = AppColors.fromHex(s.color);
+    final grade = app.subjectGrade(s.id);
+    final change = app.weekChange(s.id);
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
@@ -453,16 +508,39 @@ class _ParentsScreenState extends State<ParentsScreen> {
                 Text(
                   played.isEmpty
                       ? context.tr('notStarted')
-                      : '${context.tr('lessonsOf', {'a': played.length, 'b': c.lessons.length})} · ${context.tr('avgScore', {'n': avg})}',
+                      : context.tr('lessonsOf', {
+                          'a': played.length,
+                          'b': c.lessons.length,
+                        }),
                   style: const TextStyle(
                     color: AppColors.muted,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
+                if (grade != null)
+                  Text(
+                    '${context.tr(gradeLevelKey(grade))}${change == null || change.abs() < 0.25 ? '' : '\n${context.tr('weekChange', {'d': '${change > 0 ? '+' : ''}${formatGrade(change, precise: true, lang: lang)}'})}'}',
+                    style: TextStyle(
+                      color: gradeColor(grade),
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
               ],
             ),
           ),
+          const SizedBox(width: 8),
+          if (grade != null)
+            Text(
+              '${formatGrade(grade, precise: true, lang: lang)}/20',
+              style: TextStyle(
+                fontFamily: kNumberFont,
+                fontSize: 19,
+                fontWeight: FontWeight.w700,
+                color: gradeColor(grade),
+              ),
+            ),
         ],
       ),
     );

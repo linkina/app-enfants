@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/content.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/grade.dart';
 import '../widgets/scenery.dart';
 import '../widgets/mascot.dart';
 import 'exercise_screen.dart';
@@ -45,7 +46,17 @@ class _SubjectScreenState extends State<SubjectScreen> {
         actions: [
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 12),
-            child: StatChip(icon: xpIcon(18), value: '${app.xp}'),
+            child: app.subjectGrade(widget.subject.id) == null
+                ? const SizedBox()
+                : StatChip(
+                    icon: Icon(
+                      Icons.insights_rounded,
+                      size: 18,
+                      color: gradeColor(app.subjectGrade(widget.subject.id)!),
+                    ),
+                    value:
+                        '${formatGrade(app.subjectGrade(widget.subject.id)!)}/20',
+                  ),
           ),
         ],
       ),

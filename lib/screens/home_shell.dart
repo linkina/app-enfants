@@ -44,11 +44,15 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   Widget build(BuildContext context) {
+    final challengesLeft = context.app.dailyChallenges
+        .where((c) => c.value < c.goal)
+        .length;
     final pages = [
       HomeScreen(
         streakKey: streakKey,
         challengeKey: challengeKey,
         subjectsKey: subjectsKey,
+        onOpenChallenges: () => setState(() => tab = 3),
       ),
       const LibraryScreen(),
       const RewardsScreen(),
@@ -113,7 +117,12 @@ class _HomeShellState extends State<HomeShell> {
                       label: context.tr('navRewards'),
                     ),
                     NavigationDestination(
-                      icon: const Icon(Icons.flag_rounded),
+                      icon: Badge(
+                        isLabelVisible: challengesLeft > 0,
+                        backgroundColor: const Color(0xFFE53935),
+                        label: Text('$challengesLeft'),
+                        child: const Icon(Icons.flag_rounded),
+                      ),
                       label: context.tr('navChallenges'),
                     ),
                     NavigationDestination(

@@ -214,8 +214,6 @@ class _ReviewScreenState extends State<ReviewScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  StatChip(icon: xpIcon(20), value: '+5'),
-                  const SizedBox(width: 10),
                   StatChip(
                     icon: const Icon(Icons.timer_rounded, size: 18),
                     value: formatDuration(watch.elapsed.inSeconds),

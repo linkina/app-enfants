@@ -39,6 +39,10 @@ Future<void> _loadFonts() async {
     'assets/fonts/BalooBhaijaan2-Bold.ttf',
     'assets/fonts/BalooBhaijaan2-ExtraBold.ttf',
   ]);
+  await load('Fredoka', [
+    'assets/fonts/Fredoka-SemiBold.ttf',
+    'assets/fonts/Fredoka-Bold.ttf',
+  ]);
   final icons =
       '${Platform.environment['FLUTTER_ROOT'] ?? '/opt/flutter'}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
   if (File(icons).existsSync()) await load('MaterialIcons', [icons]);
@@ -53,6 +57,7 @@ void main() {
     await _loadFonts();
     repo = ContentRepository();
     await repo.load();
+    AppState.lessonSubject = repo.lessonSubject;
   });
 
   test('tout le contenu se charge', () async {
@@ -409,5 +414,91 @@ void main() {
     s.streak = 2;
     await tester.pumpWidget(FanousApp(state: s, repo: repo));
     await shot(tester, '21_accueil_allume');
+  });
+
+  test('notes : leçon, matière et niveau global', () async {
+    final s = await makeState();
+    final fr = repo.lessonSubject.entries
+        .where((e) => e.value == 'cm2-francais')
+        .map((e) => e.key)
+        .toList();
+    final ar = repo.lessonSubject.entries
+        .where((e) => e.value == 'cm2-arabe')
+        .map((e) => e.key)
+        .toList();
+    expect(s.overallGrade, isNull);
+    // 4 séries sur la même leçon : seules les 3 dernières comptent.
+    for (final c in [2, 10, 10, 10]) {
+      s.recordSession(
+        subjectId: 'cm2-francais',
+        lessonId: fr[0],
+        correct: c,
+        total: 10,
+        seconds: 30,
+      );
+    }
+    expect(s.lessons[fr[0]]!.grade, closeTo(20, 0.01));
+    s.recordSession(
+      subjectId: 'cm2-francais',
+      lessonId: fr[1],
+      correct: 6,
+      total: 10,
+      seconds: 30,
+    );
+    expect(s.subjectGrade('cm2-francais'), closeTo(16, 0.01));
+    s.recordSession(
+      subjectId: 'cm2-arabe',
+      lessonId: ar[0],
+      correct: 5,
+      total: 10,
+      seconds: 30,
+    );
+    expect(s.overallGrade, closeTo(13, 0.01));
+    expect(s.badges, contains('grade16'));
+  });
+
+  testWidgets('accueil avec des notes', (tester) async {
+    phone(tester);
+    final s = await makeState(lang: 'fr');
+    for (final (sub, c) in [
+      ('cm2-francais', 9),
+      ('cm2-arabe', 7),
+      ('cm2-anglais', 10),
+    ]) {
+      final id = repo.lessonSubject.entries
+          .firstWhere((e) => e.value == sub)
+          .key;
+      s.recordSession(
+        subjectId: sub,
+        lessonId: id,
+        correct: c,
+        total: 10,
+        seconds: 40,
+      );
+    }
+    await tester.pumpWidget(FanousApp(state: s, repo: repo));
+    await shot(tester, '22_accueil_notes');
+    await tester.tap(find.text('Profil').last);
+    await shot(tester, '23_profil_notes');
+  });
+
+  testWidgets('espace parents avec des notes', (tester) async {
+    phone(tester);
+    final s = await makeState(lang: 'fr');
+    for (final (sub, c) in [('cm2-francais', 9), ('cm2-arabe', 7)]) {
+      final id = repo.lessonSubject.entries
+          .firstWhere((e) => e.value == sub)
+          .key;
+      s.recordSession(
+        subjectId: sub,
+        lessonId: id,
+        correct: c,
+        total: 10,
+        seconds: 40,
+      );
+    }
+    s.gradeHistory['2026-12-01'] = {'cm2-francais': 15, '_all': 13};
+    await tester.pumpWidget(wrap(s, const ParentsScreen(unlocked: true)));
+    await shot(tester, '24_parents_notes');
   });
 }

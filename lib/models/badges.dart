@@ -44,16 +44,16 @@ final List<BadgeDef> allBadges = [
     'fr': '15 leçons',
     'en': '15 lessons',
   }, (s) => s.lessonsDone >= 15),
-  BadgeDef('xp500', BadgeCat.progress, Icons.bolt_rounded, {
-    'ar': '500 نقطة',
-    'fr': '500 XP',
-    'en': '500 XP',
-  }, (s) => s.xp >= 500),
-  BadgeDef('xp2000', BadgeCat.progress, Icons.rocket_launch_rounded, {
-    'ar': '2000 نقطة',
-    'fr': '2 000 XP',
-    'en': '2,000 XP',
-  }, (s) => s.xp >= 2000),
+  BadgeDef('grade16', BadgeCat.progress, Icons.trending_up_rounded, {
+    'ar': '16 في مادة',
+    'fr': '16 dans une matière',
+    'en': '16 in a subject',
+  }, (s) => s.anyGrade16),
+  BadgeDef('grade18', BadgeCat.progress, Icons.rocket_launch_rounded, {
+    'ar': '18 في مادة',
+    'fr': '18 dans une matière',
+    'en': '18 in a subject',
+  }, (s) => s.anyGrade18),
   BadgeDef('perfect', BadgeCat.performance, Icons.workspace_premium_rounded, {
     'ar': 'سلسلة كاملة',
     'fr': 'Sans faute',
