@@ -333,3 +333,52 @@ class ImageBackground extends StatelessWidget {
     ],
   );
 }
+
+/// Texture discrète pour les cartes foncées : halo clair en haut, petites
+/// étoiles et points à peine visibles.
+class SoftTexturePainter extends CustomPainter {
+  const SoftTexturePainter();
+  @override
+  void paint(Canvas canvas, Size s) {
+    final halo = Offset(s.width * 0.85, -s.height * 0.2);
+    canvas.drawCircle(
+      halo,
+      s.width * 0.55,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            Colors.white.withValues(alpha: 0.12),
+            Colors.white.withValues(alpha: 0),
+          ],
+        ).createShader(Rect.fromCircle(center: halo, radius: s.width * 0.55)),
+    );
+    final dot = Paint()..color = Colors.white.withValues(alpha: 0.07);
+    const step = 18.0;
+    for (var y = 6.0; y < s.height; y += step) {
+      final shift = ((y / step).floor().isEven) ? 0.0 : step / 2;
+      for (var x = 6.0 + shift; x < s.width; x += step) {
+        canvas.drawCircle(Offset(x, y), 1.3, dot);
+      }
+    }
+    final star = Paint()
+      ..color = const Color(0xFFFFE9A6).withValues(alpha: 0.35);
+    for (final p in const [
+      Offset(0.93, 0.18),
+      Offset(0.62, 0.12),
+      Offset(0.97, 0.75),
+    ]) {
+      final c = Offset(p.dx * s.width, p.dy * s.height);
+      final path = Path()
+        ..moveTo(c.dx, c.dy - 5)
+        ..quadraticBezierTo(c.dx, c.dy, c.dx + 5, c.dy)
+        ..quadraticBezierTo(c.dx, c.dy, c.dx, c.dy + 5)
+        ..quadraticBezierTo(c.dx, c.dy, c.dx - 5, c.dy)
+        ..quadraticBezierTo(c.dx, c.dy, c.dx, c.dy - 5)
+        ..close();
+      canvas.drawPath(path, star);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}

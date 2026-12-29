@@ -188,10 +188,12 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
       Expanded(
         child: Center(
           child: i == 2
-              ? const LanternArt(height: 230, leaves: true)
-              : Mascot(
-                  size: 260,
-                  pose: i == 3 ? MascotPose.cheer : MascotPose.lantern,
+              ? const LanternArt(height: 230, leaves: true, animate: true)
+              : Floating(
+                  child: Mascot(
+                    size: 260,
+                    pose: i == 3 ? MascotPose.cheer : MascotPose.lantern,
+                  ),
                 ),
         ),
       ),

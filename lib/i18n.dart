@@ -305,10 +305,15 @@ class Tr {
       'fr': 'Ta lanterne brille !',
       'en': 'Your lantern shines!',
     },
+    'streakDay1': {
+      'ar': 'يوم واحد متتالٍ',
+      'fr': '1 jour d\'affilée',
+      'en': '1 day in a row',
+    },
     'streakDays': {
       'ar': '{n} يوم متتالٍ',
-      'fr': '{n} jour(s) d\'affilée',
-      'en': '{n} day(s) in a row',
+      'fr': '{n} jours d\'affilée',
+      'en': '{n} days in a row',
     },
     'streakText': {
       'ar': 'رائع! عد غدًا ليبقى فانوسك مضيئًا.',

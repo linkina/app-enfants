@@ -192,7 +192,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Spacer(),
-              const Center(
+              const PopIn(
                 child: Mascot(size: 250, pose: MascotPose.cheerBooks),
               ),
               const SizedBox(height: 8),

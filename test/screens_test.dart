@@ -12,6 +12,7 @@ import 'package:fanous/screens/session_end_screen.dart';
 import 'package:fanous/screens/subject_screen.dart';
 import 'package:fanous/theme.dart';
 import 'package:fanous/widgets/common.dart';
+import 'package:fanous/widgets/mascot.dart';
 import 'package:fanous/widgets/profile_switcher.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -48,6 +49,7 @@ void main() {
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
+    Motion.enabled = false;
     await _loadFonts();
     repo = ContentRepository();
     await repo.load();

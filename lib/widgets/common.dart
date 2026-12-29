@@ -366,11 +366,13 @@ class StatChip extends StatelessWidget {
   final Widget icon;
   final String value;
   final Color background;
+  final double valueSize;
   const StatChip({
     super.key,
     required this.icon,
     required this.value,
     this.background = Colors.white,
+    this.valueSize = 15,
   });
   @override
   Widget build(BuildContext context) => Container(
@@ -394,7 +396,11 @@ class StatChip extends StatelessWidget {
         const SizedBox(width: 5),
         Text(
           value,
-          style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            fontSize: valueSize,
+            height: 1.1,
+          ),
         ),
       ],
     ),

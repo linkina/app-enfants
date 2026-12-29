@@ -50,7 +50,7 @@ class _SessionEndScreenState extends State<SessionEndScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const Spacer(),
-                Center(
+                PopIn(
                   child: Mascot(
                     size: 210,
                     pose: r.stars >= 2
@@ -220,7 +220,9 @@ class StreakScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const Spacer(),
-                const Center(child: LanternArt(height: 190, glow: true)),
+                const Center(
+                  child: LanternArt(height: 190, glow: true, animate: true),
+                ),
                 const SizedBox(height: 12),
                 Text(
                   context.tr('streakTitle'),
@@ -232,7 +234,9 @@ class StreakScreen extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  context.tr('streakDays', {'n': app.currentStreak}),
+                  app.currentStreak == 1
+                      ? context.tr('streakDay1')
+                      : context.tr('streakDays', {'n': app.currentStreak}),
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: Colors.white,

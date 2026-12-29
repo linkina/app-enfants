@@ -63,8 +63,9 @@ class HomeScreen extends StatelessWidget {
             Container(
               key: streakKey,
               child: StatChip(
-                icon: LanternIcon(size: 16, light: app.litToday ? 1 : 0),
+                icon: LanternIcon(size: 15, light: app.litToday ? 1 : 0),
                 value: '${app.currentStreak}',
+                valueSize: 24,
                 background: app.litToday
                     ? AppColors.saffronLight
                     : Colors.white,
@@ -83,63 +84,81 @@ class HomeScreen extends StatelessWidget {
         const SizedBox(height: 16),
         Container(
           key: challengeKey,
-          padding: const EdgeInsets.all(16),
+          clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(kRadius),
-          ),
-          child: Row(
-            children: [
-              const Mascot(size: 84),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.saffron,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Text(
-                        context.tr('dailyChallenge'),
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.ink,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      context.tr('dailyChallengeText'),
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    ProgressBar(
-                      value: good.value / good.goal,
-                      color: AppColors.saffron,
-                      height: 8,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      '${good.value.clamp(0, good.goal)}/${good.goal} · ${context.tr('reward')} +${good.xp} XP',
-                      style: const TextStyle(
-                        color: Color(0xFFD6EFEE),
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF14807F), Color(0xFF0B5A5E)],
+            ),
+            borderRadius: BorderRadius.circular(kRadius + 4),
+            border: Border.all(color: Colors.white, width: 3),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x330B5357),
+                blurRadius: 16,
+                offset: Offset(0, 6),
               ),
             ],
+          ),
+          child: CustomPaint(
+            painter: const SoftTexturePainter(),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  const Floating(amplitude: 5, child: Mascot(size: 84)),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.saffron,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            context.tr('dailyChallenge'),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.ink,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          context.tr('dailyChallengeText'),
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        ProgressBar(
+                          value: good.value / good.goal,
+                          color: AppColors.saffron,
+                          height: 8,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          '${good.value.clamp(0, good.goal)}/${good.goal} · ${context.tr('reward')} +${good.xp} XP',
+                          style: const TextStyle(
+                            color: Color(0xFFD6EFEE),
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
         const SizedBox(height: 20),
