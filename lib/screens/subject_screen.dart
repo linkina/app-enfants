@@ -157,13 +157,8 @@ class _SubjectScreenState extends State<SubjectScreen> {
                       separatorBuilder: (_, _) => const SizedBox(height: 12),
                       itemBuilder: (context, i) {
                         final lesson = lessons[i];
-                        final idx = content.lessons.indexOf(lesson);
-                        final unlocked =
-                            idx < 2 ||
-                            (app.lessons[content.lessons[idx - 1].id]?.plays ??
-                                    0) >
-                                0 ||
-                            (app.lessons[lesson.id]?.plays ?? 0) > 0;
+                        // Toutes les leçons sont ouvertes (choix de Sarah).
+                        const unlocked = true;
                         final domainTitle =
                             content.domains
                                 .where((d) => d.id == lesson.domain)
