@@ -18,7 +18,7 @@ class _SplashGateState extends State<SplashGate>
     with SingleTickerProviderStateMixin {
   late final AnimationController c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 3400),
+    duration: const Duration(milliseconds: 6200),
   );
   bool done = !Motion.enabled;
 
@@ -39,7 +39,7 @@ class _SplashGateState extends State<SplashGate>
   }
 
   void skip() {
-    if (c.value < 0.86) {
+    if (c.value < 0.9) {
       c.animateTo(1, duration: const Duration(milliseconds: 350));
     }
   }
@@ -70,24 +70,33 @@ class _SplashGateState extends State<SplashGate>
     final h = size.height;
     final unit = math.min(size.width, h * 0.62);
 
-    final drop = _iv(t, 0.0, 0.28, Curves.easeOutBack); // la lanterne descend
-    final swing = math.sin(t * 14) * 0.18 * (1 - _iv(t, 0.2, 0.55));
-    final lit = _iv(t, 0.28, 0.38, Curves.easeOut); // elle s'allume
-    final day = _iv(t, 0.36, 0.58, Curves.easeInOut); // le jour se lève
-    final burst = _iv(t, 0.30, 0.62, Curves.easeOut); // étoiles
-    final jump = _iv(t, 0.46, 0.70); // Layth bondit
-    final logo = _iv(t, 0.62, 0.84, Curves.elasticOut); // le logo rebondit
-    final out = _iv(t, 0.88, 1.0, Curves.easeIn); // fondu vers l'app
+    // Le spectacle dure environ 4,5 s, puis l'image reste un peu avant le
+    // fondu vers l'app.
+    final a = (t / 0.72).clamp(0.0, 1.0);
+    final drop = _iv(a, 0.0, 0.32, Curves.easeOutBack); // la lanterne descend
+    final swing = math.sin(a * 16) * 0.18 * (1 - _iv(a, 0.25, 0.65));
+    final lit = _iv(a, 0.33, 0.45, Curves.easeOut); // elle s'allume
+    final day = _iv(a, 0.43, 0.68, Curves.easeInOut); // le jour se lève
+    final burst = _iv(a, 0.36, 0.74, Curves.easeOut); // étoiles
+    final jump = _iv(a, 0.55, 0.83); // Layth bondit
+    final logo = _iv(a, 0.76, 1.0, Curves.elasticOut); // le logo rebondit
+    final out = _iv(t, 0.9, 1.0, Curves.easeIn); // fondu vers l'app
 
     // Saut de Layth : monte, dépasse un peu, retombe en s'écrasant.
     final jumpY = jump == 0
         ? 1.0
         : (1 - Curves.easeOutBack.transform(jump)) +
               math.sin(jump * math.pi) * -0.25;
-    final squash = 1 + math.sin(_iv(t, 0.66, 0.76) * math.pi) * 0.08;
+    final squash = 1 + math.sin(_iv(a, 0.79, 0.9) * math.pi) * 0.08;
 
     final lanternH = unit * 0.36;
     final lanternTop = -lanternH + drop * (h * 0.14 + lanternH);
+    // Le logo se place à égale distance de la lanterne et de Layth.
+    final laythH = unit * 0.5;
+    final logoH = unit * 0.4;
+    final lanternBottom = h * 0.14 + lanternH;
+    final laythTop = h - h * 0.04 - laythH;
+    final logoTop = (lanternBottom + laythTop) / 2 - logoH / 2;
 
     return Opacity(
       opacity: 1 - out,
@@ -112,7 +121,7 @@ class _SplashGateState extends State<SplashGate>
               child: Opacity(
                 opacity: lit * (1 - day * 0.4),
                 child: Transform.scale(
-                  scale: 0.6 + lit * 0.4 + math.sin(t * 20) * 0.03,
+                  scale: 0.6 + lit * 0.4 + math.sin(t * 30) * 0.03,
                   child: const DecoratedBox(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
@@ -178,7 +187,7 @@ class _SplashGateState extends State<SplashGate>
                 transform: Matrix4.diagonal3Values(squash, 2 - squash, 1),
                 child: Image.asset(
                   'assets/images/layth_bravo.webp',
-                  height: unit * 0.5,
+                  height: laythH,
                 ),
               ),
             ),
@@ -187,16 +196,13 @@ class _SplashGateState extends State<SplashGate>
           Positioned(
             left: 0,
             right: 0,
-            top: h * 0.36,
+            top: logoTop,
             child: Center(
               child: Transform.scale(
                 scale: logo,
                 child: Transform.rotate(
                   angle: (1 - logo) * -0.3,
-                  child: Image.asset(
-                    'assets/images/logo.webp',
-                    height: unit * 0.4,
-                  ),
+                  child: Image.asset('assets/images/logo.webp', height: logoH),
                 ),
               ),
             ),

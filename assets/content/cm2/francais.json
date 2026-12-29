@@ -981,6 +981,1729 @@
    ]
   },
   {
+   "id": "fr-pc-participe",
+   "domain": "conjugaison",
+   "title": "Le participe passé des verbes",
+   "summary": "Le participe passé, c'est la 2e partie du passé composé : j'ai mangé, je suis parti.\n\n1er groupe (-er) et aller → -é : chanté, acheté, payé, appelé, allé.\n2e groupe (finir) → -i : fini, choisi, grandi.\n3e groupe :\n• -i : parti, sorti, dormi, ri, suivi\n• -u : venu, vu, lu, bu, couru, voulu, pu, su, dû, cru, reçu, attendu, répondu\n• -is : pris, mis, appris • -it : dit, écrit, fait, conduit\n• -ert : ouvert, offert • -int : peint, éteint\nPar cœur : être → été ; avoir → eu ; naître → né ; mourir → mort.\n\nAstuce de la lettre muette : mets le participe au féminin pour entendre la dernière lettre. Une photo prise → pris ; une phrase dite → dit ; une porte ouverte → ouvert.",
+   "exercises": [
+    {
+     "type": "match",
+     "prompt": "Relie chaque verbe à son participe passé.",
+     "pairs": [
+      [
+       "jouer",
+       "joué"
+      ],
+      [
+       "grandir",
+       "grandi"
+      ],
+      [
+       "ouvrir",
+       "ouvert"
+      ],
+      [
+       "courir",
+       "couru"
+      ]
+     ],
+     "explain": "jouer (1er groupe) → -é ; grandir (2e groupe) → -i ; ouvrir → ouvert ; courir → couru."
+    },
+    {
+     "type": "match",
+     "prompt": "Relie chaque verbe à son participe passé.",
+     "pairs": [
+      [
+       "vouloir",
+       "voulu"
+      ],
+      [
+       "devoir",
+       "dû"
+      ],
+      [
+       "savoir",
+       "su"
+      ],
+      [
+       "recevoir",
+       "reçu"
+      ]
+     ],
+     "explain": "Ces verbes finissent en -u : voulu, dû, su, reçu."
+    },
+    {
+     "type": "match",
+     "prompt": "Relie chaque verbe à son participe passé.",
+     "pairs": [
+      [
+       "offrir",
+       "offert"
+      ],
+      [
+       "rire",
+       "ri"
+      ],
+      [
+       "suivre",
+       "suivi"
+      ],
+      [
+       "croire",
+       "cru"
+      ]
+     ],
+     "explain": "offrir → offert, comme ouvrir → ouvert. rire → ri, suivre → suivi, croire → cru."
+    },
+    {
+     "type": "match",
+     "prompt": "Relie chaque verbe à son participe passé.",
+     "pairs": [
+      [
+       "attendre",
+       "attendu"
+      ],
+      [
+       "répondre",
+       "répondu"
+      ],
+      [
+       "conduire",
+       "conduit"
+      ],
+      [
+       "éteindre",
+       "éteint"
+      ]
+     ],
+     "explain": "attendre, répondre → -u ; conduire → conduit (une voiture conduite) ; éteindre → éteint (une lampe éteinte)."
+    },
+    {
+     "type": "fill",
+     "prompt": "Trouve la lettre muette.",
+     "text": "Une photo prise → j'ai pri___",
+     "answers": [
+      "s"
+     ],
+     "choices": [
+      "t",
+      "x"
+     ],
+     "explain": "Au féminin on entend « prise » : le participe est pris, avec un s."
+    },
+    {
+     "type": "fill",
+     "prompt": "Trouve la lettre muette.",
+     "text": "Une phrase dite → j'ai di___",
+     "answers": [
+      "t"
+     ],
+     "choices": [
+      "s",
+      "x"
+     ],
+     "explain": "Au féminin on entend « dite » : le participe est dit, avec un t."
+    },
+    {
+     "type": "fill",
+     "prompt": "Trouve la lettre muette.",
+     "text": "Une tarte faite → j'ai fai___",
+     "answers": [
+      "t"
+     ],
+     "choices": [
+      "s",
+      "x"
+     ],
+     "explain": "Au féminin on entend « faite » : le participe est fait."
+    },
+    {
+     "type": "fill",
+     "prompt": "Trouve la lettre muette.",
+     "text": "Une table mise → j'ai mi___",
+     "answers": [
+      "s"
+     ],
+     "choices": [
+      "t",
+      "x"
+     ],
+     "explain": "Au féminin on entend « mise » : le participe est mis."
+    },
+    {
+     "type": "fill",
+     "prompt": "Trouve la lettre muette.",
+     "text": "Une lettre écrite → j'ai écri___",
+     "answers": [
+      "t"
+     ],
+     "choices": [
+      "s",
+      "x"
+     ],
+     "explain": "Au féminin on entend « écrite » : le participe est écrit."
+    },
+    {
+     "type": "fill",
+     "prompt": "Trouve la lettre muette.",
+     "text": "Une porte peinte → j'ai pein___",
+     "answers": [
+      "t"
+     ],
+     "choices": [
+      "s",
+      "d"
+     ],
+     "explain": "Au féminin on entend « peinte » : le participe est peint."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le participe passé du verbe ouvrir ?",
+     "options": [
+      "ouvert",
+      "ouvri",
+      "ouvru"
+     ],
+     "answer": 0,
+     "explain": "On dit j'ai ouvert (une porte ouverte), jamais « ouvri »."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le participe passé du verbe venir ?",
+     "options": [
+      "venu",
+      "veni",
+      "venit"
+     ],
+     "answer": 0,
+     "explain": "On dit je suis venu, jamais « veni »."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le participe passé du verbe prendre ?",
+     "options": [
+      "pris",
+      "prendu",
+      "prit"
+     ],
+     "answer": 0,
+     "explain": "On dit j'ai pris (une photo prise). « prit » n'est pas un participe."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le participe passé du verbe être ?",
+     "options": [
+      "été",
+      "étu",
+      "êté"
+     ],
+     "answer": 0,
+     "explain": "À connaître par cœur : être → été. J'ai été malade."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le participe passé du verbe avoir ?",
+     "options": [
+      "eu",
+      "avu",
+      "eut"
+     ],
+     "answer": 0,
+     "explain": "À connaître par cœur : avoir → eu. Tu as eu de la chance."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le participe passé du verbe naître ?",
+     "options": [
+      "né",
+      "naît",
+      "naissu"
+     ],
+     "answer": 0,
+     "explain": "À connaître par cœur : naître → né. Je suis né en mai."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Participe des verbes en -er",
+     "back": "-é : chanté, acheté, payé"
+    },
+    {
+     "front": "Participe de finir, choisir",
+     "back": "-i : fini, choisi"
+    },
+    {
+     "front": "prendre, mettre",
+     "back": "pris, mis (une photo prise)"
+    },
+    {
+     "front": "dire, faire, écrire",
+     "back": "dit, fait, écrit (une phrase dite)"
+    },
+    {
+     "front": "ouvrir, offrir",
+     "back": "ouvert, offert"
+    },
+    {
+     "front": "être, avoir, naître",
+     "back": "été, eu, né"
+    }
+   ]
+  },
+  {
+   "id": "fr-pc-auxiliaire",
+   "domain": "conjugaison",
+   "title": "Avoir ou être ?",
+   "summary": "La plupart des verbes prennent avoir : j'ai mangé, j'ai couru, j'ai sauté, j'ai dormi.\n\nPrennent être les verbes qui disent qu'on va d'un endroit à un autre ou qu'on change d'état. On les apprend par paires :\naller / venir – arriver / partir – entrer / sortir – monter / descendre – naître / mourir\n+ tomber, rester, devenir, revenir, rentrer, retourner.\n\nAttention : courir, sauter, nager, marcher, grimper bougent aussi, mais prennent avoir : il a couru, il a grimpé.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Avec quel auxiliaire se conjugue ce verbe au passé composé ?",
+     "options": [
+      "être",
+      "avoir"
+     ],
+     "answer": 0,
+     "explain": "Tomber est dans la liste des verbes avec être : il est tombé.",
+     "text": "tomber"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Avec quel auxiliaire se conjugue ce verbe au passé composé ?",
+     "options": [
+      "avoir",
+      "être"
+     ],
+     "answer": 0,
+     "explain": "Sauter bouge, mais prend avoir : il a sauté.",
+     "text": "sauter"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Avec quel auxiliaire se conjugue ce verbe au passé composé ?",
+     "options": [
+      "être",
+      "avoir"
+     ],
+     "answer": 0,
+     "explain": "Monter va avec descendre : il est monté.",
+     "text": "monter"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Avec quel auxiliaire se conjugue ce verbe au passé composé ?",
+     "options": [
+      "avoir",
+      "être"
+     ],
+     "answer": 0,
+     "explain": "Nager prend avoir : elle a nagé.",
+     "text": "nager"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Avec quel auxiliaire se conjugue ce verbe au passé composé ?",
+     "options": [
+      "être",
+      "avoir"
+     ],
+     "answer": 0,
+     "explain": "Rentrer est dans la liste : nous sommes rentrés.",
+     "text": "rentrer"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Avec quel auxiliaire se conjugue ce verbe au passé composé ?",
+     "options": [
+      "avoir",
+      "être"
+     ],
+     "answer": 0,
+     "explain": "Rire prend avoir : ils ont ri.",
+     "text": "rire"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Avec quel auxiliaire se conjugue ce verbe au passé composé ?",
+     "options": [
+      "être",
+      "avoir"
+     ],
+     "answer": 0,
+     "explain": "Devenir dit un changement d'état : il est devenu grand.",
+     "text": "devenir"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Avec quel auxiliaire se conjugue ce verbe au passé composé ?",
+     "options": [
+      "avoir",
+      "être"
+     ],
+     "answer": 0,
+     "explain": "Dormir prend avoir : le bébé a dormi.",
+     "text": "dormir"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Avec quel auxiliaire se conjugue ce verbe au passé composé ?",
+     "options": [
+      "être",
+      "avoir"
+     ],
+     "answer": 0,
+     "explain": "Retourner est dans la liste : elle est retournée à l'école.",
+     "text": "retourner"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Avec quel auxiliaire se conjugue ce verbe au passé composé ?",
+     "options": [
+      "avoir",
+      "être"
+     ],
+     "answer": 0,
+     "explain": "Marcher bouge, mais prend avoir : nous avons marché.",
+     "text": "marcher"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Avec quel auxiliaire se conjugue ce verbe au passé composé ?",
+     "options": [
+      "être",
+      "avoir"
+     ],
+     "answer": 0,
+     "explain": "Arriver va avec partir : ils sont arrivés.",
+     "text": "arriver"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Avec quel auxiliaire se conjugue ce verbe au passé composé ?",
+     "options": [
+      "avoir",
+      "être"
+     ],
+     "answer": 0,
+     "explain": "Crier prend avoir : tu as crié.",
+     "text": "crier"
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec avoir ou être au présent.",
+     "text": "Les cigognes ___ revenues au printemps.",
+     "answers": [
+      "sont"
+     ],
+     "choices": [
+      "ont"
+     ],
+     "explain": "Revenir prend être : elles sont revenues."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec avoir ou être au présent.",
+     "text": "J' ___ jeté les papiers à la poubelle.",
+     "answers": [
+      "ai"
+     ],
+     "choices": [
+      "suis"
+     ],
+     "explain": "Jeter prend avoir : j'ai jeté."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec avoir ou être au présent.",
+     "text": "Nous ___ nés à Tanger.",
+     "answers": [
+      "sommes"
+     ],
+     "choices": [
+      "avons"
+     ],
+     "explain": "Naître prend être : nous sommes nés."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec avoir ou être au présent.",
+     "text": "Tu ___ dit la vérité.",
+     "answers": [
+      "as"
+     ],
+     "choices": [
+      "es"
+     ],
+     "explain": "Dire prend avoir : tu as dit."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec avoir ou être au présent.",
+     "text": "Le chat ___ grimpé sur le mur.",
+     "answers": [
+      "a"
+     ],
+     "choices": [
+      "est"
+     ],
+     "explain": "Grimper bouge, mais prend avoir : le chat a grimpé."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète avec avoir ou être au présent.",
+     "text": "Ma sœur ___ née en avril.",
+     "answers": [
+      "est"
+     ],
+     "choices": [
+      "a"
+     ],
+     "explain": "Naître prend être : elle est née."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Courir se conjugue avec être, car on bouge.",
+     "answer": false,
+     "explain": "Faux : courir prend avoir. On dit il a couru."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Verbes avec être (par paires)",
+     "back": "aller/venir, arriver/partir, entrer/sortir, monter/descendre, naître/mourir"
+    },
+    {
+     "front": "Et aussi avec être",
+     "back": "tomber, rester, devenir, revenir, rentrer, retourner"
+    },
+    {
+     "front": "courir, sauter, nager, marcher, grimper",
+     "back": "avec avoir : il a couru"
+    },
+    {
+     "front": "La plupart des verbes",
+     "back": "avec avoir : j'ai mangé"
+    }
+   ]
+  },
+  {
+   "id": "fr-pc-accord",
+   "domain": "conjugaison",
+   "title": "L'accord du participe passé",
+   "summary": "Avec être, le participe s'accorde avec le sujet, comme un adjectif :\nIl est parti. Elle est partie. Ils sont partis. Elles sont parties.\nUn garçon et une fille ensemble → masculin pluriel : Mon oncle et ma tante sont venus.\n\nAvec avoir, le participe ne s'accorde pas avec le sujet :\nIl a dansé. Elle a dansé. Elles ont dansé.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Choisis la bonne forme.",
+     "options": [
+      "partie",
+      "parti",
+      "parties",
+      "partis"
+     ],
+     "answer": 0,
+     "explain": "Avec être, on accorde : ma tante = féminin singulier → partie.",
+     "text": "Ma tante est (parti)."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Choisis la bonne forme.",
+     "options": [
+      "tombés",
+      "tombé",
+      "tombées"
+     ],
+     "answer": 0,
+     "explain": "Avec être : les garçons = masculin pluriel → tombés.",
+     "text": "Les garçons sont (tombé)."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Choisis la bonne forme.",
+     "options": [
+      "dansé",
+      "dansées",
+      "dansés"
+     ],
+     "answer": 0,
+     "explain": "Avec avoir, pas d'accord avec le sujet : elles ont dansé.",
+     "text": "Mes sœurs ont (dansé)."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Choisis la bonne forme.",
+     "options": [
+      "restée",
+      "resté",
+      "restés"
+     ],
+     "answer": 0,
+     "explain": "Avec être : la porte = féminin singulier → restée.",
+     "text": "La porte est (resté) ouverte."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Choisis la bonne forme.",
+     "options": [
+      "arrivées",
+      "arrivés",
+      "arrivé"
+     ],
+     "answer": 0,
+     "explain": "Avec être : deux femmes = féminin pluriel → arrivées.",
+     "text": "Ma mère et ma grand-mère sont (arrivé)."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Choisis la bonne forme.",
+     "options": [
+      "venus",
+      "venues",
+      "venu"
+     ],
+     "answer": 0,
+     "explain": "Un homme et une femme ensemble → masculin pluriel : venus.",
+     "text": "Mon oncle et ma tante sont (venu)."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Choisis la bonne forme.",
+     "options": [
+      "venus",
+      "venu"
+     ],
+     "answer": 0,
+     "explain": "Avec être : les enfants = pluriel → venus.",
+     "text": "Les enfants sont (venu) à la fête."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "sont parties",
+      "sont partis",
+      "ont parti"
+     ],
+     "answer": 0,
+     "explain": "Partir prend être ; mes cousines = féminin pluriel → parties.",
+     "text": "Mes cousines (partir) en vacances."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "sont sorties",
+      "ont sorti",
+      "sont sortis"
+     ],
+     "answer": 0,
+     "explain": "Sortir prend être ; les filles = féminin pluriel → sorties.",
+     "text": "Les filles (sortir) dans la cour."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "sommes allés",
+      "sommes allé",
+      "avons allé"
+     ],
+     "answer": 0,
+     "explain": "Aller prend être ; nous = des garçons → allés.",
+     "text": "Hier, nous (aller) au souk. (nous = des garçons)"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "est allée",
+      "est allé",
+      "a allé"
+     ],
+     "answer": 0,
+     "explain": "Aller prend être ; elle = féminin → allée.",
+     "text": "Elle (aller) au parc."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "est restée",
+      "est resté",
+      "a resté"
+     ],
+     "answer": 0,
+     "explain": "Rester prend être ; ma cousine = féminin → restée.",
+     "text": "Ma cousine (rester) chez nous."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "« Elles ont dansées » est juste.",
+     "answer": false,
+     "explain": "Faux : avec avoir, pas d'accord. On écrit elles ont dansé."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Accord avec être",
+     "back": "comme un adjectif : elle est partie, ils sont partis"
+    },
+    {
+     "front": "Accord avec avoir",
+     "back": "pas d'accord avec le sujet : elles ont dansé"
+    },
+    {
+     "front": "Un garçon et une fille",
+     "back": "masculin pluriel : ils sont venus"
+    }
+   ]
+  },
+  {
+   "id": "fr-pc-pieges",
+   "domain": "conjugaison",
+   "title": "Les pièges du passé composé",
+   "summary": "La méthode en 4 étapes :\n1. Je trouve le sujet : « Qui est-ce qui … ? »\n2. Je choisis l'auxiliaire : avoir, ou être pour les verbes de la liste.\n3. Je conjugue l'auxiliaire au présent : ai, as, a, avons, avez, ont / suis, es, est, sommes, êtes, sont.\n4. J'écris le participe passé. Avec être, j'ajoute e, s ou es si le sujet est féminin ou pluriel.\n\nLes pièges :\n• -é ou -er ? Après avoir ou être : -é (il a mangé). Après un autre verbe : -er (il va manger). Astuce : remplace par « vendre ». Il a vendu → -é ; il va vendre → -er.\n• Pas de « prit », « mit », « dis » : j'ai pris, j'ai mis, j'ai dit.\n• Ne pas inventer : ouvert (pas « ouvri »), venu (pas « veni »), pris (pas « prendu »).\n• Avec elle ou elles et être, pense à l'accord : elle est allée.",
+   "exercises": [
+    {
+     "type": "fill",
+     "prompt": "-é ou -er ?",
+     "text": "Il a mang___ une pomme.",
+     "answers": [
+      "é"
+     ],
+     "choices": [
+      "er"
+     ],
+     "explain": "Après avoir : -é. Astuce : il a vendu → mangé."
+    },
+    {
+     "type": "fill",
+     "prompt": "-é ou -er ?",
+     "text": "Il va mang___ une pomme.",
+     "answers": [
+      "er"
+     ],
+     "choices": [
+      "é"
+     ],
+     "explain": "Après un autre verbe : -er. Astuce : il va vendre → manger."
+    },
+    {
+     "type": "fill",
+     "prompt": "-é ou -er ?",
+     "text": "Nous avons jou___ au ballon.",
+     "answers": [
+      "é"
+     ],
+     "choices": [
+      "er"
+     ],
+     "explain": "Après avoir : -é. Nous avons vendu → joué."
+    },
+    {
+     "type": "fill",
+     "prompt": "-é ou -er ?",
+     "text": "Je dois rang___ ma chambre.",
+     "answers": [
+      "er"
+     ],
+     "choices": [
+      "é"
+     ],
+     "explain": "Après « dois » : -er. Je dois vendre → ranger."
+    },
+    {
+     "type": "fill",
+     "prompt": "-é ou -er ?",
+     "text": "Tu as regard___ un film.",
+     "answers": [
+      "é"
+     ],
+     "choices": [
+      "er"
+     ],
+     "explain": "Après avoir : -é. Tu as vendu → regardé."
+    },
+    {
+     "type": "fill",
+     "prompt": "-é ou -er ?",
+     "text": "Elle veut chant___ une chanson.",
+     "answers": [
+      "er"
+     ],
+     "choices": [
+      "é"
+     ],
+     "explain": "Après « veut » : -er. Elle veut vendre → chanter."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quelle phrase est juste ?",
+     "options": [
+      "Nous avons mangé à midi.",
+      "Nous sommes mangé à midi.",
+      "Nous avons manger à midi."
+     ],
+     "answer": 0,
+     "explain": "Manger prend avoir, et le participe finit par -é."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quelle phrase est juste ?",
+     "options": [
+      "Elle est allée au parc.",
+      "Elle est allé au parc.",
+      "Elle a allée au parc."
+     ],
+     "answer": 0,
+     "explain": "Aller prend être ; avec elle, on accorde : allée."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quelle phrase est juste ?",
+     "options": [
+      "Ils sont partis très tôt.",
+      "Ils ont partis très tôt.",
+      "Ils sont parti très tôt."
+     ],
+     "answer": 0,
+     "explain": "Partir prend être, et on accorde avec ils : partis."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quelle phrase est juste ?",
+     "options": [
+      "J'ai pris mon goûter.",
+      "J'ai prit mon goûter.",
+      "J'ai prendu mon goûter."
+     ],
+     "answer": 0,
+     "explain": "Le participe de prendre est pris."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quelle phrase est juste ?",
+     "options": [
+      "Tu as ouvert la fenêtre.",
+      "Tu as ouvri la fenêtre.",
+      "Tu es ouvert la fenêtre."
+     ],
+     "answer": 0,
+     "explain": "Ouvrir prend avoir, et son participe est ouvert."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Mets la phrase au passé composé.",
+     "options": [
+      "J'ai rangé ma chambre.",
+      "Je suis rangé ma chambre.",
+      "J'ai ranger ma chambre."
+     ],
+     "answer": 0,
+     "explain": "Ranger prend avoir : j'ai rangé.",
+     "text": "Je range ma chambre."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Mets la phrase au passé composé.",
+     "options": [
+      "Nous avons écrit une carte.",
+      "Nous avons écrivu une carte.",
+      "Nous sommes écrits une carte."
+     ],
+     "answer": 0,
+     "explain": "Écrire prend avoir ; participe écrit (une lettre écrite).",
+     "text": "Nous écrivons une carte."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Mets la phrase au passé composé.",
+     "options": [
+      "Mes sœurs sont allées au hammam.",
+      "Mes sœurs ont allé au hammam.",
+      "Mes sœurs sont allés au hammam."
+     ],
+     "answer": 0,
+     "explain": "Aller prend être ; mes sœurs = féminin pluriel → allées.",
+     "text": "Mes sœurs vont au hammam."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Mets la phrase au passé composé.",
+     "options": [
+      "Vous avez fait un gâteau.",
+      "Vous avez faites un gâteau.",
+      "Vous êtes fait un gâteau."
+     ],
+     "answer": 0,
+     "explain": "Faire prend avoir : vous avez fait.",
+     "text": "Vous faites un gâteau."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Mets la phrase au passé composé.",
+     "options": [
+      "Mon cousin est tombé dans la cour.",
+      "Mon cousin a tombé dans la cour.",
+      "Mon cousin est tomber dans la cour."
+     ],
+     "answer": 0,
+     "explain": "Tomber prend être : il est tombé.",
+     "text": "Mon cousin tombe dans la cour."
+    },
+    {
+     "type": "order",
+     "prompt": "Remets les étapes de la méthode dans l'ordre.",
+     "items": [
+      "Je trouve le sujet",
+      "Je choisis avoir ou être",
+      "Je conjugue l'auxiliaire au présent",
+      "J'écris le participe passé et j'accorde"
+     ],
+     "explain": "Sujet, auxiliaire, auxiliaire au présent, puis participe passé."
+    }
+   ],
+   "cards": [
+    {
+     "front": "-é ou -er ?",
+     "back": "Remplace par vendre : vendu → -é ; vendre → -er"
+    },
+    {
+     "front": "prit, mit, dis ?",
+     "back": "Non : j'ai pris, j'ai mis, j'ai dit"
+    },
+    {
+     "front": "ouvri, veni, prendu ?",
+     "back": "Non : ouvert, venu, pris"
+    },
+    {
+     "front": "La méthode en 4 étapes",
+     "back": "sujet → auxiliaire → auxiliaire au présent → participe (+ accord avec être)"
+    }
+   ]
+  },
+  {
+   "id": "fr-pc-controle",
+   "domain": "conjugaison",
+   "title": "Contrôle : le passé composé",
+   "summary": "Le passé composé dit une action passée et terminée : Hier, j'ai joué au football.\n\nauxiliaire avoir ou être au présent + participe passé\n\nAvec avoir : j'ai mangé, tu as mangé, il a mangé, nous avons mangé, vous avez mangé, ils ont mangé.\nAvec être : je suis parti(e), tu es parti(e), il est parti / elle est partie, nous sommes parti(e)s, vous êtes parti(e)(s), ils sont partis / elles sont parties.\n\nChaque série tire 10 questions au hasard parmi plus de 40 : refais-la pour t'entraîner encore.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "avons appelé",
+      "avons appellé",
+      "sommes appelés"
+     ],
+     "answer": 0,
+     "explain": "Appeler prend avoir. Au participe, un seul l : appelé.",
+     "text": "Nous (appeler) notre grand-mère."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "est tombé",
+      "a tombé",
+      "est tombés"
+     ],
+     "answer": 0,
+     "explain": "Tomber prend être : le chat est tombé.",
+     "text": "Le chat (tomber) du toit."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "as compris",
+      "as comprit",
+      "as comprendu"
+     ],
+     "answer": 0,
+     "explain": "Comprendre se termine comme prendre : compris.",
+     "text": "Tu (comprendre) l'exercice ?"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "avons fini",
+      "avons finit",
+      "sommes finis"
+     ],
+     "answer": 0,
+     "explain": "Finir (2e groupe) → fini, avec avoir.",
+     "text": "Nous (finir) nos devoirs."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "est venue",
+      "a venu",
+      "est venu"
+     ],
+     "answer": 0,
+     "explain": "Venir prend être ; ma tante = féminin → venue.",
+     "text": "Ma tante (venir) déjeuner."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "ai attendu",
+      "ai attendi",
+      "suis attendu"
+     ],
+     "answer": 0,
+     "explain": "Attendre → attendu, avec avoir.",
+     "text": "J' (attendre) le bus longtemps."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "ont choisi",
+      "ont choisit",
+      "sont choisis"
+     ],
+     "answer": 0,
+     "explain": "Choisir (2e groupe) → choisi.",
+     "text": "Ils (choisir) un jeu."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "sont arrivées",
+      "ont arrivé",
+      "sont arrivés"
+     ],
+     "answer": 0,
+     "explain": "Arriver prend être ; mes sœurs = féminin pluriel → arrivées.",
+     "text": "Mes sœurs (arriver) en retard."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "a mis",
+      "a mit",
+      "est mise"
+     ],
+     "answer": 0,
+     "explain": "Mettre → mis (une table mise), avec avoir.",
+     "text": "Elle (mettre) sa robe bleue."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "a nettoyé",
+      "a nettoié",
+      "est nettoyée"
+     ],
+     "answer": 0,
+     "explain": "Nettoyer (1er groupe) → nettoyé, avec un y.",
+     "text": "Ma mère (nettoyer) la cuisine."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "a éteint",
+      "a éteindu",
+      "a éteindé"
+     ],
+     "answer": 0,
+     "explain": "Éteindre → éteint (une lampe éteinte).",
+     "text": "Papa (éteindre) la lumière."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "avez pu",
+      "avez pouvu",
+      "êtes pu"
+     ],
+     "answer": 0,
+     "explain": "Pouvoir → pu, avec avoir.",
+     "text": "Vous (pouvoir) venir ?"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "a fondu",
+      "a fondi",
+      "est fondue"
+     ],
+     "answer": 0,
+     "explain": "Fondre → fondu, avec avoir.",
+     "text": "La glace (fondre) au soleil."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "a lu",
+      "a lit",
+      "a lisu"
+     ],
+     "answer": 0,
+     "explain": "Lire → lu.",
+     "text": "Elle (lire) une bande dessinée."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "as peint",
+      "as peindu",
+      "as peindé"
+     ],
+     "answer": 0,
+     "explain": "Peindre → peint (une porte peinte).",
+     "text": "Tu (peindre) un beau paysage."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "avons écrit",
+      "avons écrivu",
+      "avons écri"
+     ],
+     "answer": 0,
+     "explain": "Écrire → écrit (une lettre écrite).",
+     "text": "Nous (écrire) un poème."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "avons ouvert",
+      "avons ouvri",
+      "sommes ouverts"
+     ],
+     "answer": 0,
+     "explain": "Ouvrir → ouvert.",
+     "text": "Nous (ouvrir) les fenêtres."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "avons été",
+      "sommes été",
+      "avons étés"
+     ],
+     "answer": 0,
+     "explain": "Être se conjugue avec avoir : nous avons été.",
+     "text": "Nous (être) très contents."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "ai dû",
+      "ai du",
+      "ai devu"
+     ],
+     "answer": 0,
+     "explain": "Devoir → dû, avec un accent circonflexe.",
+     "text": "Je (devoir) partir tôt."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "avez découvert",
+      "avez découvri",
+      "êtes découverts"
+     ],
+     "answer": 0,
+     "explain": "Découvrir se termine comme ouvrir : découvert.",
+     "text": "Vous (découvrir) un trésor !"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "est né",
+      "a né",
+      "a naît"
+     ],
+     "answer": 0,
+     "explain": "Naître prend être : il est né.",
+     "text": "Mon petit frère (naître) en 2020."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "avez payé",
+      "avez paié",
+      "êtes payés"
+     ],
+     "answer": 0,
+     "explain": "Payer → payé, avec un y.",
+     "text": "Vous (payer) le taxi."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "ont offert",
+      "ont offri",
+      "sont offerts"
+     ],
+     "answer": 0,
+     "explain": "Offrir → offert.",
+     "text": "Mes parents m' (offrir) un vélo."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "ont reçu",
+      "ont recevu",
+      "ont reçus"
+     ],
+     "answer": 0,
+     "explain": "Recevoir → reçu, avec une cédille.",
+     "text": "Mes amis (recevoir) une médaille."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "a dormi",
+      "a dormit",
+      "est dormi"
+     ],
+     "answer": 0,
+     "explain": "Dormir → dormi, avec avoir.",
+     "text": "Le bébé (dormir) toute la nuit."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "ont promis",
+      "ont promit",
+      "sont promis"
+     ],
+     "answer": 0,
+     "explain": "Promettre se termine comme mettre : promis.",
+     "text": "Les élèves (promettre) d'être sages."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "as eu",
+      "as avu",
+      "es eu"
+     ],
+     "answer": 0,
+     "explain": "Avoir → eu : tu as eu.",
+     "text": "Tu (avoir) de la chance."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "ai vu",
+      "ai vi",
+      "suis vu"
+     ],
+     "answer": 0,
+     "explain": "Voir → vu.",
+     "text": "J' (voir) un arc-en-ciel."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "as perdu",
+      "as perdi",
+      "es perdu"
+     ],
+     "answer": 0,
+     "explain": "Perdre → perdu.",
+     "text": "Tu (perdre) ta gomme."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "est venu",
+      "a venu",
+      "est venue"
+     ],
+     "answer": 0,
+     "explain": "Venir prend être : le facteur est venu.",
+     "text": "Le facteur (venir) ce matin."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "ont bu",
+      "ont boivu",
+      "ont bus"
+     ],
+     "answer": 0,
+     "explain": "Boire → bu.",
+     "text": "Ils (boire) du lait."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "a préparé",
+      "a préparer",
+      "est préparé"
+     ],
+     "answer": 0,
+     "explain": "Préparer prend avoir : a préparé, avec -é.",
+     "text": "Hier soir, papa (préparer) un tajine."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "avons bu",
+      "avons boivu",
+      "sommes bus"
+     ],
+     "answer": 0,
+     "explain": "Boire → bu.",
+     "text": "Nous (boire) du jus d'orange."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "sont venues",
+      "ont venu",
+      "sont venus"
+     ],
+     "answer": 0,
+     "explain": "Venir prend être ; mes amies = féminin pluriel → venues.",
+     "text": "Mes amies (venir) à mon anniversaire."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "sont descendus",
+      "ont descendu",
+      "sont descendu"
+     ],
+     "answer": 0,
+     "explain": "Descendre prend être ; deux garçons → descendus.",
+     "text": "Mon cousin et son père (descendre) au marché."
+    },
+    {
+     "type": "match",
+     "prompt": "Relie chaque pronom à la fin de la phrase.",
+     "pairs": [
+      [
+       "Je",
+       "suis rentré à la maison."
+      ],
+      [
+       "Ils",
+       "ont ouvert les cadeaux."
+      ],
+      [
+       "Vous",
+       "avez gagné le match."
+      ]
+     ],
+     "explain": "Je suis, ils ont, vous avez."
+    },
+    {
+     "type": "match",
+     "prompt": "Relie chaque pronom à la fin de la phrase.",
+     "pairs": [
+      [
+       "Tu",
+       "es tombé de ton vélo."
+      ],
+      [
+       "Nous",
+       "sommes restés à la maison."
+      ],
+      [
+       "Elle",
+       "a acheté du pain."
+      ]
+     ],
+     "explain": "Tu es, nous sommes, elle a."
+    },
+    {
+     "type": "match",
+     "prompt": "Conjugue avec « vous » (plusieurs garçons).",
+     "pairs": [
+      [
+       "courir",
+       "avez couru"
+      ],
+      [
+       "revenir",
+       "êtes revenus"
+      ],
+      [
+       "écrire",
+       "avez écrit"
+      ],
+      [
+       "sortir",
+       "êtes sortis"
+      ]
+     ],
+     "explain": "Revenir et sortir prennent être (accord : -s) ; courir et écrire prennent avoir."
+    },
+    {
+     "type": "match",
+     "prompt": "Conjugue avec « elle ».",
+     "pairs": [
+      [
+       "aller",
+       "est allée"
+      ],
+      [
+       "envoyer",
+       "a envoyé"
+      ],
+      [
+       "entrer",
+       "est entrée"
+      ],
+      [
+       "peindre",
+       "a peint"
+      ]
+     ],
+     "explain": "Aller et entrer prennent être (accord : -e) ; envoyer et peindre prennent avoir."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "elle est descendue",
+      "elle a descendu",
+      "elle est descendu"
+     ],
+     "answer": 0,
+     "explain": "Descendre prend être ; elle → descendue.",
+     "text": "Descendre, avec elle"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "tu as mis",
+      "tu as mit",
+      "tu es mis"
+     ],
+     "answer": 0,
+     "explain": "Mettre → mis, avec avoir.",
+     "text": "Mettre, avec tu"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "ils sont partis",
+      "ils ont parti",
+      "ils sont parti"
+     ],
+     "answer": 0,
+     "explain": "Partir prend être ; ils → partis.",
+     "text": "Partir, avec ils"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "vous avez fait",
+      "vous avez faites",
+      "vous êtes fait"
+     ],
+     "answer": 0,
+     "explain": "Faire → fait, avec avoir.",
+     "text": "Faire, avec vous"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au passé composé.",
+     "options": [
+      "elle a été",
+      "elle est été",
+      "elle a étée"
+     ],
+     "answer": 0,
+     "explain": "Être se conjugue avec avoir : elle a été.",
+     "text": "Être, avec elle"
+    }
+   ],
+   "cards": [
+    {
+     "front": "Passé composé =",
+     "back": "avoir ou être au présent + participe passé"
+    },
+    {
+     "front": "avoir au présent",
+     "back": "ai, as, a, avons, avez, ont"
+    },
+    {
+     "front": "être au présent",
+     "back": "suis, es, est, sommes, êtes, sont"
+    },
+    {
+     "front": "appeler au passé composé",
+     "back": "j'ai appelé (un seul l)"
+    }
+   ]
+  },
+  {
+   "id": "fr-present-pieges",
+   "domain": "conjugaison",
+   "title": "Le présent : les verbes qui piègent",
+   "summary": "payer, nettoyer, essuyer, envoyer, employer : y devient i devant e, es, e, ent.\nje nettoie, ils envoient, mais nous nettoyons. (payer : je paie ou je paye.)\n\nappeler, jeter, épeler : on double le l ou le t devant e, es, e, ent.\nj'appelle, ils jettent, mais nous appelons.\n\nacheter, lever, peser : e devient è devant e, es, e, ent.\nj'achète, il lève, mais nous achetons.\n\n2e groupe (finir, rougir, choisir) : -is, -is, -it, -issons, -issez, -issent.\n\nfaire, dire : avec vous, -tes : vous faites, vous dites.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au présent.",
+     "options": [
+      "ils nettoient",
+      "ils nettoyent",
+      "ils nettoie"
+     ],
+     "answer": 0,
+     "explain": "Devant -ent, y devient i : ils nettoient.",
+     "text": "Ils (nettoyer)"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au présent.",
+     "options": [
+      "tu appelles",
+      "tu apelles",
+      "tu appeles"
+     ],
+     "answer": 0,
+     "explain": "Devant -es, on double le l : tu appelles.",
+     "text": "Tu (appeler)"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au présent.",
+     "options": [
+      "nous jetons",
+      "nous jettons",
+      "nous jetez"
+     ],
+     "answer": 0,
+     "explain": "Avec nous, on ne double pas le t : nous jetons.",
+     "text": "Nous (jeter)"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au présent.",
+     "options": [
+      "elle achète",
+      "elle achete",
+      "elle achette"
+     ],
+     "answer": 0,
+     "explain": "Devant -e, e devient è : elle achète.",
+     "text": "Elle (acheter)"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au présent.",
+     "options": [
+      "vous faites",
+      "vous faisez",
+      "vous fait"
+     ],
+     "answer": 0,
+     "explain": "Faire avec vous : vous faites.",
+     "text": "Vous (faire)"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au présent.",
+     "options": [
+      "il rougit",
+      "il rougi",
+      "il rougie"
+     ],
+     "answer": 0,
+     "explain": "2e groupe, avec il : -it. Il rougit.",
+     "text": "Il (rougir)"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au présent.",
+     "options": [
+      "nous finissons",
+      "nous finons",
+      "nous finisons"
+     ],
+     "answer": 0,
+     "explain": "2e groupe, avec nous : -issons.",
+     "text": "Nous (finir)"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au présent.",
+     "options": [
+      "ils envoient",
+      "ils envoyent",
+      "ils envoyez"
+     ],
+     "answer": 0,
+     "explain": "Devant -ent, y devient i : ils envoient.",
+     "text": "Ils (envoyer)"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au présent.",
+     "options": [
+      "vous dites",
+      "vous disez",
+      "vous dit"
+     ],
+     "answer": 0,
+     "explain": "Dire avec vous : vous dites.",
+     "text": "Vous (dire)"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au présent.",
+     "options": [
+      "ils essuient",
+      "ils essuyent",
+      "ils essuye"
+     ],
+     "answer": 0,
+     "explain": "Devant -ent, y devient i : ils essuient.",
+     "text": "Ils (essuyer)"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au présent.",
+     "options": [
+      "nous achetons",
+      "nous achètons",
+      "nous achettons"
+     ],
+     "answer": 0,
+     "explain": "Avec nous, pas d'accent : nous achetons.",
+     "text": "Nous (acheter)"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au présent.",
+     "options": [
+      "elle jette",
+      "elle jete",
+      "elle jète"
+     ],
+     "answer": 0,
+     "explain": "Devant -e, on double le t : elle jette.",
+     "text": "Elle (jeter)"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au présent.",
+     "options": [
+      "il épelle",
+      "il épele",
+      "il épèle"
+     ],
+     "answer": 0,
+     "explain": "Devant -e, on double le l : il épelle.",
+     "text": "Il (épeler)"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au présent.",
+     "options": [
+      "tu lèves",
+      "tu leves",
+      "tu lèvez"
+     ],
+     "answer": 0,
+     "explain": "Devant -es, e devient è : tu lèves.",
+     "text": "Tu (lever)"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au présent.",
+     "options": [
+      "ils choisissent",
+      "ils choisient",
+      "ils choisisent"
+     ],
+     "answer": 0,
+     "explain": "2e groupe, avec ils : -issent.",
+     "text": "Ils (choisir)"
+    },
+    {
+     "type": "qcm",
+     "prompt": "Conjugue au présent.",
+     "options": [
+      "j'emploie",
+      "j'employe",
+      "j'emploit"
+     ],
+     "answer": 0,
+     "explain": "Devant -e, y devient i : j'emploie.",
+     "text": "J' (employer)"
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Avec nous, on garde le y : nous nettoyons.",
+     "answer": true,
+     "explain": "Vrai : y devient i seulement devant e, es, e, ent."
+    }
+   ],
+   "cards": [
+    {
+     "front": "nettoyer, envoyer, essuyer",
+     "back": "y → i devant e : je nettoie, ils envoient"
+    },
+    {
+     "front": "appeler, jeter",
+     "back": "double l ou t : j'appelle, ils jettent"
+    },
+    {
+     "front": "acheter, lever",
+     "back": "e → è : j'achète, il lève"
+    },
+    {
+     "front": "faire, dire avec vous",
+     "back": "vous faites, vous dites"
+    },
+    {
+     "front": "finir au présent",
+     "back": "finis, finis, finit, finissons, finissez, finissent"
+    }
+   ]
+  },
+  {
    "id": "fr-ses-ces",
    "domain": "orthographe",
    "title": "ses / ces et mais / mes",
