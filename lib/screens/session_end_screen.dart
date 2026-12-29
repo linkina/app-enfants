@@ -44,7 +44,8 @@ class _SessionEndScreenState extends State<SessionEndScreen> {
     return Scaffold(
       body: SceneBackground(
         scene: Scene.sand,
-        child: SafeArea(
+        child: PageArea(
+          maxWidth: 600,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 16, 24, 20),
             child: Column(
@@ -217,7 +218,8 @@ class StreakScreen extends StatelessWidget {
       backgroundColor: const Color(0xFF1E2A6B),
       body: SceneBackground(
         scene: Scene.night,
-        child: SafeArea(
+        child: PageArea(
+          maxWidth: 600,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 16, 24, 20),
             child: Column(

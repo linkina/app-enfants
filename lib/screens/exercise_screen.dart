@@ -221,7 +221,8 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
         body: ImageBackground(
           asset: subjectBackground(widget.subject),
           veil: 0.6,
-          child: SafeArea(
+          child: PageArea(
+            maxWidth: 680,
             child: Column(
               children: [
                 Padding(

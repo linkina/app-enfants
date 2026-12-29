@@ -78,7 +78,7 @@ class ProfileScreen extends StatelessWidget {
         ),
         const SizedBox(height: 18),
         GridView.count(
-          crossAxisCount: 2,
+          crossAxisCount: MediaQuery.sizeOf(context).width >= 700 ? 3 : 2,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: 10,

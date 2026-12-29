@@ -207,7 +207,7 @@ class HomeScreen extends StatelessWidget {
           key: subjectsKey,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          crossAxisCount: 2,
+          crossAxisCount: MediaQuery.sizeOf(context).width >= 700 ? 4 : 2,
           mainAxisSpacing: 12,
           crossAxisSpacing: 12,
           childAspectRatio: 1.15,

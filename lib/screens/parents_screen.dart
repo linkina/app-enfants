@@ -68,7 +68,10 @@ class _ParentsScreenState extends State<ParentsScreen> {
           style: const TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
-      body: unlocked ? _dashboard(context) : _gate(context),
+      body: PageArea(
+        maxWidth: 720,
+        child: unlocked ? _dashboard(context) : _gate(context),
+      ),
     );
   }
 

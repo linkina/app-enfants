@@ -212,90 +212,93 @@ class LessonSheetsScreen extends StatelessWidget {
           style: const TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
-      body: FutureBuilder<SubjectContent>(
-        future: context.repo.subject(subject),
-        builder: (context, snap) {
-          if (!snap.hasData) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          final c = snap.data!;
-          if (c.lessons.isEmpty) {
-            return Center(
-              child: Text(
-                context.tr('levelSoon'),
-                style: const TextStyle(fontSize: 17),
-              ),
-            );
-          }
-          return ListView.separated(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-            itemCount: c.lessons.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 12),
-            itemBuilder: (context, i) {
-              final l = c.lessons[i];
-              final domain =
-                  c.domains
-                      .where((d) => d.id == l.domain)
-                      .map((d) => d.title)
-                      .firstOrNull ??
-                  '';
-              return Container(
-                padding: const EdgeInsets.all(16),
-                decoration: cardDecoration(),
-                child: Directionality(
-                  textDirection: dir,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  domain,
-                                  style: TextStyle(
-                                    color: color,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                Text(
-                                  l.title,
-                                  style: const TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w800,
-                                    height: 1.2,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          IconButton(
-                            tooltip: 'Écouter',
-                            onPressed: () => Speaker.say(
-                              '${l.title}. ${l.summary}',
-                              subject.lang,
-                            ),
-                            icon: const Icon(
-                              Icons.volume_up_rounded,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        l.summary,
-                        style: const TextStyle(fontSize: 16, height: 1.5),
-                      ),
-                    ],
-                  ),
+      body: PageArea(
+        maxWidth: 760,
+        child: FutureBuilder<SubjectContent>(
+          future: context.repo.subject(subject),
+          builder: (context, snap) {
+            if (!snap.hasData) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            final c = snap.data!;
+            if (c.lessons.isEmpty) {
+              return Center(
+                child: Text(
+                  context.tr('levelSoon'),
+                  style: const TextStyle(fontSize: 17),
                 ),
               );
-            },
-          );
-        },
+            }
+            return ListView.separated(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+              itemCount: c.lessons.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 12),
+              itemBuilder: (context, i) {
+                final l = c.lessons[i];
+                final domain =
+                    c.domains
+                        .where((d) => d.id == l.domain)
+                        .map((d) => d.title)
+                        .firstOrNull ??
+                    '';
+                return Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: cardDecoration(),
+                  child: Directionality(
+                    textDirection: dir,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    domain,
+                                    style: TextStyle(
+                                      color: color,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  Text(
+                                    l.title,
+                                    style: const TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w800,
+                                      height: 1.2,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            IconButton(
+                              tooltip: 'Écouter',
+                              onPressed: () => Speaker.say(
+                                '${l.title}. ${l.summary}',
+                                subject.lang,
+                              ),
+                              icon: const Icon(
+                                Icons.volume_up_rounded,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          l.summary,
+                          style: const TextStyle(fontSize: 16, height: 1.5),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            );
+          },
+        ),
       ),
     );
   }

@@ -156,6 +156,30 @@ void main() {
     await shot(tester, '02_accueil');
   });
 
+  void tablet(WidgetTester tester) {
+    // Tablette 11 pouces à l'horizontale.
+    tester.view.physicalSize = const Size(2388, 1668);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+  }
+
+  testWidgets('tablette : accueil', (tester) async {
+    tablet(tester);
+    final s = await makeState(lang: 'fr');
+    await tester.pumpWidget(FanousApp(state: s, repo: repo));
+    await shot(tester, '20_tablette_accueil');
+  });
+
+  testWidgets('tablette : matière', (tester) async {
+    tablet(tester);
+    final s = await makeState(lang: 'fr');
+    final ref = repo.level('cm2').subjects.firstWhere(
+      (x) => x.id == 'cm2-francais',
+    );
+    await tester.pumpWidget(wrap(s, SubjectScreen(subject: ref)));
+    await shot(tester, '21_tablette_matiere');
+  });
+
   testWidgets('page d\'accueil en français', (tester) async {
     phone(tester);
     final s = await makeState(lang: 'fr');

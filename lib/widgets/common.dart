@@ -478,3 +478,23 @@ class TileCard extends StatelessWidget {
     child: Column(children: children),
   );
 }
+
+/// Zone de page : marges du système, et contenu centré avec une largeur
+/// maximale, pour que l'app reste agréable sur tablette et ordinateur.
+class PageArea extends StatelessWidget {
+  final Widget child;
+  final double maxWidth;
+  const PageArea({super.key, required this.child, this.maxWidth = 640});
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    child: Center(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: maxWidth),
+        child: child,
+      ),
+    ),
+  );
+}
+
+/// Écran large (tablette, ordinateur).
+bool isWide(BuildContext context) => MediaQuery.sizeOf(context).width >= 700;

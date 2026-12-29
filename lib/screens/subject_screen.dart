@@ -62,7 +62,8 @@ class _SubjectScreenState extends State<SubjectScreen> {
       ),
       body: ImageBackground(
         asset: subjectBackground(widget.subject),
-        child: SafeArea(
+        child: PageArea(
+          maxWidth: 860,
           child: FutureBuilder<SubjectContent>(
             future: future,
             builder: (context, snap) {

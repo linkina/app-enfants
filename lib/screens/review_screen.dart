@@ -64,7 +64,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
       body: ImageBackground(
         asset: subjectBackground(widget.subject),
         veil: 0.6,
-        child: SafeArea(
+        child: PageArea(
+          maxWidth: 680,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(8, 8, 18, 18),
             child: Column(
@@ -185,7 +186,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
   Widget _done(BuildContext context) => Scaffold(
     body: SceneBackground(
       scene: Scene.sand,
-      child: SafeArea(
+      child: PageArea(
+        maxWidth: 600,
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(

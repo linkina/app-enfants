@@ -49,7 +49,8 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
             : step == 6
             ? Scene.sand
             : Scene.day,
-        child: SafeArea(
+        child: PageArea(
+          maxWidth: 560,
           child: Column(
             children: [
               if (context.app.canCancelNewProfile && step < 4)
