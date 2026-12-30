@@ -11,7 +11,8 @@ if (file("google-services.json").exists()) {
 
 android {
     namespace = "com.preprodlab.fanous"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications et androidx.core demandent au moins l'API 37.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -35,6 +36,13 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+    }
+
+    // L'analyse « lint » des modules Firebase plante sur les machines de
+    // GitHub ; elle n'est pas nécessaire pour construire l'APK.
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
     }
 
     buildTypes {

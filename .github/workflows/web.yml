@@ -28,7 +28,7 @@ jobs:
             echo "Firebase pas encore configuré : rien à mettre en ligne."
           fi
       - if: steps.check.outputs.ok == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - if: steps.check.outputs.ok == 'true'
         uses: subosito/flutter-action@v2
         with:
