@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Pour photographier la page de dictée et la corriger. La photo reste sur cet appareil.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Pour choisir la photo de la page de dictée à corriger. La photo reste sur cet appareil.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Pour que le parent enregistre sa voix et lise les dictées. Les enregistrements restent sur cet appareil.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>

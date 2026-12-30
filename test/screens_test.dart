@@ -293,6 +293,29 @@ void main() {
     expect(find.text('2 mot(s) à revoir'), findsOneWidget);
   });
 
+  testWidgets('dictée : correction de la photo', (tester) async {
+    phone(tester);
+    final s = await makeState(lang: 'fr');
+    final ref = repo
+        .level('cm2')
+        .subjects
+        .firstWhere((x) => x.id == 'cm2-francais');
+    final d = (await DictationStore.all('fr')).first;
+    // Ce que la lecture du téléphone pourrait donner d'une écriture d'enfant.
+    final read = d.text
+        .replaceFirst('marché', 'marche')
+        .replaceFirst('tomates', 'tamates');
+    await tester.pumpWidget(
+      wrap(s, PhotoCheckScreen(subject: ref, dictation: d, read: read)),
+    );
+    await shot(tester, '28_dictee_photo');
+    expect(find.text('2 mot(s) à vérifier'), findsOneWidget);
+    await tester.tap(find.text('Juste').first);
+    await tester.tap(find.text('Faute').last);
+    await tester.pump();
+    expect(find.text('1 faute(s) dans la dictée'), findsOneWidget);
+  });
+
   testWidgets('dictées en arabe', (tester) async {
     phone(tester);
     final s = await makeState();

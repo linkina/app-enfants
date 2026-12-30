@@ -70,3 +70,9 @@ La bibliothèque montre les fiches de leçons (le `summary` de chaque leçon) et
 ## Résumés de cours (bibliothèque)
 
 `library.json` → `sheets` : chaque résumé pointe vers un fichier texte de `assets/content/sheets/`. Format : `# Titre`, `## Sous-titre`, `> encadré à retenir`, `- élément de liste`, `| tableau | en | colonnes |`, `=> étape 1 → étape 2`, et `**gras**`.
+
+### Photo de la page (dictées en français)
+
+Après une dictée sur le cahier, l'enfant peut photographier sa page. Le téléphone lit l'écriture lui-même (ML Kit, écriture latine, la photo n'est envoyée nulle part), puis l'app compare au texte. Les mots dont elle n'est pas sûre sont montrés au parent, qui touche « Juste » ou « Faute » pour chacun.
+
+Pour iPhone, deux réglages se font dans Xcode avant de publier : ajouter `-ObjC` et `-all_load` dans Other Linker Flags, et ajouter `LatinOCRResources.bundle` au projet (voir le README du paquet google_mlkit_text_recognition). Sur Android, il n'y a rien à faire.

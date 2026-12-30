@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/content.dart';
 import '../models/dictation.dart';
 import '../services/dictation_audio.dart';
+import '../services/page_reader.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/mascot.dart';
@@ -114,6 +115,64 @@ const _txt = <String, Map<String, String>>{
     'fr': 'Compare avec ton cahier et souligne tes fautes. Recopie 3 fois chaque mot mal écrit.',
     'ar': 'قارن مع دفترك وضع خطًا تحت أخطائك. انقل كل كلمة أخطأت فيها 3 مرات.',
     'en': 'Compare with your notebook and underline your mistakes.',
+  },
+  'photo': {
+    'fr': 'Photographier ma page',
+    'ar': 'تصوير صفحتي',
+    'en': 'Take a photo of my page',
+  },
+  'photoGallery': {
+    'fr': 'Choisir une photo',
+    'ar': 'اختيار صورة',
+    'en': 'Choose a photo',
+  },
+  'photoHint': {
+    'fr': 'Pose le cahier à plat, bien éclairé, et prends seulement le texte de la dictée. La photo reste sur le téléphone.',
+    'ar': 'ضع الدفتر مسطّحًا في مكان مضيء، وصوّر نص الإملاء فقط. تبقى الصورة على الهاتف.',
+    'en': 'Lay the notebook flat in good light. The photo stays on the phone.',
+  },
+  'photoReading': {
+    'fr': 'Je lis ta page…',
+    'ar': 'أقرأ صفحتك…',
+    'en': 'Reading your page…',
+  },
+  'photoFailed': {
+    'fr': 'Je n\'ai pas réussi à lire la page. Essaie avec plus de lumière, ou corrige avec le texte.',
+    'ar': 'لم أتمكن من قراءة الصفحة. حاول في مكان أكثر إضاءة، أو صحّح بالنص.',
+    'en': 'I could not read the page. Try with more light.',
+  },
+  'checkTitle': {
+    'fr': 'Vérification (parent)',
+    'ar': 'التحقق (للوالدين)',
+    'en': 'Check (parent)',
+  },
+  'checkHint': {
+    'fr': 'L\'app n\'est pas sûre de ces mots : l\'écriture est peut-être juste, mais difficile à lire. Regardez le cahier et touchez « Juste » ou « Faute » pour chaque mot.',
+    'ar': 'التطبيق غير متأكد من هذه الكلمات: قد تكون الكتابة صحيحة لكنها صعبة القراءة. انظروا إلى الدفتر واختاروا «صحيح» أو «خطأ» لكل كلمة.',
+    'en': 'The app is not sure about these words. Look at the notebook and tap Right or Mistake.',
+  },
+  'appRead': {
+    'fr': 'L\'app a lu :',
+    'ar': 'قرأ التطبيق:',
+    'en': 'The app read:',
+  },
+  'nothingRead': {'fr': '(rien)', 'ar': '(لا شيء)', 'en': '(nothing)'},
+  'right': {'fr': 'Juste', 'ar': 'صحيح', 'en': 'Right'},
+  'mistake': {'fr': 'Faute', 'ar': 'خطأ', 'en': 'Mistake'},
+  'checkLeft': {
+    'fr': '{n} mot(s) à vérifier',
+    'ar': 'كلمات للتحقق: {n}',
+    'en': '{n} word(s) to check',
+  },
+  'checkDone': {
+    'fr': '{n} faute(s) dans la dictée',
+    'ar': 'عدد الأخطاء: {n}',
+    'en': '{n} mistake(s)',
+  },
+  'allGood': {
+    'fr': 'L\'app a reconnu tous les mots : bravo !',
+    'ar': 'تعرّف التطبيق على كل الكلمات: أحسنت!',
+    'en': 'All words recognized: well done!',
   },
   'again': {
     'fr': 'Refaire la dictée',
@@ -1000,6 +1059,10 @@ class DictationResultScreen extends StatelessWidget {
                   mascotSize: 70,
                 ),
                 const SizedBox(height: 12),
+                if (PageReader.available && d.lang == 'fr') ...[
+                  _PhotoButtons(subject: subject, dictation: d),
+                  const SizedBox(height: 12),
+                ],
               ],
               Container(
                 padding: const EdgeInsets.all(14),
@@ -1351,6 +1414,214 @@ class _DictationEditScreenState extends State<DictationEditScreen> {
                     },
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Boutons pour photographier la page et la faire lire par le téléphone.
+class _PhotoButtons extends StatefulWidget {
+  final SubjectRef subject;
+  final Dictation dictation;
+  const _PhotoButtons({required this.subject, required this.dictation});
+  @override
+  State<_PhotoButtons> createState() => _PhotoButtonsState();
+}
+
+class _PhotoButtonsState extends State<_PhotoButtons> {
+  bool reading = false;
+
+  Future<void> _go(bool camera) async {
+    setState(() => reading = true);
+    String? text;
+    try {
+      text = await PageReader.read(camera: camera);
+    } catch (_) {
+      text = '';
+    }
+    if (!mounted) return;
+    setState(() => reading = false);
+    if (text == null) return; // annulé
+    if (text.trim().isEmpty) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(_t(context, 'photoFailed'))));
+      return;
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => PhotoCheckScreen(
+          subject: widget.subject,
+          dictation: widget.dictation,
+          read: text!,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (reading) {
+      return Column(
+        children: [
+          const CircularProgressIndicator(),
+          const SizedBox(height: 8),
+          Text(_t(context, 'photoReading')),
+        ],
+      );
+    }
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: cardDecoration(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            _t(context, 'photoHint'),
+            style: const TextStyle(color: AppColors.muted),
+          ),
+          const SizedBox(height: 10),
+          PrimaryButton(
+            label: _t(context, 'photo'),
+            icon: Icons.photo_camera_rounded,
+            onPressed: () => _go(true),
+          ),
+          TextButton.icon(
+            onPressed: () => _go(false),
+            icon: const Icon(Icons.photo_library_rounded),
+            label: Text(_t(context, 'photoGallery')),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Correction de la photo : l'app compare les mots lus au texte, puis le parent
+/// confirme chaque mot dont elle n'est pas sûre.
+class PhotoCheckScreen extends StatefulWidget {
+  final SubjectRef subject;
+  final Dictation dictation;
+  final String read;
+  const PhotoCheckScreen({
+    super.key,
+    required this.subject,
+    required this.dictation,
+    required this.read,
+  });
+  @override
+  State<PhotoCheckScreen> createState() => _PhotoCheckScreenState();
+}
+
+class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
+  late final List<MarkedWord> doubtful = compareDictation(
+    widget.dictation.text,
+    widget.read,
+    widget.dictation.lang,
+  ).where((m) => m.mark != WordMark.ok).toList();
+  // null : pas encore vérifié ; true : faute ; false : juste.
+  late final List<bool?> verdict = List.filled(doubtful.length, null);
+
+  @override
+  Widget build(BuildContext context) {
+    final left = verdict.where((v) => v == null).length;
+    final faults = verdict.where((v) => v == true).length;
+    return Scaffold(
+      appBar: AppBar(
+        leading: const RoundBackButton(),
+        leadingWidth: 64,
+        title: Text(
+          _t(context, 'checkTitle'),
+          style: const TextStyle(fontWeight: FontWeight.w800),
+        ),
+      ),
+      body: ImageBackground(
+        asset: subjectBackground(widget.subject),
+        veil: 0.6,
+        child: PageArea(
+          maxWidth: 720,
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
+            children: [
+              MascotBubble(
+                text: doubtful.isEmpty
+                    ? _t(context, 'allGood')
+                    : left > 0
+                    ? _t(context, 'checkLeft', {'n': left})
+                    : _t(context, 'checkDone', {'n': faults}),
+                speakLang: context.app.uiLang,
+                pose: doubtful.isEmpty || (left == 0 && faults == 0)
+                    ? MascotPose.cheer
+                    : MascotPose.book,
+                mascotSize: 70,
+              ),
+              const SizedBox(height: 10),
+              if (doubtful.isNotEmpty)
+                Text(
+                  _t(context, 'checkHint'),
+                  style: const TextStyle(color: AppColors.muted),
+                ),
+              const SizedBox(height: 10),
+              for (var i = 0; i < doubtful.length; i++) ...[
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: cardDecoration().copyWith(
+                    border: Border.all(
+                      color: verdict[i] == null
+                          ? const Color(0xFFE08A00)
+                          : verdict[i]!
+                          ? AppColors.bad
+                          : const Color(0xFF1E8E4E),
+                      width: 2,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        doubtful[i].expected.isEmpty
+                            ? doubtful[i].written
+                            : doubtful[i].expected,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        '${_t(context, 'appRead')} ${doubtful[i].written.isEmpty ? _t(context, 'nothingRead') : doubtful[i].written}',
+                        style: const TextStyle(color: AppColors.muted),
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: ChoiceChip(
+                              label: Text(_t(context, 'right')),
+                              selected: verdict[i] == false,
+                              selectedColor: const Color(0xFFCDEFD9),
+                              onSelected: (_) =>
+                                  setState(() => verdict[i] = false),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: ChoiceChip(
+                              label: Text(_t(context, 'mistake')),
+                              selected: verdict[i] == true,
+                              selectedColor: const Color(0xFFF8D3D0),
+                              onSelected: (_) =>
+                                  setState(() => verdict[i] = true),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 10),
+              ],
+            ],
+          ),
         ),
       ),
     );
