@@ -27,6 +27,14 @@
         {"id": "cm2-social", "title": {"ar": "الاجتماعيات", "fr": "Histoire-géo et civisme", "en": "Social studies"}, "lang": "ar", "color": "#B7793B", "icon": "خ", "file": "cm2/social.json"},
         {"id": "cm2-sciences", "title": {"ar": "النشاط العلمي", "fr": "Sciences", "en": "Science"}, "lang": "fr", "color": "#2FA36B", "icon": "H₂O", "file": "cm2/sciences.json"}
       ]
+    },
+    {
+      "id": "2ac",
+      "name": {"ar": "السنة الثانية إعدادي", "fr": "2e année du collège", "en": "Middle school, year 2"},
+      "available": true,
+      "subjects": [
+        {"id": "2ac-sciences", "title": {"ar": "علوم الحياة والأرض", "fr": "SVT", "en": "Life and earth sciences"}, "lang": "fr", "color": "#2FA36B", "icon": "SVT", "file": "2ac/sciences.json"}
+      ]
     }
   ]
 }

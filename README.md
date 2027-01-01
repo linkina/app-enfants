@@ -1,6 +1,6 @@
 # Fanoosi (فانوسي)
 
-Application Android et iOS (Flutter) d'apprentissage pour les enfants du CP au CM2. Première version : CP (structure prête, leçons à venir) et CM2 (leçons du contrôle continu n°2).
+Application Android et iOS (Flutter) d'apprentissage pour les enfants du CP au CM2. Première version : CP (structure prête, leçons à venir) et CM2 (leçons du contrôle continu n°2). La 2e année du collège est ouverte avec les SVT.
 
 Layth, un petit lion à la lanterne, accompagne l'enfant : sa lanterne brille plus fort chaque jour où il apprend.
 

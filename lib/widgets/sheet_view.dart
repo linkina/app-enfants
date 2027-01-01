@@ -7,6 +7,7 @@ import '../theme.dart';
 ///   > Encadré à retenir        - Élément de liste
 ///   | a | b | c |  (tableau, la 1re ligne est l'en-tête)
 ///   => étape 1 → étape 2       (schéma en étapes)
+///   ! fichier.webp | description  (schéma, dans assets/images/)
 ///   ligne vide = nouveau paragraphe ; **gras** dans le texte.
 class SheetView extends StatelessWidget {
   final String source;
@@ -51,6 +52,8 @@ class SheetView extends StatelessWidget {
         }
         blocks.add(_table(rows));
         continue;
+      } else if (l.startsWith('! ')) {
+        blocks.add(_image(l.substring(2).trim()));
       } else if (l.startsWith('=> ')) {
         blocks.add(_flow(l.substring(3).split(' → ')));
       } else if (l.startsWith('- ')) {
@@ -65,7 +68,7 @@ class SheetView extends StatelessWidget {
         final buf = <String>[];
         while (i < lines.length &&
             lines[i].trim().isNotEmpty &&
-            !RegExp(r'^(#|> |\| |=> |- )').hasMatch(lines[i])) {
+            !RegExp(r'^(#|> |\| |=> |- |! )').hasMatch(lines[i])) {
           buf.add(lines[i].trim());
           i++;
         }
@@ -104,6 +107,25 @@ class SheetView extends StatelessWidget {
                   : null,
             ),
         ],
+      ),
+    );
+  }
+
+  /// Schéma : fond blanc pour rester lisible sur toutes les pages.
+  Widget _image(String spec) {
+    final parts = spec.split('|');
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.line),
+      ),
+      child: Image.asset(
+        'assets/images/${parts.first.trim()}',
+        fit: BoxFit.contain,
+        semanticLabel: parts.length > 1 ? parts[1].trim() : null,
       ),
     );
   }

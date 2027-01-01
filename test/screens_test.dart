@@ -188,11 +188,14 @@ void main() {
     ('cm2-social', 'sheets/cm2-social.txt'),
     ('cm2-arabe', 'sheets/cm2-arabe.txt'),
     ('cm2-francais', 'sheets/cm2-francais.txt'),
+    ('2ac-sciences', 'sheets/2ac-sciences.txt'),
   ]) {
     testWidgets('résumé de cours ${sh.$1}', (tester) async {
       phone(tester);
       final s = await makeState(lang: 'fr');
-      final ref = repo.level('cm2').subjects.firstWhere((x) => x.id == sh.$1);
+      final ref = repo.levels
+          .expand((l) => l.subjects)
+          .firstWhere((x) => x.id == sh.$1);
       await tester.pumpWidget(
         wrap(
           s,

@@ -1,0 +1,72 @@
+# Les régimes alimentaires
+## Les dents de l'Homme
+L'Homme mange de tout : il est **omnivore**. Il a 4 sortes de dents.
+| Dent | Rôle |
+| incisive (I) | couper |
+| canine (C) | déchirer |
+| prémolaire (PM) | écraser |
+| molaire (M) | broyer |
+! svt/dents_adulte.webp | Les 32 dents de l'adulte
+La **formule dentaire** compte les dents d'une moitié de bouche, puis on multiplie par 2.
+| | En haut et en bas | Total |
+| Enfant | 2 I + 1 C + 2 PM = 5 | 20 dents |
+| Adulte | 2 I + 1 C + 2 PM + 3 M = 8 | 32 dents |
+
+## Le condyle de l'Homme
+! svt/machoire.webp | La mâchoire de l'Homme et son condyle arrondi
+> Le condyle est **arrondi** : la mâchoire inférieure bouge dans toutes les directions, grâce à la contraction et au relâchement des muscles masticateurs (عضلات المضغ).
+
+## L'appareil digestif de l'Homme
+! svt/appareil_digestif.webp | L'appareil digestif de l'Homme
+=> Bouche → Œsophage → Estomac → Intestin grêle → Gros intestin → Anus
+- L'**estomac** a une seule cavité. Les aliments y sont brassés.
+- Dans l'**intestin grêle**, les aliments deviennent des **nutriments** (القيت), qui passent dans le **sang**.
+- **Glandes digestives** : glandes salivaires, foie, pancréas.
+
+## Le chat et la vache
+- **Herbivore** (phytophage) : il mange de l'herbe, de la paille. Exemples : la vache, le lapin.
+- **Carnivore** (zoophage) : il guette et chasse des proies. Exemples : le chat, le lion.
+! svt/crane_chat.webp | Le crâne du chat
+! svt/crane_vache.webp | Le crâne de la vache
+| | Chat | Vache |
+| Condyle | étendu transversalement | plat et courbé |
+| Mouvements | verticaux | latéraux |
+| Incisives | petites : racler les os | grosses : couper l'herbe |
+| Canines | longues et pointues : tuer la proie | absentes |
+| Molaires | tranchantes : découper la viande | avec des crêtes : broyer l'herbe |
+| Nombre de dents | 30 | 32 |
+> L'espace sans dents de la vache s'appelle la **barre**. Ses molaires s'usent, mais leur longueur ne change pas : elles ont une **croissance continue**.
+
+## Le tube digestif du chat et de la vache
+| | Vache | Chat |
+| Œsophage | long | court |
+| Estomac | grand, 4 poches | petit, 1 poche |
+| Intestin grêle | long | court |
+| Cæcum | développé | atrophié |
+| Gros intestin | long | court |
+> Le tube digestif de la vache est plus long et plus développé. Sa digestion est plus lente. Chaque régime alimentaire a des **organes adaptés**.
+
+# La nutrition des plantes vertes
+## Les besoins nutritifs
+Expérience sur 5 pieds de maïs de même taille, un mois plus tard :
+| Ce qui manque | Résultat |
+| rien | développement normal |
+| eau | se dessèche et meurt |
+| sels minéraux | croissance lente |
+| lumière | jaunit et se flétrit |
+| CO₂ | croissance retardée |
+> La plante verte a besoin d'**eau**, de **sels minéraux**, de **lumière** et de **CO₂**.
+
+## La synthèse de la matière organique
+On cache une partie d'une feuille pendant 3 jours au soleil. À la fin, on la trempe dans l'**eau iodée**, qui devient bleu-violet en présence d'**amidon** (النشاء).
+- Partie éclairée : bleu-violet, il y a de l'amidon.
+- Partie cachée : jaune, il n'y a pas d'amidon.
+> La plante fabrique l'amidon **à la lumière**.
+**Attention :** cette expérience se fait avec le professeur, jamais à la maison. L'alcool chaud prend feu facilement.
+
+## La photosynthèse
+! svt/photosynthese.webp | La photosynthèse
+- **Sève brute** (النسغ الخام) : eau et sels minéraux, absorbés par les racines.
+- **Sève élaborée** (النسغ الكامل) : matière organique, fabriquée grâce au CO₂ absorbé par les feuilles et à l'énergie du soleil.
+> Eau + sels minéraux + CO₂ → matière organique + O₂, avec la **lumière** et la **chlorophylle**.
+Les plantes vertes sont **autotrophes** : elles produisent elles-mêmes leur matière organique. Elles la stockent dans les tubercules, les graines, les légumes et les fruits.
