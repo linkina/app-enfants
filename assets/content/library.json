@@ -21,6 +21,11 @@
       "subject": "cm2-social",
       "title": "ملخصات دروس الاجتماعيات",
       "file": "sheets/cm2-social.txt"
+    },
+    {
+      "subject": "2ac-sciences",
+      "title": "SVT : résumés des leçons et schémas",
+      "file": "sheets/2ac-sciences.txt"
     }
   ]
 }

@@ -4,7 +4,7 @@ Tout le contenu est dans `assets/content/`, en fichiers JSON. On n'a pas besoin 
 
 ## Organisation
 
-- `assets/content/index.json` : les niveaux (CP, CE1…, CM2) et leurs matières. Chaque matière pointe vers un fichier, par exemple `cm2/francais.json`, et indique la langue de son contenu (`ar`, `fr` ou `en`).
+- `assets/content/index.json` : les niveaux (CP, CE1…, CM2, 2e année du collège) et leurs matières. Chaque matière pointe vers un fichier, par exemple `cm2/francais.json`, et indique la langue de son contenu (`ar`, `fr` ou `en`).
 - Un fichier par matière et par niveau : `cp/arabe.json`, `cm2/maths.json`, etc. Un fichier sans leçon affiche « Bientôt » dans l'app.
 - Pour ouvrir un niveau encore fermé (CE1, CE2, CM1), passer `"available": true` et lui ajouter des matières.
 
@@ -69,7 +69,7 @@ La bibliothèque montre les fiches de leçons (le `summary` de chaque leçon) et
 
 ## Résumés de cours (bibliothèque)
 
-`library.json` → `sheets` : chaque résumé pointe vers un fichier texte de `assets/content/sheets/`. Format : `# Titre`, `## Sous-titre`, `> encadré à retenir`, `- élément de liste`, `| tableau | en | colonnes |`, `=> étape 1 → étape 2`, et `**gras**`.
+`library.json` → `sheets` : chaque résumé pointe vers un fichier texte de `assets/content/sheets/`. Format : `# Titre`, `## Sous-titre`, `> encadré à retenir`, `- élément de liste`, `| tableau | en | colonnes |`, `=> étape 1 → étape 2`, `! svt/fichier.webp | description` (un schéma rangé dans `assets/images/`), et `**gras**`.
 
 ### Photo de la page (dictées en français)
 

@@ -83,6 +83,7 @@ class Notifications {
     'niveau_ce2',
     'niveau_cm1',
     'niveau_cm2',
+    'niveau_2ac',
   ];
   static const _langTopics = ['langue_ar', 'langue_fr', 'langue_en'];
 }

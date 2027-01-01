@@ -1,0 +1,851 @@
+{
+ "domains": [
+  {
+   "id": "regimes",
+   "title": "L'adaptation aux régimes alimentaires"
+  },
+  {
+   "id": "plantes",
+   "title": "La nutrition des plantes vertes"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "svt2-dents",
+   "domain": "regimes",
+   "title": "Les dents de l'Homme",
+   "summary": "L'Homme mange de tout : il est omnivore. Il a 4 sortes de dents :\n• les incisives (I) coupent ;\n• les canines (C) déchirent ;\n• les prémolaires (PM) écrasent ;\n• les molaires (M) broient.\n\nLa formule dentaire compte les dents d'une moitié de bouche, en haut et en bas. On multiplie ensuite par 2.\n\nEnfant : 2 I + 1 C + 2 PM = 5, en haut et en bas. Total : 10 + 10 = 20 dents.\nAdulte : 2 I + 1 C + 2 PM + 3 M = 8, en haut et en bas. Total : 16 + 16 = 32 dents.",
+   "exercises": [
+    {
+     "type": "match",
+     "prompt": "Associe chaque dent à son rôle.",
+     "pairs": [
+      [
+       "incisive",
+       "couper"
+      ],
+      [
+       "canine",
+       "déchirer"
+      ],
+      [
+       "prémolaire",
+       "écraser"
+      ],
+      [
+       "molaire",
+       "broyer"
+      ]
+     ],
+     "explain": ""
+    },
+    {
+     "type": "qcm",
+     "prompt": "Combien de dents a un adulte ?",
+     "options": [
+      "32",
+      "20",
+      "28",
+      "30"
+     ],
+     "answer": 0,
+     "explain": "16 dents en haut et 16 en bas : 32 dents."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Combien de dents a un enfant ?",
+     "options": [
+      "20",
+      "32",
+      "10",
+      "16"
+     ],
+     "answer": 0,
+     "explain": "10 dents en haut et 10 en bas : 20 dents."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "La formule dentaire compte les dents d'une moitié de bouche.",
+     "answer": true,
+     "explain": "Vrai : c'est pour cela qu'on multiplie ensuite par 2."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète.",
+     "text": "Adulte, mâchoire du haut : 2 I + 1 C + 2 PM + ___ M = ___",
+     "answers": [
+      "3",
+      "8"
+     ],
+     "choices": [
+      "2",
+      "5",
+      "10"
+     ],
+     "explain": "2 + 1 + 2 + 3 = 8 dents dans une demi-mâchoire."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quelles dents l'adulte a-t-il en plus de l'enfant ?",
+     "options": [
+      "12 molaires",
+      "12 incisives",
+      "4 canines",
+      "8 prémolaires"
+     ],
+     "answer": 0,
+     "explain": "32 − 20 = 12. Ce sont les 3 molaires de chaque demi-mâchoire."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Un adulte n'a pas ses 4 dents de sagesse. Combien de dents a-t-il ?",
+     "options": [
+      "28",
+      "32",
+      "30",
+      "24"
+     ],
+     "answer": 0,
+     "explain": "32 − 4 = 28 dents."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Les canines servent à broyer les aliments.",
+     "answer": false,
+     "explain": "Faux : les canines déchirent. Ce sont les molaires qui broient."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Les 4 sortes de dents ?",
+     "back": "Incisives, canines, prémolaires, molaires."
+    },
+    {
+     "front": "Formule dentaire de l'adulte ?",
+     "back": "2 I + 1 C + 2 PM + 3 M en haut et en bas : 32 dents."
+    },
+    {
+     "front": "Formule dentaire de l'enfant ?",
+     "back": "2 I + 1 C + 2 PM en haut et en bas : 20 dents."
+    }
+   ]
+  },
+  {
+   "id": "svt2-digestif",
+   "domain": "regimes",
+   "title": "Le condyle et l'appareil digestif de l'Homme",
+   "summary": "Le condyle d'articulation de l'Homme est arrondi. La mâchoire inférieure peut bouger dans toutes les directions, grâce à la contraction et au relâchement des muscles masticateurs (عضلات المضغ).\n\nTrajet des aliments : bouche → œsophage → estomac → intestin grêle → gros intestin → anus.\n\n• L'œsophage fait passer les aliments de la bouche à l'estomac.\n• L'estomac a une seule cavité : les aliments y sont brassés.\n• Dans l'intestin grêle, la digestion continue. Les aliments deviennent des nutriments (القيت), qui passent dans le sang.\n\nGlandes digestives : glandes salivaires, foie, pancréas.",
+   "exercises": [
+    {
+     "type": "order",
+     "prompt": "Remets le trajet des aliments dans l'ordre.",
+     "items": [
+      "Bouche",
+      "Œsophage",
+      "Estomac",
+      "Intestin grêle",
+      "Gros intestin",
+      "Anus"
+     ],
+     "explain": "Bouche, œsophage, estomac, intestin grêle, gros intestin, anus."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quelle est la forme du condyle chez l'Homme ?",
+     "options": [
+      "Arrondie",
+      "Plate et courbée",
+      "Étendue transversalement",
+      "Pointue"
+     ],
+     "answer": 0,
+     "explain": "Le condyle arrondi permet des mouvements dans toutes les directions."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète.",
+     "text": "La mâchoire bouge grâce à la ___ et au ___ des muscles masticateurs.",
+     "answers": [
+      "contraction",
+      "relâchement"
+     ],
+     "choices": [
+      "digestion",
+      "brassage"
+     ],
+     "explain": "Les muscles masticateurs se contractent puis se relâchent."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel est le rôle de l'œsophage ?",
+     "options": [
+      "Faire passer les aliments de la bouche à l'estomac",
+      "Broyer les aliments",
+      "Produire la salive",
+      "Faire passer les nutriments dans le sang"
+     ],
+     "answer": 0,
+     "explain": "L'œsophage relie la bouche à l'estomac."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "L'estomac de l'Homme a quatre cavités.",
+     "answer": false,
+     "explain": "Faux : il a une seule cavité. C'est la vache qui a quatre poches."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Où les nutriments passent-ils ?",
+     "options": [
+      "Dans le sang",
+      "Dans l'estomac",
+      "Dans la bouche",
+      "Dans le foie seulement"
+     ],
+     "answer": 0,
+     "explain": "Les nutriments passent de l'intestin grêle au sang."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Laquelle est une glande digestive ?",
+     "options": [
+      "Le pancréas",
+      "L'œsophage",
+      "L'anus",
+      "Le gros intestin"
+     ],
+     "answer": 0,
+     "explain": "Les glandes digestives sont les glandes salivaires, le foie et le pancréas."
+    },
+    {
+     "type": "match",
+     "prompt": "Associe chaque organe à ce qui s'y passe.",
+     "pairs": [
+      [
+       "bouche",
+       "les dents mâchent les aliments"
+      ],
+      [
+       "œsophage",
+       "les aliments descendent vers l'estomac"
+      ],
+      [
+       "estomac",
+       "les aliments sont brassés"
+      ],
+      [
+       "intestin grêle",
+       "les nutriments passent dans le sang"
+      ]
+     ],
+     "explain": ""
+    }
+   ],
+   "cards": [
+    {
+     "front": "Forme du condyle de l'Homme ?",
+     "back": "Arrondie : mouvements dans toutes les directions."
+    },
+    {
+     "front": "Que deviennent les aliments dans l'intestin grêle ?",
+     "back": "Des nutriments, qui passent dans le sang."
+    },
+    {
+     "front": "Les glandes digestives ?",
+     "back": "Glandes salivaires, foie, pancréas."
+    }
+   ]
+  },
+  {
+   "id": "svt2-chatvache",
+   "domain": "regimes",
+   "title": "Chat et vache : condyle et dents",
+   "summary": "Herbivore (phytophage) : il mange de l'herbe, de la paille. Exemples : la vache, le lapin.\nCarnivore (zoophage) : il guette et chasse des proies. Exemples : le chat, le lion.\n\nLe condyle :\n• vache : plat et courbé, mouvements latéraux (de droite à gauche) ;\n• chat : étendu transversalement, mouvements verticaux (de haut en bas).\n\nLes dents du chat : petites incisives pour racler les os, canines longues et pointues pour tuer la proie, molaires tranchantes pour découper la viande. 30 dents.\n\nLes dents de la vache : grosses incisives en bas pour couper l'herbe, pas de canines, molaires avec des crêtes d'émail pour broyer. 32 dents. L'espace sans dents s'appelle la barre.\n\nLes molaires de la vache s'usent, mais leur longueur ne change pas : elles ont une croissance continue.",
+   "exercises": [
+    {
+     "type": "match",
+     "prompt": "Associe chaque animal aux mouvements de sa mâchoire.",
+     "pairs": [
+      [
+       "chat",
+       "de haut en bas"
+      ],
+      [
+       "vache",
+       "de droite à gauche"
+      ],
+      [
+       "Homme",
+       "dans toutes les directions"
+      ]
+     ],
+     "explain": ""
+    },
+    {
+     "type": "qcm",
+     "prompt": "À quoi servent les canines du chat ?",
+     "options": [
+      "À tuer la proie",
+      "À couper l'herbe",
+      "À racler les os",
+      "À broyer les graines"
+     ],
+     "answer": 0,
+     "explain": "Elles sont longues et pointues."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Comment s'appelle l'espace sans dents de la vache ?",
+     "options": [
+      "La barre",
+      "Le condyle",
+      "Le cæcum",
+      "La table d'usure"
+     ],
+     "answer": 0,
+     "explain": "La barre sépare les incisives des prémolaires."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "La vache a de longues canines.",
+     "answer": false,
+     "explain": "Faux : chez la vache, les canines sont absentes."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète.",
+     "text": "Le chat est un ___ : il mange des proies. La vache est un ___ : elle mange de l'herbe.",
+     "answers": [
+      "carnivore",
+      "herbivore"
+     ],
+     "choices": [
+      "omnivore"
+     ],
+     "explain": "Carnivore = zoophage. Herbivore = phytophage."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Chat : 3 I + 1 C + 3 PM + 1 M en haut, 3 I + 1 C + 2 PM + 1 M en bas. Combien de dents ?",
+     "options": [
+      "30",
+      "32",
+      "28",
+      "15"
+     ],
+     "answer": 0,
+     "explain": "(8 × 2) + (7 × 2) = 16 + 14 = 30 dents."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Vache : 3 PM + 3 M en haut, 4 I + 3 PM + 3 M en bas. Combien de dents ?",
+     "options": [
+      "32",
+      "30",
+      "16",
+      "20"
+     ],
+     "answer": 0,
+     "explain": "(6 × 2) + (10 × 2) = 12 + 20 = 32 dents."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Les molaires de la vache s'usent. Pourquoi leur longueur ne change-t-elle pas ?",
+     "options": [
+      "Elles ont une croissance continue",
+      "Elles tombent chaque année",
+      "La vache ne mâche pas",
+      "Elles sont tranchantes"
+     ],
+     "answer": 0,
+     "explain": "Elles poussent à mesure qu'elles s'usent."
+    },
+    {
+     "type": "match",
+     "prompt": "Associe les dents du chat à leur rôle.",
+     "pairs": [
+      [
+       "incisives",
+       "racler les os"
+      ],
+      [
+       "canines",
+       "tuer la proie"
+      ],
+      [
+       "molaires",
+       "découper la viande"
+      ]
+     ],
+     "explain": ""
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Le lapin est un herbivore.",
+     "answer": true,
+     "explain": "Vrai : il mange des végétaux, comme la vache."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Le condyle du chat ?",
+     "back": "Étendu transversalement : mouvements verticaux."
+    },
+    {
+     "front": "Le condyle de la vache ?",
+     "back": "Plat et courbé : mouvements latéraux."
+    },
+    {
+     "front": "Qu'est-ce que la barre ?",
+     "back": "L'espace sans dents de la mâchoire de la vache."
+    },
+    {
+     "front": "Combien de dents : chat, vache ?",
+     "back": "Chat : 30. Vache : 32."
+    }
+   ]
+  },
+  {
+   "id": "svt2-tube",
+   "domain": "regimes",
+   "title": "Chat et vache : le tube digestif",
+   "summary": "Chez la vache : œsophage long, grand estomac à quatre poches, intestin grêle long, cæcum développé, gros intestin long.\n\nChez le chat : œsophage court, petit estomac à une seule poche, intestin grêle court, cæcum atrophié (très petit), gros intestin court.\n\nConclusion : le tube digestif de la vache est plus long et plus développé que celui du chat. Sa digestion est plus lente.\n\nChaque régime alimentaire se caractérise par des organes adaptés à la consommation d'herbe ou de viande.",
+   "exercises": [
+    {
+     "type": "qcm",
+     "prompt": "Combien de poches a l'estomac de la vache ?",
+     "options": [
+      "Quatre",
+      "Une",
+      "Deux",
+      "Trois"
+     ],
+     "answer": 0,
+     "explain": "La vache a un grand estomac à quatre poches."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Comment est l'intestin grêle du chat ?",
+     "options": [
+      "Court",
+      "Très long",
+      "Absent",
+      "À quatre poches"
+     ],
+     "answer": 0,
+     "explain": "Le tube digestif du chat est court."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète.",
+     "text": "Le cæcum est ___ chez la vache et ___ chez le chat.",
+     "answers": [
+      "développé",
+      "atrophié"
+     ],
+     "choices": [
+      "absent",
+      "tranchant"
+     ],
+     "explain": "Atrophié veut dire très petit."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "La digestion est plus lente chez la vache que chez le chat.",
+     "answer": true,
+     "explain": "Vrai : son tube digestif est plus long et plus développé."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Un animal a des canines pointues et un intestin court. Quel est son régime ?",
+     "options": [
+      "Carnivore",
+      "Herbivore",
+      "Omnivore",
+      "Phytophage"
+     ],
+     "answer": 0,
+     "explain": "Ses organes sont adaptés à la consommation de viande."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Le chat a un estomac à quatre poches.",
+     "answer": false,
+     "explain": "Faux : il a un petit estomac à une seule poche."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel animal a un long tube digestif ?",
+     "options": [
+      "La vache",
+      "Le chat",
+      "Le lion",
+      "Le tigre"
+     ],
+     "answer": 0,
+     "explain": "La vache mange de l'herbe ; les trois autres mangent de la viande."
+    }
+   ],
+   "cards": [
+    {
+     "front": "L'estomac de la vache ?",
+     "back": "Grand, à quatre poches."
+    },
+    {
+     "front": "Le cæcum du chat ?",
+     "back": "Atrophié, c'est-à-dire très petit."
+    },
+    {
+     "front": "Quel tube digestif est le plus long ?",
+     "back": "Celui de la vache. Sa digestion est plus lente."
+    }
+   ]
+  },
+  {
+   "id": "svt2-besoins",
+   "domain": "plantes",
+   "title": "Les besoins des plantes vertes",
+   "summary": "Expérience : 5 pieds de maïs de même taille, observés un mois plus tard.\n\n• Plante 1, rien ne manque : elle se développe normalement.\n• Plante 2, sans eau : elle se dessèche et meurt.\n• Plante 3, sans sels minéraux : sa croissance est lente.\n• Plante 4, sans lumière : elle jaunit et se flétrit.\n• Plante 5, sans CO₂ : sa croissance est retardée.\n\nConclusion : pour se développer, la plante verte a besoin d'eau, de sels minéraux, de lumière et de CO₂.",
+   "exercises": [
+    {
+     "type": "match",
+     "prompt": "Associe ce qui manque au résultat.",
+     "pairs": [
+      [
+       "eau",
+       "la plante se dessèche et meurt"
+      ],
+      [
+       "lumière",
+       "la plante jaunit et se flétrit"
+      ],
+      [
+       "rien",
+       "la plante se développe normalement"
+      ],
+      [
+       "sels minéraux",
+       "la croissance est lente"
+      ]
+     ],
+     "explain": ""
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quels sont les besoins d'une plante verte ?",
+     "options": [
+      "Eau, sels minéraux, lumière et CO₂",
+      "Eau et viande",
+      "Seulement de la terre",
+      "Seulement de l'eau"
+     ],
+     "answer": 0,
+     "explain": "Il lui faut les quatre à la fois."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Sans lumière, la plante jaunit.",
+     "answer": true,
+     "explain": "Vrai : elle jaunit et se flétrit."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Pourquoi garde-t-on une plante à qui rien ne manque ?",
+     "options": [
+      "Pour comparer avec les autres",
+      "Pour la manger",
+      "Pour décorer",
+      "Pour économiser l'eau"
+     ],
+     "answer": 0,
+     "explain": "C'est la plante témoin : elle montre le développement normal."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète.",
+     "text": "Sans ___, la croissance de la plante est retardée. Sans ___, elle se dessèche.",
+     "answers": [
+      "CO₂",
+      "eau"
+     ],
+     "choices": [
+      "O₂",
+      "amidon"
+     ],
+     "explain": "Le CO₂ est un gaz de l'air. L'eau empêche la plante de se dessécher."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "On doit prendre des plantes de même taille au début de l'expérience.",
+     "answer": true,
+     "explain": "Vrai : sinon on ne peut pas comparer les résultats."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Sans sels minéraux, la plante grandit plus vite.",
+     "answer": false,
+     "explain": "Faux : sa croissance est lente."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Les 4 besoins d'une plante verte ?",
+     "back": "Eau, sels minéraux, lumière, CO₂."
+    },
+    {
+     "front": "Que devient une plante sans eau ?",
+     "back": "Elle se dessèche et meurt."
+    },
+    {
+     "front": "Que devient une plante sans lumière ?",
+     "back": "Elle jaunit et se flétrit."
+    }
+   ]
+  },
+  {
+   "id": "svt2-amidon",
+   "domain": "plantes",
+   "title": "La synthèse de la matière organique",
+   "summary": "On cache une partie d'une feuille avec un ruban noir, pendant 3 jours au soleil. Puis le professeur la met dans l'eau bouillante et dans l'alcool chaud, la lave et la trempe dans l'eau iodée.\n\nL'eau iodée est un réactif : elle devient bleu-violet en présence d'amidon (النشاء), une matière organique.\n\n• Partie éclairée : bleu-violet, il y a de l'amidon.\n• Partie cachée : jaune, il n'y a pas d'amidon.\n\nConclusion : la plante fabrique l'amidon à la lumière.\n\nAttention : cette expérience se fait au laboratoire avec le professeur, jamais à la maison. L'alcool chaud prend feu facilement.",
+   "exercises": [
+    {
+     "type": "order",
+     "prompt": "Range les étapes de l'expérience.",
+     "items": [
+      "Couvrir une partie de la feuille, au soleil",
+      "Enlever la feuille de la plante",
+      "Enlever le ruban, tremper dans l'eau bouillante",
+      "Mettre dans l'alcool chaud",
+      "Laver la feuille",
+      "Tremper dans l'eau iodée"
+     ],
+     "explain": "On termine par l'eau iodée, qui montre où est l'amidon."
+    },
+    {
+     "type": "qcm",
+     "prompt": "De quelle couleur devient l'eau iodée avec l'amidon ?",
+     "options": [
+      "Bleu-violet",
+      "Jaune",
+      "Rouge",
+      "Vert"
+     ],
+     "answer": 0,
+     "explain": "C'est le signe qu'il y a de l'amidon."
+    },
+    {
+     "type": "qcm",
+     "prompt": "De quelle couleur est la partie cachée à la fin ?",
+     "options": [
+      "Jaune",
+      "Bleu-violet",
+      "Noire",
+      "Rouge"
+     ],
+     "answer": 0,
+     "explain": "Il n'y a pas d'amidon dans la partie cachée."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "La partie éclairée de la feuille contient de l'amidon.",
+     "answer": true,
+     "explain": "Vrai : elle devient bleu-violet avec l'eau iodée."
+    },
+    {
+     "type": "fill",
+     "prompt": "Complète.",
+     "text": "L'amidon est une matière ___. L'eau iodée est un ___.",
+     "answers": [
+      "organique",
+      "réactif"
+     ],
+     "choices": [
+      "minérale",
+      "gaz"
+     ],
+     "explain": "Un réactif sert à montrer la présence d'une substance."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Que prouve cette expérience ?",
+     "options": [
+      "La plante fabrique l'amidon à la lumière",
+      "La plante n'a pas besoin de lumière",
+      "L'alcool nourrit la plante",
+      "L'amidon vient de l'eau iodée"
+     ],
+     "answer": 0,
+     "explain": "Il n'y a de l'amidon que dans la partie éclairée."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "On peut faire cette expérience seul à la maison.",
+     "answer": false,
+     "explain": "Faux : l'alcool chaud prend feu facilement. Elle se fait avec le professeur."
+    }
+   ],
+   "cards": [
+    {
+     "front": "À quoi sert l'eau iodée ?",
+     "back": "À montrer l'amidon : elle devient bleu-violet."
+    },
+    {
+     "front": "Pourquoi cacher une partie de la feuille ?",
+     "back": "Pour comparer une partie éclairée et une partie sans lumière."
+    },
+    {
+     "front": "Conclusion de l'expérience ?",
+     "back": "La plante fabrique l'amidon à la lumière."
+    }
+   ]
+  },
+  {
+   "id": "svt2-photosynthese",
+   "domain": "plantes",
+   "title": "La photosynthèse",
+   "summary": "L'eau et les sels minéraux sont absorbés par les racines. Leur mélange est la sève brute (النسغ الخام).\n\nLe CO₂ est absorbé par les feuilles. Grâce à l'énergie du soleil, la sève brute se transforme en sève élaborée (النسغ الكامل) : c'est de la matière organique, qui permet la croissance.\n\nEau + sels minéraux + CO₂ → matière organique + O₂\n(avec la lumière et la chlorophylle)\n\nLa photosynthèse (التركيب الضوئي) est le mécanisme qui permet aux plantes chlorophylliennes de produire la matière organique.\n\nCes plantes sont autotrophes (ذاتية التغذية) : elles produisent elles-mêmes leur matière organique. Elles la stockent dans les tubercules, les graines, les légumes et les fruits, sous forme de sucres, de lipides et de protéines.",
+   "exercises": [
+    {
+     "type": "fill",
+     "prompt": "Complète.",
+     "text": "Eau + sels minéraux + ___ → matière organique + ___",
+     "answers": [
+      "CO₂",
+      "O₂"
+     ],
+     "choices": [
+      "amidon",
+      "sève"
+     ],
+     "explain": "La plante absorbe du CO₂ et rejette de l'O₂."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Par où la plante absorbe-t-elle l'eau et les sels minéraux ?",
+     "options": [
+      "Par les racines",
+      "Par les fleurs",
+      "Par les fruits",
+      "Par les graines"
+     ],
+     "answer": 0,
+     "explain": "Leur mélange s'appelle la sève brute."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Par où la plante absorbe-t-elle le CO₂ ?",
+     "options": [
+      "Par les feuilles",
+      "Par les racines",
+      "Par les tubercules",
+      "Par les graines"
+     ],
+     "answer": 0,
+     "explain": "Le CO₂ de l'air entre par les feuilles."
+    },
+    {
+     "type": "match",
+     "prompt": "Associe chaque mot à sa définition.",
+     "pairs": [
+      [
+       "sève brute",
+       "eau et sels minéraux"
+      ],
+      [
+       "sève élaborée",
+       "matière organique"
+      ],
+      [
+       "autotrophe",
+       "produit sa propre matière organique"
+      ],
+      [
+       "tubercule",
+       "organe qui stocke des réserves"
+      ]
+     ],
+     "explain": ""
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "Une plante verte est autotrophe.",
+     "answer": true,
+     "explain": "Vrai : elle fabrique elle-même sa matière organique."
+    },
+    {
+     "type": "qcm",
+     "prompt": "De quoi la photosynthèse a-t-elle besoin ?",
+     "options": [
+      "De lumière et de chlorophylle",
+      "D'obscurité",
+      "D'alcool",
+      "D'eau iodée"
+     ],
+     "answer": 0,
+     "explain": "La lumière donne l'énergie ; la chlorophylle permet de la capter."
+    },
+    {
+     "type": "qcm",
+     "prompt": "Quel gaz la plante rejette-t-elle pendant la photosynthèse ?",
+     "options": [
+      "O₂",
+      "CO₂",
+      "De la vapeur d'alcool",
+      "Aucun"
+     ],
+     "answer": 0,
+     "explain": "La photosynthèse produit de la matière organique et de l'O₂."
+    },
+    {
+     "type": "tf",
+     "prompt": "Vrai ou faux ?",
+     "text": "La sève brute contient déjà la matière organique fabriquée par les feuilles.",
+     "answer": false,
+     "explain": "Faux : c'est la sève élaborée. La sève brute contient l'eau et les sels minéraux."
+    },
+    {
+     "type": "order",
+     "prompt": "Range les étapes de la nutrition de la plante.",
+     "items": [
+      "Les racines absorbent l'eau et les sels minéraux",
+      "La sève brute monte vers les feuilles",
+      "Les feuilles fabriquent la sève élaborée",
+      "La matière organique est stockée dans les fruits et les graines"
+     ],
+     "explain": "De la racine à la feuille, puis vers les organes de réserve."
+    }
+   ],
+   "cards": [
+    {
+     "front": "Qu'est-ce que la photosynthèse ?",
+     "back": "Le mécanisme qui permet aux plantes chlorophylliennes de produire la matière organique."
+    },
+    {
+     "front": "Sève brute ou élaborée ?",
+     "back": "Brute : eau + sels minéraux. Élaborée : matière organique."
+    },
+    {
+     "front": "Que veut dire autotrophe ?",
+     "back": "Qui produit lui-même sa matière organique."
+    },
+    {
+     "front": "Où la plante stocke-t-elle ses réserves ?",
+     "back": "Tubercules, graines, légumes, fruits."
+    }
+   ]
+  }
+ ]
+}
